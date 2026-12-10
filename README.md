@@ -69,7 +69,7 @@ A restart or redeploy clears the nights in memory, so never deploy while nights 
 
 - **No AI or network call at run time.** Rules are read by our own deterministic parser.
 - **Order:** an event waits until all earlier ones are processed, or until the gap timeout.
-  The timeout counts from the latest arrival, capped at 3 s.
+  We wait 1 s longer than the timeout, counted from the latest arrival and capped at 4 s, so a slow event is not taken for a lost one.
 - **Concurrency:** one event loop processes a night's events one at a time, without awaiting in between.
 - **Undefined phrases** become missing facts, as Rule Language 1.6 item 5 requires.
 

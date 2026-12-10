@@ -113,7 +113,7 @@ async def test_gap_duplicate_stale_mismatch(c):
     await c.send(c.start())
     began = time.monotonic()
     late, dup = await asyncio.gather(c.send(c.money(3, "BILL_PAY")), c.send(c.money(3, "BILL_PAY")))
-    assert 1.4 < time.monotonic() - began < 2.2
+    assert 2.4 < time.monotonic() - began < 3.2
     assert late == dup and late[1]["balance_after"] == 99000
     assert await c.send(c.money(2, "BILL_PAY")) == (409, {"error": "STALE_SEQ"})
     assert await c.send(c.money(3, "BILL_PAY", amount=5)) == (409, {"error": "PAYLOAD_MISMATCH"})
@@ -130,7 +130,18 @@ async def test_several_gaps_answer_well_inside_8_seconds(c):
     await c.send(c.start())
     began = time.monotonic()
     await asyncio.gather(*(c.send(c.money(s, "BILL_PAY")) for s in (3, 5, 7, 9, 11, 13)))
-    assert time.monotonic() - began < 2.5
+    assert time.monotonic() - began < 3.5
+
+
+@night
+async def test_an_event_two_seconds_late_is_not_given_up(c):
+    await c.send(c.start())
+
+    async def late():
+        await asyncio.sleep(2)
+        return await c.send(c.money(2, "BILL_PAY"))
+    third, second = await asyncio.gather(c.send(c.money(3, "BILL_PAY")), late())
+    assert (second[1]["balance_after"], third[1]["balance_after"]) == (99000, 98000)
 
 
 @night
