@@ -235,7 +235,7 @@ async def test_several_rules_match(c):
         "If the amount is 4 Taka or more, decline it as an account takeover, and keep checking the rest.")))
     got = (await c.send(c.money(2, "BILL_PAY", amount=10)))[1]
     assert got["decision"] == "DECLINE"
-    assert got["reason_codes"] == ["MULE_ACTIVITY", "CARD_TESTING"]
+    assert got["reason_codes"] == ["CARD_TESTING"]      # only the winning decision's reasons
     assert got["matched_rules"] == ["R-1", "R-2", "R-3", "R-4"]
 
 

@@ -222,6 +222,11 @@ def check_accounts(event, accounts):
             raise ApiError(400, "UNKNOWN_ACCOUNT")
 
 
-def fingerprint(body):
-    """Same payload <=> same fingerprint, whatever the key order. 1, 1.0 and true all differ."""
-    return json.dumps(body, sort_keys=True, ensure_ascii=True, separators=(",", ":"))
+def fingerprint(event):
+    """Same payload <=> same fingerprint, whatever the key order. Takes the clean event from `validate`.
+
+    Organizers' ruling (Discord, 10 December 2026): a duplicate may have another received_at.
+    Unlisted fields are already gone, as they are to be ignored (Problem Statement 7.2).
+    """
+    payload = {name: value for name, value in event.items() if name != "received_at"}
+    return json.dumps(payload, sort_keys=True, ensure_ascii=True, separators=(",", ":"))

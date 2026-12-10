@@ -71,14 +71,14 @@ def facts_read(cond, found):
 def combine(matched, default):
     """Several rules may match. This is the ONE place that decides what wins.
 
-    The PDFs do not spell this out. Our reading: the strictest decision wins,
-    and every matched rule reports its reason, in evaluation order, once each.
+    Organizers' ruling (Discord, 10 December 2026): the strictest decision wins, DECLINE > HOLD > APPROVE,
+    and only the matched rules with that decision give their reasons. They come in evaluation order, once each.
     """
     if not matched:
         return default["decision"], [default["reason"]]
     decision = max((r["then"]["decision"] for r in matched), key=STRICTNESS.get)
     reasons = list(dict.fromkeys(r["then"]["reason"] for r in matched
-                                 if r["then"]["reason"] != "NONE"))
+                                 if r["then"]["decision"] == decision and r["then"]["reason"] != "NONE"))
     return decision, reasons or ["NONE"]
 
 

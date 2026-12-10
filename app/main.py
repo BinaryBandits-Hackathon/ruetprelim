@@ -42,7 +42,7 @@ async def decide(request: Request):
             forget_old_nights(now)
             night = nights[sid] = Night(event)
         last_used[sid] = now
-        return JSONResponse(await night.submit(event, fingerprint(body)))
+        return JSONResponse(await night.submit(event, fingerprint(event)))
     except ApiError as err:
         return JSONResponse({"error": err.code}, status_code=err.status)
     except Exception:

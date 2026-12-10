@@ -61,20 +61,20 @@ FOREIGN_RE = (r"\b(?:risk|scores?|scoring|trust\w*|ratings?|reputation|probabili
               r"interest|refund\w*|chargebacks?|complain\w*|phone(?! sim)|e-?mail|ip|browser|nationality|occupation|profession|gender|"
               r"rate|latitude|longitude)\b")
 # What "the customer's ..." can be. A phrase with none of these words is about something else.
-_PAYMENTS = "payments? transfers? cash-?outs? outs? transactions? purchases? charges? bills? money total sum use uses usage"
+_PAYMENTS = "payments? transfers? cash-?outs? outs? transactions? purchases? charges? bills? money total sum use uses usage count number tally"
 OWNED = {name: re.compile("(?:" + "|".join(words.split()) + ")$") for name, words in {
     "customer": _PAYMENTS + " account account_id accounts amount amounts balance funds logins? log-?ins? in attempts? failures? devices? sim card cards "
                 "swaps? changes? replacements? switch password resets? method segment group category type band age city cities district town place location "
                 "region area home hometown average outgoings? spending monthly month memo memos note id payee payees beneficiary clock bank activity "
-                "adds? additions? own name",
-    "payee": "accounts? account_id name names bank id banks add",
+                "adds? additions? own name days inactivity",
+    "payee": "number count accounts? account_id name names bank id banks add",
     "merchant": "country category id type kind business line",
-    "device": "id logins? ins? " + _PAYMENTS,
+    "device": "customers? people id logins? ins? " + _PAYMENTS,
     "agent": "id",
-    "card": _PAYMENTS + " amount id",
+    "card": _PAYMENTS + " amount id entry mode",
     "account": _PAYMENTS + " amount amounts balance funds age opening memo memos note id devices? logins? customer owner",
     "bill": "category type kind biller amount",
-    "event": "amount value size worth memo note rail payee type kind place city location device geo district account customer hour time id",
+    "event": "entry mode agent category share amount value size worth memo note rail payee type kind place city location device geo district account customer hour time id",
 }.items()}
 OWNERS = {"recipient": "payee", "beneficiary": "payee", "receiver": "payee", "counterparty": "payee", "transfer": "event", "payment": "event",
           "transaction": "event", "cash-out": "event", "cashout": "event", "shop": "merchant"}
@@ -119,6 +119,8 @@ class Reader:
             owner = OWNERS.get(owner, owner)
             words = re.sub(r"(?: |^)" + TIME_WORDS + r"(?= |$)", "", words.strip()).strip()
             if "'s " in words:                      # "the customer's payee's name": the last owner decides
+                continue
+            if words == "one":                      # "a city other than the customer's usual one"
                 continue
             if words and not any(OWNED[owner].match(word) for word in words.split()):
                 return True
@@ -597,7 +599,7 @@ class Reader:
         if has(r"\breset"):
             return self.make("f.last_reset_method" if has(LATEST_RE) else "event.method", t)
         if has(r"merchant|shop|store"):
-            if has(r"countr|\blocated\b|\bbased\b|\bmerchant (?:is |comes )?(?:in|from)\b"):
+            if has(r"countr|\blocated\b|\bbased\b|\bregistered in\b|\bmerchant (?:is |comes )?(?:in|from)\b"):
                 return self.make("event.merchant.country", t)
             if has(r"categor|sells|selling|deals|trades|kind|type|line of business"):
                 return self.make("event.merchant.category", t)
@@ -606,7 +608,7 @@ class Reader:
             return self.make("event.source_country", t)
         if has(r"salary") and has(r"who paid|source|employer|paid by"):
             return self.make("event.source", t)
-        if has(r"biller|bill (?:being|that is|that's|to be) paid|(?:kind|type|category|sort) of bill|\bbill'?s?\b(?: \w+)? (?:category|kind|type|is for)|bill[\w ]* zq|utility"):
+        if has(r"biller|bill (?:being|that is|that's|to be) paid|(?:kind|type|category|sort) of bill|\bbill'?s?\b(?: [\w']+)? (?:category|kind|type|is for)|bill[\w ]* zq|utility"):
             return self.make("event.biller_category", t)
         if has(r"\bagent") and (valued or has("zmissing")):
             return self.make("event.agent_id", t)

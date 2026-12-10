@@ -16,14 +16,22 @@ It exposes `GET /health` and `POST /decide`.
 | English rule reader | Done; see the latest fixes below |
 | Deployment | Live on Render (Docker, Singapore, one instance) |
 
-Checked on 10 December 2026, before this README update:
+Checked on 10 December 2026:
 
-- 1,401 automated tests pass.
+- 1,449 automated tests pass.
 - Night 0 matches on every graded field, on the live URL.
 - 8 nights at once with about 30 requests each: slowest answer 3.65 s on the live URL (limit 8 s).
 - A separate 76-check audit written from the two PDFs passes on the live URL.
 
-Latest fixes to the rule reader (`tests/test_rules_second_fact.py`):
+Latest fixes:
+
+- Reasons come only from the rules with the winning decision, and a duplicate may have another `received_at`
+  (`tests/test_rulings.py`; see "Organizers' clarifications" below).
+- In nested conditions every "either" gets its own "or": "either not either A or B or C" is (not (A or B)) or C.
+- Phrases such as "the card's entry mode" or "the device's number of failed logins" are read again, not taken
+  for something the keyword table lacks (`tests/test_rules_still_valid.py`).
+
+Earlier fixes to the rule reader (`tests/test_rules_second_fact.py`):
 
 - "... in the 10 minutes before this one, and this payment is 5000 Taka or more" keeps its second condition.
 - "... and it happened 45 minutes ago or less" refers to the event named just before.
@@ -73,11 +81,15 @@ A restart or redeploy clears the nights in memory, so never deploy while nights 
 - **Concurrency:** one event loop processes a night's events one at a time, without awaiting in between.
 - **Undefined phrases** become missing facts, as Rule Language 1.6 item 5 requires.
 
-### Our reading of an open point
+### Organizers' clarifications
 
-The documents do not say how several matching rules combine. We use the strictest decision
-(DECLINE, HOLD, APPROVE) and list each matched rule's reason once, in evaluation order.
-This lives in one function: `combine` in `app/engine.py`.
+Given on Discord on 10 December 2026:
+
+- **Several matched rules:** the strictest decision wins (DECLINE, then HOLD, then APPROVE). `reason_codes` holds
+  only the reasons of matched rules with that decision; we list each once, in evaluation order.
+  `matched_rules` still lists every matched rule. See `combine` in `app/engine.py`.
+- **Duplicates:** the same event may come again with another `received_at`; it gets the first answer again.
+  See `fingerprint` in `app/validation.py`. Fields the contract does not list are ignored here too.
 
 ## Tech stack and credits
 

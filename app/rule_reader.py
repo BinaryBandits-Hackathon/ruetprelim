@@ -195,6 +195,7 @@ def protect(p):
     t = re.sub(rf"contain(?:s|ing)? (?P<seq>{SEQUENCE})", listing("zcontains"), t)
     t = re.sub(rf"{lead}(?:none|not (?:any |one )?) ?of{these[8:]}(?P<seq>{SEQUENCE})", listing("znotin"), t)
     # only after a linking word: a bare "any one of these: ..." opens a group of conditions
+    t = re.sub(r"\b(sells|selling) (?=(?:one|any|either)\b)", r"\1 is ", t)
     link = r"(?<![\w'])(?:is|are|was|were|be|being|by|from|in|to|with|as|equals|on|at|for|through|via|over) "
     t = re.sub(rf"{link}(?:one|any(?: one)?|either) of{these[8:]}(?P<seq>{SEQUENCE})", listing("zin"), t)
 
@@ -210,6 +211,9 @@ def protect(p):
 
     # kinds of events listed together: "transfers, MFS cash-outs, card payments or bill payments"
     def kinds(m):
+        # "it is a card payment and logins from this device failed ...": one kind, then a new condition
+        if re.match(r"an? ", m.group()) and re.search(r"(?:,|\b(?:and|or)) (?:[a-z]+[ -])*[a-z]+s$", m.group()):
+            return m.group()
         found = [k for k, pat in KIND.items() if re.search(rf"(?<![\w'])(?:{pat})(?![\w'])", m.group())]
         if re.search(r"log[- ]?in", m.group()):
             found.append("LOGIN")
@@ -427,6 +431,7 @@ class Tree:
     def __init__(self, tokens, reader):
         self.toks, self.i, self.reader = tokens, 0, reader
         self.enclosing = []      # the joining word of every group that is still open
+        self.joined = []         # and whether that group has had its joining word yet
 
     def peek(self, offset=0):
         j = self.i + offset
@@ -484,6 +489,13 @@ class Tree:
                 return False
         return False
 
+    def outer_either_waits(self):
+        """Is an outer "either" still without its "or"? Every group in between must be complete."""
+        for conj, joined in zip(reversed(self.enclosing), reversed(self.joined)):
+            if not joined:
+                return conj == "either"
+        return False
+
     def group(self, conj, size, stop_semi, is_list):
         other = "or" if conj == "and" else "and"
         items, final, used_semi, tight, commas = [], False, False, False, False
@@ -491,9 +503,11 @@ class Tree:
             kind = self.peek()
             nested_list = kind in ("zall", "zany")
             child_stop = is_list and not stop_semi and self.semi_is_mine(conj) and (not nested_list or (used_semi and not final))
-            self.enclosing.append(conj)
+            self.enclosing.append("either" if conj == "or" and not is_list else conj)
+            self.joined.append(final)
             got = self.item(stop_semi or child_stop)
             self.enclosing.pop()
+            self.joined.pop()
             if got is None:
                 break
             items.append(got)
@@ -502,7 +516,11 @@ class Tree:
             while (conj == "or" and not is_list and not final and "and" in seps and "or" not in seps and "." not in seps
                    and any(k == "or" for k, _ in self.toks[self.i + length:])):
                 self.i += length
+                self.enclosing.append("either")
+                self.joined.append(False)
                 more = self.item(True)
+                self.enclosing.pop()
+                self.joined.pop()
                 if more is None:
                     break
                 items.append(join("all", [items.pop(), more]))
@@ -520,7 +538,9 @@ class Tree:
                 break
             if tight and "," in seps and not is_list:
                 break              # "either a or b, or c": the comma returns to the outer group
-            if final and commas and conj in self.enclosing:
+            if final and conj == "or" and not is_list and self.outer_either_waits():
+                break              # "either not either a or b, or c" without the comma: the first "either" needs an "or" too
+            if final and commas and (conj in self.enclosing or conj == "or" and "either" in self.enclosing):
                 break              # "a, b, or c" is complete, so the next "or" is an outer one
             commas = commas or conj not in seps
             tight = tight or (conj in seps and "," not in seps)
