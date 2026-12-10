@@ -202,7 +202,7 @@ def protect(p):
     band = "|".join(p_ for p_, _ in ENUMS[:5])
     def age(m):
         return " age band " + f"zq{p_quote(p, element_value(m.group('b'), p.quotes))} "
-    t = re.sub(rf"(?:aged?|ages|age band|customer is|they are)(?: (?:is|of|between|from|group|in the|equals|equal to))* (?P<b>{band})(?: (?:age )?(?:band|group|years old))?(?![\w'])", age, t)
+    t = re.sub(rf"(?:aged?|ages|age band|customer is|they are)(?: (?:is|of|between|from|group|in the|equals|equal to|falls? (?:in|into|within)|in))* (?P<b>{band})(?: (?:age )?(?:band|group|years old))?(?![\w'])", age, t)
     t = re.sub(rf"(?<![\w'])(?P<b>{band}) (?:age )?(?:band|group|years old|year olds?)", age, t)
 
     # kinds of events listed together: "transfers, MFS cash-outs, card payments or bill payments"
@@ -219,14 +219,15 @@ def protect(p):
     # numbers with a comparison
     unit = r"((?: (?!or\b|and\b|if\b|when\b)[a-z%][\w%'-]*){0,4}?)"
     n = r"(?:the number )?(-?\d+)"
+    no_band = r"(?![\w+]|-\d| to \d)"        # 60+, 18-25 and "26 to 35" are age bands, not numbers
     t = re.sub(rf"(?<![\w-]){n}{unit},? or (?:more|greater|longer|later)(?![\w']| than\b)", r" zgte_\1\2", t)
     t = re.sub(rf"(?<![\w-]){n}{unit},? or (?:less|fewer|lower|sooner|earlier)(?![\w']| than\b)", r" zlte_\1\2", t)
     t = re.sub(rf"(?:at least|no less than|no fewer than|not less than|not fewer than|a minimum of) {n}(?!\w)", r" zgte_\1", t)
     t = re.sub(rf"(?:at most|no more than|not more than|a maximum of) {n}(?!\w)", r" zlte_\1", t)
     t = re.sub(rf"(?:more|greater|larger|higher|longer|bigger) than {n}(?!\w)", r" zgt_\1", t)
     t = re.sub(rf"(?:less|fewer|smaller|lower|shorter) than {n}(?!\w)", r" zlt_\1", t)
-    t = re.sub(rf"(?:(?:is|are|was|were) )?(?:not equal to|something other than|anything other than|other than) {n}(?!\w)", r" zneq_\1", t)
-    t = re.sub(rf"(?:equals|equal to|exactly|precisely) {n}(?!\w)", r" zeq_\1", t)
+    t = re.sub(rf"(?:(?:is|are|was|were) )?(?:not equal to|something other than|anything other than|other than) {n}{no_band}", r" zneq_\1", t)
+    t = re.sub(rf"(?:equals|equal to|exactly|precisely) {n}{no_band}", r" zeq_\1", t)
 
     # windows: "in the 10 minutes before this one"
     t = re.sub(r"(?:up )?(?:to|until) and including (?:this|the current)(?: (?:one|event|payment|transaction|transfer|cash-?out))?(?!\w)", "before this one including this one", t)
@@ -261,6 +262,7 @@ CLAUSE_STOP = r"[,;:.]| and | or | zopen | zclose | znot | zeither | zboth "
 
 
 def mark_groups(t):
+    t = re.sub(r"\b(?:either way|(?:in|for) either case)\b", " ", t)      # joins nothing
     t = re.sub(NOT_RE, " znot ", t)
     t = re.sub(r"\bneither\b", " znot zeither ", t)
     t = re.sub(r"\bnor\b", " or ", t)
@@ -277,7 +279,9 @@ def mark_groups(t):
             cut = m.end()
         before, clause = head[:cut], head[cut:]
         quant = re.search(rf"\b(?:any|at least one|at least 1|zgte_1|one|either|none|no|all|both|each|every|{NUM}|these|the following)\b", clause)
-        if not quant:
+        # "for any payment where the amount is zgte_5: hold it" says its condition before the colon: no list opens here
+        said_already = quant and (is_noise(rest) or re.search(r"\bz(?:gte|lte|gt|lt|eq|neq)_(?=.*\w)|\bz[lq]\d|zmissing", clause[quant.end():]))
+        if not quant or said_already:
             out += head + " , "
             continue
         before += clause[:quant.start()]
@@ -505,6 +509,18 @@ def join(kind, items):
     return items[0] if len(items) == 1 else {kind: items}
 
 
+def prune(cond):
+    """Drops groups that ended up with nothing in them: an empty "any" would switch the rule off."""
+    for kind in ("all", "any"):
+        if kind in cond:
+            kept = [c for c in map(prune, cond[kind]) if c]
+            return join(kind, kept) if kept else None
+    if "not" in cond:
+        child = prune(cond["not"])
+        return {"not": child} if child else None
+    return cond
+
+
 def read_rule(text):
     """English -> {"when", "then", "stop", "unknown"}. `unknown` lists phrases the table does not define."""
     p = Protected(text)
@@ -523,6 +539,8 @@ def read_rule(text):
             parts.append(got)
         if tree.peek() == "zclose":
             tree.i += 1
+    if "empty" not in text.lower():      # a group that is empty on purpose is always said as "an empty list"
+        parts = [c for c in map(prune, parts) if c]
     if not parts and "zalways" not in p.text:
         parts = [reader.undefined(text)]     # a condition we lost must never turn into "always true"
     return {"when": join("all", parts), "then": then, "stop": stop, "unknown": reader.unknown}

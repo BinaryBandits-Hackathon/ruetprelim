@@ -1,0 +1,1072 @@
+{
+"defined": [
+[
+"the customer is sending 40000 Taka or more",
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 40000
+}
+],
+[
+"at least 40000 Taka is leaving the account",
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 40000
+}
+],
+[
+"the customer wants to move more than 9000 Taka",
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 9000
+}
+],
+[
+"this payment is worth 700 Taka or less",
+{
+"fact": "event.amount",
+"op": "lte",
+"value": 700
+}
+],
+[
+"the bill comes to more than 8000 Taka",
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 8000
+}
+],
+[
+"the value of this payment is at least 100 Taka",
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 100
+}
+],
+[
+"the size of the transfer is 20000 Taka or more",
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 20000
+}
+],
+[
+"the payment's amount is no more than 300 Taka",
+{
+"fact": "event.amount",
+"op": "lte",
+"value": 300
+}
+],
+[
+"the amount the customer is trying to send is more than 60000 Taka",
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 60000
+}
+],
+[
+"the withdrawal is for 5000 Taka or more",
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+}
+],
+[
+"the customer is cashing out at least 7000 Taka",
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 7000
+}
+],
+[
+"the customer is withdrawing 7000 Taka or more",
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 7000
+}
+],
+[
+"the purchase costs more than 1500 Taka",
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 1500
+}
+],
+[
+"this one payment would use up 80 percent or more of the customer's average monthly outgoing amount",
+{
+"fact": "txn.amount_pct_of_monthly_avg",
+"op": "gte",
+"value": 80
+}
+],
+[
+"the amount as a percentage of the customer's average monthly outgoing amount is at least 120",
+{
+"fact": "txn.amount_pct_of_monthly_avg",
+"op": "gte",
+"value": 120
+}
+],
+[
+"the customer's remaining balance just before this event is less than 900 Taka",
+{
+"fact": "account.balance",
+"op": "lt",
+"value": 900
+}
+],
+[
+"the account has at least 3000 Taka left to spend just before this event",
+{
+"fact": "account.balance",
+"op": "gte",
+"value": 3000
+}
+],
+[
+"the money available in the customer's account just before this event is 4000 Taka or less",
+{
+"fact": "account.balance",
+"op": "lte",
+"value": 4000
+}
+],
+[
+"the customer's account age is less than 45 days",
+{
+"fact": "event.customer.account_age_days",
+"op": "lt",
+"value": 45
+}
+],
+[
+"the customer opened their account 20 days ago or less",
+{
+"fact": "event.customer.account_age_days",
+"op": "lte",
+"value": 20
+}
+],
+[
+"the customer has been with the bank for 100 days or more since the account was opened",
+{
+"fact": "event.customer.account_age_days",
+"op": "gte",
+"value": 100
+}
+],
+[
+"the customer's last activity before tonight was at least 150 days ago",
+{
+"fact": "event.customer.last_active_days",
+"op": "gte",
+"value": 150
+}
+],
+[
+"the payee's account number is \"X-9\"",
+{
+"fact": "event.counterparty.account_id",
+"op": "eq",
+"value": "X-9"
+}
+],
+[
+"the payee's bank is something other than \"City Bank\"",
+{
+"fact": "event.counterparty.bank",
+"op": "neq",
+"value": "City Bank"
+}
+],
+[
+"the device's id is \"D-5\"",
+{
+"fact": "event.device_id",
+"op": "eq",
+"value": "D-5"
+}
+],
+[
+"the merchant's line of business is \"TRAVEL\"",
+{
+"fact": "event.merchant.category",
+"op": "eq",
+"value": "TRAVEL"
+}
+],
+[
+"the customer's id is none of these: \"C-1\"",
+{
+"fact": "event.customer.id",
+"op": "not_in",
+"value": [
+"C-1"
+]
+}
+],
+[
+"the biller's category is \"GAS\"",
+{
+"fact": "event.biller_category",
+"op": "eq",
+"value": "GAS"
+}
+],
+[
+"the customer is one of these: students, elderly customers",
+{
+"fact": "event.customer.segment",
+"op": "in",
+"value": [
+"STUDENT",
+"ELDERLY"
+]
+}
+],
+[
+"the customer is none of these: business customers, salaried customers",
+{
+"fact": "event.customer.segment",
+"op": "not_in",
+"value": [
+"BUSINESS",
+"SALARIED"
+]
+}
+],
+[
+"the customer is one of these: aged 18-25, aged 60+",
+{
+"fact": "event.customer.age_band",
+"op": "in",
+"value": [
+"18-25",
+"60+"
+]
+}
+],
+[
+"the customer's age band is something other than 60+",
+{
+"fact": "event.customer.age_band",
+"op": "neq",
+"value": "60+"
+}
+],
+[
+"the customer's age band is not equal to 46 to 59",
+{
+"fact": "event.customer.age_band",
+"op": "neq",
+"value": "46-59"
+}
+],
+[
+"the customer's age band is not equal to 18-25",
+{
+"fact": "event.customer.age_band",
+"op": "neq",
+"value": "18-25"
+}
+],
+[
+"the amount is not equal to 60",
+{
+"fact": "event.amount",
+"op": "neq",
+"value": 60
+}
+],
+[
+"the amount is not equal to 60 Taka",
+{
+"fact": "event.amount",
+"op": "neq",
+"value": 60
+}
+],
+[
+"the customer's card payments on the same card in the 10 minutes before this event number 4 or more",
+{
+"fact": "f.card_count_10m",
+"op": "gte",
+"value": 4
+}
+],
+[
+"the customer has used the same card 4 or more times in the 15 minutes before this event",
+{
+"fact": "f.card_txn_15m",
+"op": "gte",
+"value": 4
+}
+],
+[
+"the card was charged 4 or more times in the 30 minutes before this event",
+{
+"fact": "f.card_30m",
+"op": "gte",
+"value": 4
+}
+],
+[
+"whatever was decided about them, the same account sent 3 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 10 minutes before this event",
+{
+"fact": "f.out_count_10m",
+"op": "gte",
+"value": 3
+}
+],
+[
+"the same account sent 3 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 10 minutes before this event, whether they were approved or declined",
+{
+"fact": "f.out_count_10m",
+"op": "gte",
+"value": 3
+}
+],
+[
+"the customer withdrew cash through MFS agents 3 or more times in the 60 minutes before this event",
+{
+"fact": "f.cash_count_60m",
+"op": "gte",
+"value": 3
+}
+],
+[
+"the number of minutes since the customer's SIM was last replaced is no more than 30",
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 30
+}
+],
+[
+"the customer's most recent login that worked was 5 minutes ago or less",
+{
+"fact": "f.mins_since_login",
+"op": "lte",
+"value": 5
+}
+],
+[
+"the customer's most recent login that failed was 5 minutes ago or less",
+{
+"fact": "f.mins_since_fail",
+"op": "lte",
+"value": 5
+}
+],
+[
+"the customer's phone SIM was replaced 30 minutes ago or less",
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 30
+}
+],
+[
+"the minutes since the customer's latest password change by reset is 30 or less",
+{
+"fact": "f.mins_since_reset",
+"op": "lte",
+"value": 30
+}
+],
+[
+"the event's place is \"Dhaka\"",
+{
+"fact": "event.geo",
+"op": "eq",
+"value": "Dhaka"
+}
+],
+[
+"the transfer's rail is one of RTGS, NPSB",
+{
+"fact": "event.rail",
+"op": "in",
+"value": [
+"RTGS",
+"NPSB"
+]
+}
+],
+[
+"the transfer's memo is missing or null",
+{
+"fact": "event.memo",
+"op": "is_missing"
+}
+],
+[
+"the customer is paying out 25000 Taka or more",
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 25000
+}
+],
+[
+"no more than 250 Taka is changing hands",
+{
+"fact": "event.amount",
+"op": "lte",
+"value": 250
+}
+],
+[
+"the sum being transferred is at least 33000 Taka",
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 33000
+}
+],
+[
+"the customer's spending in an average month is less than 8000 Taka",
+{
+"fact": "event.customer.avg_monthly_out",
+"op": "lt",
+"value": 8000
+}
+],
+[
+"the customer sends out less than 8000 Taka in an average month",
+{
+"fact": "event.customer.avg_monthly_out",
+"op": "lt",
+"value": 8000
+}
+],
+[
+"where this event happened is one of \"Dhaka\", \"Khulna\"",
+{
+"fact": "event.geo",
+"op": "in",
+"value": [
+"Dhaka",
+"Khulna"
+]
+}
+],
+[
+"the location of this event is something other than \"Dhaka\"",
+{
+"fact": "event.geo",
+"op": "neq",
+"value": "Dhaka"
+}
+],
+[
+"the district this was made from is \"Natore\"",
+{
+"fact": "event.geo",
+"op": "eq",
+"value": "Natore"
+}
+],
+[
+"the customer holds an account that was opened 90 days ago or less",
+{
+"fact": "event.customer.account_age_days",
+"op": "lte",
+"value": 90
+}
+],
+[
+"it has been 200 days or more since the customer was last active before tonight",
+{
+"fact": "event.customer.last_active_days",
+"op": "gte",
+"value": 200
+}
+],
+[
+"the customer was inactive for more than 60 days before tonight",
+{
+"fact": "event.customer.last_active_days",
+"op": "gt",
+"value": 60
+}
+],
+[
+"the payee's name is something other than \"Rakib Traders\"",
+{
+"fact": "event.counterparty.name",
+"op": "neq",
+"value": "Rakib Traders"
+}
+],
+[
+"the name of the payee contains any of these, ignoring case: \"shop\"",
+{
+"fact": "event.counterparty.name",
+"op": "contains_any",
+"value": [
+"shop"
+]
+}
+],
+[
+"the country the merchant is in is \"AE\"",
+{
+"fact": "event.merchant.country",
+"op": "eq",
+"value": "AE"
+}
+],
+[
+"the card used is one of \"K-1\", \"K-2\"",
+{
+"fact": "event.card_id",
+"op": "in",
+"value": [
+"K-1",
+"K-2"
+]
+}
+],
+[
+"the customer's segment is something other than STUDENT",
+{
+"fact": "event.customer.segment",
+"op": "neq",
+"value": "STUDENT"
+}
+],
+[
+"the customer is in the 26-35 age band",
+{
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "26-35"
+}
+],
+[
+"the payment is made at a point of sale",
+{
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "POS"
+}
+],
+[
+"the transfer was made over BEFTN",
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "BEFTN"
+}
+],
+[
+"the amount this account sent out in the 15 minutes before this event through outgoing payments (transfers, MFS cash-outs, card payments or bill payments) is at least 5000 Taka",
+{
+"fact": "f.out_sum_15m",
+"op": "gte",
+"value": 5000
+}
+],
+[
+"the account's outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 15 minutes before this event number more than 4",
+{
+"fact": "f.out_count_15m",
+"op": "gt",
+"value": 4
+}
+],
+[
+"the account's total outflow from outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 90 minutes before this event is more than 70000 Taka",
+{
+"fact": "f.out_sum_90m",
+"op": "gt",
+"value": 70000
+}
+],
+[
+"the largest MFS cash-out this account made in the 45 minutes before this event was 9000 Taka or more",
+{
+"fact": "f.cash_max_45m",
+"op": "gte",
+"value": 9000
+}
+],
+[
+"this account's largest transfer in the 60 minutes before this event was more than 9000 Taka",
+{
+"fact": "f.tr_max_60m",
+"op": "gt",
+"value": 9000
+}
+],
+[
+"the number of separate accounts sending transfers to this payee in the 30 minutes before this event, this one counted, is at least 3",
+{
+"fact": "f.cp_senders_30m",
+"op": "gte",
+"value": 3
+}
+],
+[
+"the same device was used by at least 4 different customers to log in or send a transfer in the 60 minutes before this event",
+{
+"fact": "f.dev_people_60m",
+"op": "gte",
+"value": 4
+}
+],
+[
+"the same device had at least 2 failed logins in the 30 minutes before this event",
+{
+"fact": "f.dev_fail_30m",
+"op": "gte",
+"value": 2
+}
+],
+[
+"no more than 5 minutes have gone by since the customer's SIM was swapped",
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 5
+}
+],
+[
+"the latest password reset for this customer was less than 10 minutes ago",
+{
+"fact": "f.mins_since_reset",
+"op": "lt",
+"value": 10
+}
+],
+[
+"this account's latest outgoing payment (transfer, MFS cash-out, card payment or bill payment) was 3 minutes ago or less",
+{
+"fact": "f.mins_since_out",
+"op": "lte",
+"value": 3
+}
+],
+[
+"the customer moved their account to a new device 10 minutes ago or less",
+{
+"fact": "f.mins_since_device_change",
+"op": "lte",
+"value": 10
+}
+],
+[
+"the customer's home city is none of these: \"Dhaka\"",
+{
+"fact": "event.customer.home_geo",
+"op": "not_in",
+"value": [
+"Dhaka"
+]
+}
+],
+[
+"the payment was made somewhere other than the customer's home city",
+{
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": false
+}
+],
+[
+"the payee has been confirmed as fraudulent by the analysts",
+{
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": true
+}
+],
+[
+"the customer has previously paid this payee",
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": false
+}
+],
+[
+"this payee is someone new for the customer",
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+],
+[
+"the first time this customer paid this payee was 30 days ago or more",
+{
+"fact": "counterparty.first_seen_days",
+"op": "gte",
+"value": 30
+}
+],
+[
+"the time in Dhaka is hour 0",
+{
+"fact": "txn.hour",
+"op": "eq",
+"value": 0
+}
+],
+[
+"the clock in Dhaka shows an hour of 20 or more",
+{
+"fact": "txn.hour",
+"op": "gte",
+"value": 20
+}
+],
+[
+"the customer plans to spend 12000 Taka or more",
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 12000
+}
+],
+[
+"the transfer moves at least 45000 Taka out of the account",
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 45000
+}
+],
+[
+"the transaction amount is no more than 99 Taka",
+{
+"fact": "event.amount",
+"op": "lte",
+"value": 99
+}
+],
+[
+"the payment totals more than 7500 Taka",
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 7500
+}
+],
+[
+"the money sent is 6000 Taka or more",
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 6000
+}
+],
+[
+"the customer's own account has less than 250 Taka available just before this event",
+{
+"fact": "account.balance",
+"op": "lt",
+"value": 250
+}
+],
+[
+"the spendable balance right before this event is at least 80000 Taka",
+{
+"fact": "account.balance",
+"op": "gte",
+"value": 80000
+}
+],
+[
+"the customer normally sends out 15000 Taka or less per month on average",
+{
+"fact": "event.customer.avg_monthly_out",
+"op": "lte",
+"value": 15000
+}
+],
+[
+"the customer became a customer of the bank, meaning the account was opened, 10 days ago or less",
+{
+"fact": "event.customer.account_age_days",
+"op": "lte",
+"value": 10
+}
+],
+[
+"the customer had not used the account for 120 days or more before tonight",
+{
+"fact": "event.customer.last_active_days",
+"op": "gte",
+"value": 120
+}
+],
+[
+"the customer's monthly average is more than 60000 Taka",
+{
+"fact": "event.customer.avg_monthly_out",
+"op": "gt",
+"value": 60000
+}
+],
+[
+"the receiving bank is \"Dhaka Bank\"",
+{
+"fact": "event.counterparty.bank",
+"op": "eq",
+"value": "Dhaka Bank"
+}
+],
+[
+"the payee goes by the name \"Karim Store\"",
+{
+"fact": "event.counterparty.name",
+"op": "eq",
+"value": "Karim Store"
+}
+],
+[
+"the merchant is located in a country that is something other than \"BD\"",
+{
+"fact": "event.merchant.country",
+"op": "neq",
+"value": "BD"
+}
+],
+[
+"the shop sells \"PHARMACY\"",
+{
+"fact": "event.merchant.category",
+"op": "eq",
+"value": "PHARMACY"
+}
+],
+[
+"the bill is an \"ELECTRICITY\" bill",
+{
+"fact": "event.biller_category",
+"op": "eq",
+"value": "ELECTRICITY"
+}
+],
+[
+"the customer is elderly",
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "ELDERLY"
+}
+],
+[
+"the customer belongs to one of these segments: GENERAL, STUDENT",
+{
+"fact": "event.customer.segment",
+"op": "in",
+"value": [
+"GENERAL",
+"STUDENT"
+]
+}
+],
+[
+"the customer's age falls in 46-59",
+{
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "46-59"
+}
+],
+[
+"the payment went through a point of sale terminal",
+{
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "POS"
+}
+],
+[
+"the customer's device was changed 25 minutes ago or less",
+{
+"fact": "f.mins_since_device_change",
+"op": "lte",
+"value": 25
+}
+],
+[
+"the customer's SIM got swapped no more than 15 minutes ago",
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 15
+}
+],
+[
+"the customer's password was last reset more than 500 minutes ago",
+{
+"fact": "f.mins_since_reset",
+"op": "gt",
+"value": 500
+}
+],
+[
+"the customer saved this payee as a beneficiary no more than 8 minutes ago",
+{
+"fact": "counterparty.mins_since_beneficiary_add",
+"op": "lte",
+"value": 8
+}
+],
+[
+"the customer's account sent 2 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 25 minutes before this event",
+{
+"fact": "f.out_count_25m",
+"op": "gte",
+"value": 2
+}
+],
+[
+"the combined value of the account's outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 60 minutes before this event is at least 64000 Taka",
+{
+"fact": "f.out_sum_60m",
+"op": "gte",
+"value": 64000
+}
+],
+[
+"the same card was used to pay 3 or more times in the 5 minutes before this event",
+{
+"fact": "f.card_cnt_5m",
+"op": "gte",
+"value": 3
+}
+],
+[
+"the customer's failed logins in the 60 minutes before this event number at least 4",
+{
+"fact": "f.failed_logins_60m",
+"op": "gte",
+"value": 4
+}
+],
+[
+"3 or more different accounts sent money to the payee by transfer in the 60 minutes before this event, counting this transfer",
+{
+"fact": "f.senders_to_cp_60m",
+"op": "gte",
+"value": 3
+}
+],
+[
+"the customer made the payment outside their home city",
+{
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": false
+}
+]
+],
+"undefined": [
+"the customer's income is more than 50000 Taka",
+"the customer's daily transfer limit is less than 50000 Taka",
+"the payee's account age is less than 30 days",
+"the device's trust level is missing or null",
+"the device's trust level is less than 10",
+"the device's age in days is less than 5",
+"the distance from the customer's home city is more than 100",
+"the customer's credit card debt is more than 50000 Taka",
+"the customer's savings are more than 90000 Taka",
+"the customer's salary is at least 40000 Taka",
+"the customer's overdraft is at least 500 Taka",
+"the payee has received more than 50000 Taka in total tonight",
+"the merchant's fraud rate is more than 5 percent",
+"the payee's balance is more than 50000 Taka",
+"the customer's largest payment ever is less than 50000 Taka",
+"the fee for this payment is more than 100 Taka",
+"the customer's IP address country is \"BD\"",
+"the payee's account was opened less than 30 days ago",
+"the total the customer has saved is at least 1000 Taka",
+"the merchant's name is \"Daraz\"",
+"the customer's phone number is \"017\"",
+"the customer's nationality is \"BD\"",
+"the customer's occupation is \"DRIVER\"",
+"the customer's credit score is less than 600",
+"the agent's daily limit is more than 90000 Taka",
+"the agent's rating is less than 3",
+"the card's credit limit is at least 20000 Taka",
+"the payee's segment is BUSINESS",
+"the customer's age in years is more than 70",
+"the payee's risk level is at least 3",
+"the model's fraud probability is at least 80 percent",
+"the customer's average daily balance is less than 1000 Taka",
+"the number of beneficiaries the customer has is more than 5",
+"the card was issued less than 30 days ago",
+"the device was first seen less than 10 minutes ago",
+"the customer's latest address change was 60 minutes ago or less",
+"the customer's last card PIN change was 30 minutes ago or less",
+"the payee's last login was 5 minutes ago or less",
+"the session length is more than 20 minutes",
+"the same account had 3 or more declined outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 10 minutes before this one",
+"the number of held outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 30 minutes before this event is at least 2",
+"the same card was declined 3 or more times in the 10 minutes before this event",
+"the same card made 3 or more online card payments in the 10 minutes before this event",
+"the same card was used for 3 or more card payments abroad in the 10 minutes before this event",
+"the same card was used at 3 or more different merchants in the 30 minutes before this event",
+"the customer made 3 or more transfers in the 30 minutes before this event",
+"the same account sent 2 or more transfers by RTGS in the 10 minutes before this one",
+"the number of card payments of the same customer in the 10 minutes before this event is at least 3",
+"the number of MFS cash-outs on the same device in the 10 minutes before this event is at least 2",
+"the same payee received 3 or more transfers in the 30 minutes before this event",
+"the total of the same account's transfers in the 60 minutes before this event is at least 50000 Taka",
+"the customer had 2 or more successful logins in the 30 minutes before this event",
+"the customer had 2 or more password resets in the 60 minutes before this event",
+"the average card payment on the same card in the 30 minutes before this event is more than 500 Taka",
+"the smallest card payment on the same card in the 30 minutes before this event is less than 50 Taka",
+"the customer logged in from 2 or more different cities in the 60 minutes before this event",
+"the number of failed card payments with the same card in the 10 minutes before this event is at least 2",
+"the total refunded to this account in the 60 minutes before this event is at least 500 Taka",
+"the account received 2 or more salary credits in the 60 minutes before this event",
+"the money that came into the account in the 60 minutes before this event is at least 50000 Taka",
+"the customer's credit line is more than 50000 Taka",
+"the customer's net worth is at least 1000000 Taka",
+"the customer's rent is more than 9000 Taka",
+"the customer's deposits today are at least 5000 Taka",
+"the customer's marital status is \"SINGLE\"",
+"the customer's employer is \"RUET\"",
+"the customer's language is \"BN\"",
+"the payee's city is \"Dhaka\"",
+"the payee's phone is \"018\"",
+"the payee's country is \"AE\"",
+"the merchant's age is less than 30 days",
+"the merchant's turnover is more than 1000 Taka",
+"the merchant's chargeback rate is at least 2 percent",
+"the device's model is \"X1\"",
+"the device's operating system is \"ANDROID\"",
+"the device's battery is less than 10 percent",
+"the card's expiry is less than 30 days away",
+"the card's issuing bank is \"City Bank\"",
+"the agent's location is \"Dhaka\"",
+"the agent's commission is more than 50 Taka",
+"the customer's typing speed is less than 20",
+"the confidence of the model is at least 90",
+"the number of open tickets the customer has is at least 3",
+"the customer's latest email change was 30 minutes ago or less",
+"the customer's latest limit increase was 30 minutes ago or less",
+"the same card had 2 or more reversed card payments in the 10 minutes before this event",
+"the weather in Dhaka is \"RAIN\"",
+"the tax on this payment is more than 10 Taka"
+]
+}

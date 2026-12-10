@@ -22,7 +22,7 @@ INCLUDE_RE = (r"\b(?:including|counting|count|counts|counted|included|includes|i
 NEW_RE = (r"\bnever (?:been )?(?:paid|sent|transferred|made)|not (?:yet )?(?:been )?paid|\bnever before (?:been )?paid|"
           r"hasn't (?:ever )?paid|haven't (?:ever )?paid|\bnew\b[\w' ]*\bpayee|"
           r"payee\b[\w' ]*\bnew\b|for the (?:very )?first time|first[- ]time payee|first(?:[- ]ever)? (?:payment|transfer) to|brand[- ]new|"
-          r"(?:has|have|had|already|'ve)(?: \w+)? paid[\w' ]*\bbefore|already paid|paid before|no (?:earlier|previous) payments? to")
+          r"(?:has|have|had|already|'ve)(?: \w+)? paid[\w' ]*\bbefore|already paid|paid before|(?:previously|once|earlier) paid|no (?:earlier|previous) payments? to")
 SEGMENTS = [("STUDENT", r"\bstudents?\b"), ("SALARIED", r"\bsalaried\b"), ("BUSINESS", r"\bbusiness"),
             ("ELDERLY", r"\belderly\b"), ("EXPAT_FAMILY", r"\bexpat"), ("GENERAL", r"\bgeneral\b")]
 RAILS = [("NPSB", r"\bnpsb\b"), ("BEFTN", r"\bbeftn\b"), ("RTGS", r"\brtgs\b"), ("INTERNAL", r"\binternal")]
@@ -43,6 +43,39 @@ THIS_AMOUNT_RE = (r"^ *(?:(?:if|when|whenever|where) )?(?:this|the|the current) 
 IT_AGO_RE = (r"^ *(?:it|that|this|which) (?:(?:was|is|has|had|came|took|happened|occurred|done|made|been|place) )+"
              r"z(?:gte|lte|gt|lt|eq|neq)_-?\d+ minutes? ago *$")
 
+# --- things the keyword table does not have (Rule Language 1.6, item 5) ---
+# Words for things no keyword measures. Quoted text is hidden before this point, so it never matches.
+FOREIGN_RE = (r"\b(?:risk|scores?|scoring|trust\w*|ratings?|reputation|probability|likelihood|blacklist\w*|watch ?list\w*|velocity|"
+              r"incomes?|salary(?! credit)|wages?|limits?|quota|distance|kilomet\w+|loans?|debts?|savings|overdraft|fees?|commission|"
+              r"interest|refund\w*|chargebacks?|complain\w*|phone(?! sim)|e-?mail|ip|browser|nationality|occupation|profession|gender|"
+              r"rate|latitude|longitude)\b")
+# What "the customer's ..." can be. A phrase with none of these words is about something else.
+_PAYMENTS = "payments? transfers? cash-?outs? outs? transactions? purchases? charges? bills? money total sum use uses usage"
+OWNED = {name: re.compile("(?:" + "|".join(words.split()) + ")$") for name, words in {
+    "customer": _PAYMENTS + " account account_id accounts amount amounts balance funds logins? log-?ins? in attempts? failures? devices? sim card cards "
+                "swaps? changes? replacements? switch password resets? method segment group category type band age city cities district town place location "
+                "region area home hometown average outgoings? spending monthly month memo memos note id payee payees beneficiary clock bank activity "
+                "adds? additions? own name",
+    "payee": "accounts? account_id name names bank id banks add",
+    "merchant": "country category id type kind business line",
+    "device": "id logins? ins? " + _PAYMENTS,
+    "agent": "id",
+    "card": _PAYMENTS + " amount id",
+    "account": _PAYMENTS + " amount amounts balance funds age opening memo memos note id devices? logins? customer owner",
+    "bill": "category type kind biller amount",
+    "event": "amount value size worth memo note rail payee type kind place city location device geo district account customer hour time id",
+}.items()}
+OWNERS = {"recipient": "payee", "beneficiary": "payee", "receiver": "payee", "counterparty": "payee", "transfer": "event", "payment": "event",
+          "transaction": "event", "cash-out": "event", "cashout": "event", "shop": "merchant"}
+OWNER_RE = re.compile(r"\b(customer|payee|recipient|beneficiary|receiver|counterparty|merchant|shop|device|agent|card|account|bill|event|"
+                      r"transfer|payment|transaction|cash-?out)'s ((?:(?!(?:is|are|was|were|has|have|had|be|been|being|contains?|equals?|did|does|"
+                      r"that|which|who|whose|in|on|of|from|to|at|by|with|before|during|over|for|and|or|as|than|when|while|made|sent|shows?|showed|"
+                      r"came|comes|goes|went|adds?|reached|reaches|happened|took|z\w+)\b)[\w-]+(?:'s)? ?)+)")
+TIME_WORDS = r"(?:ever|tonight|today|now|yet|so far|already|just|currently|usually|also|still|only|not|never|usual|last|latest|really|itself|alone|failed|worked|succeeded)"
+# A filter or measure that no counting feature offers.
+NO_SUCH_COUNT = (r"\b(?:declined|held|approved|rejected|blocked|reversed|pending|frozen|cancell?ed|disputed|suspicious|fraudulent|flagged|abroad|"
+                 r"foreign|international|domestic|overseas|online|point[- ]of[- ]sale|pos|average|smallest|lowest|minimum|median|"
+                 r"rtgs|npsb|beftn|internal)\b")
 COUNT, SUM, MAX, DISTINCT = "count", "sum", "max", "distinct"
 
 
@@ -62,6 +95,27 @@ class Reader:
         self.p = protected
         self.unknown = []
         self.previous = ""       # the phrase before this one, for "it happened ..."
+
+    # --- what the keyword table does not define ---------------------------------
+    def foreign(self, t):
+        """Does the phrase speak of something no keyword means? Then it is missing, never a near match."""
+        if re.search(FOREIGN_RE, t) and not re.search(r"\bwho paid\b|salary (?:was |is )?paid", t):
+            return True
+        if re.search(r"\b(?:payee|recipient|receiver|beneficiary|merchant|agent)(?:'s)?(?: own)? (?:account )?(?:(?:was|is|has been) )?"
+                     r"(?:opened|z\w+_\d+ days old|balance|age|segment|log)", t):
+            return True
+        for owner, words in OWNER_RE.findall(t):
+            owner = OWNERS.get(owner, owner)
+            words = re.sub(r"(?: |^)" + TIME_WORDS + r"(?= |$)", "", words.strip()).strip()
+            if "'s " in words:                      # "the customer's payee's name": the last owner decides
+                continue
+            if words and not any(OWNED[owner].match(word) for word in words.split()):
+                return True
+            if re.search(r"\bchange", words) and not re.search(r"device|sim|phone|password", words):
+                return True
+            if owner == "customer" and words.endswith("name") :
+                return True
+        return False
 
     # --- helpers used by the structure pass ------------------------------------
     def is_fragment(self, text):
@@ -220,6 +274,10 @@ class Reader:
 
     def windowed(self, t, w):
         """Counts, sums, maxima and distinct counts over the last w minutes."""
+        if self.foreign(t) or (re.search(NO_SUCH_COUNT, t) and not re.search(r"whatever|regardless|whether|no matter", t)):
+            return self.undefined(t)
+        if re.search(r"zq\d", t) and re.search(r"z(?:gte|lte|gt|lt|eq|neq)_", t):
+            return self.undefined(t)     # a quoted filter, such as a merchant category: no such feature
         without = bool(re.search(EXCLUDE_RE, t))
         with_this = not without and bool(re.search(INCLUDE_RE, t))
         t = re.sub(EXCLUDE_RE + "|" + INCLUDE_RE, " ", t)
@@ -295,6 +353,10 @@ class Reader:
             return "f.dev_big_60m" if device and w == 60 else None
         if small:
             return "f.small_card_10m" if w == 10 else None
+        if device:
+            return None                  # no count of payments per device, except the big ones
+        if kinds == {"CARD_TXN"} and re.search(r"\bsame (?:customer|account)\b", t) and not re.search(r"\b(?:same|this|that|the) card\b(?! (?:pay|trans|charge|purch))", t):
+            return None                  # card payments are only counted per card
         if kinds == OUT4:
             return "f.out_cnt_60m" if w == 60 else f"f.out_count_{w}m" if w in (10, 15, 20, 25, 30) else None
         if kinds == {"CARD_TXN"}:
@@ -390,6 +452,10 @@ class Reader:
             return self.make(self.since(t), t)       # "the latest SIM swap is missing or null"
         if has(r"\brisk\b|\bscore\b|probability|reputation|blacklist|watch ?list|velocity"):
             return self.undefined(t)
+        if self.foreign(t):
+            return self.undefined(t)
+        if has(r"\b(?:largest|biggest|highest|smallest|lowest|greatest)\b"):
+            return self.undefined(t)                 # always said with a window
         if has(r"per ?cent|%|\bpct\b"):
             return self.make("txn.amount_pct_of_monthly_avg", t)
         if minutes:
@@ -405,6 +471,8 @@ class Reader:
             return self.bool_leaf("counterparty.is_new", t, self.is_new(t))
         if has(r"\bhour\b|\bclock\b"):
             return self.make("txn.hour", t)
+        if has(r"\bbalance\b") and has(r"\baverage|\bmonthly"):
+            return self.undefined(t)
         if has(r"average|monthly"):
             return self.make("event.customer.avg_monthly_out", t)
         if has(r"\bbalance\b|still spend|could spend|can spend|available|left in (?:the|their|this) account|left to spend|funds"):
@@ -420,7 +488,7 @@ class Reader:
         if has(r"merchant|shop|store"):
             if has(r"countr"):
                 return self.make("event.merchant.country", t)
-            if has(r"categor|sells|selling|kind|type"):
+            if has(r"categor|sells|selling|kind|type|line of business"):
                 return self.make("event.merchant.category", t)
             return self.make("event.merchant.id", t) if valued or has("zmissing") else self.undefined(t)
         if has(r"remittance") and has(r"came from|countr|from"):
@@ -469,13 +537,20 @@ class Reader:
             return self.bool_leaf("event.success", t, not has(FAIL_RE))
         if has(r"\bcard\b") and valued:
             return self.make("event.card_id", t)
-        if has(r"\bcity\b|\bdistrict\b|\blocation\b|\bplace\b|\bwhere\b|\bmade (?:in|from)\b|\bcame from\b") and not has(r"z(?:gte|lte|gt|lt)_"):
+        if has(r"\bcity\b|\bdistrict\b|\blocation\b|\bplace\b|\bwhere (?:this|the|it|that)\b.*\b(?:made|happened|happens|took place|came|occurred)\b|\bmade (?:in|from)\b|\bcame from\b") and not has(r"z(?:gte|lte|gt|lt)_"):
             return self.make("event.geo", t)
+        values = (self.op_value(t) or (None, None))[1]
+        if has(r"customer") and isinstance(values, list) and values:
+            for name, table in (("segment", SEGMENTS), ("age_band", BANDS)):
+                if all(v in [n for n, _ in table] for v in values):
+                    return self.make("event.customer." + name, t)
         if has(r"customer") and valued and not has(r"account"):
             return self.make("event.customer.id", t)
         if has(r"\baccount\b") and valued:
             return self.make("event.account_id", t)
         if has(THIS_AMOUNT_RE) or has(r"\bamounts?\b|\btaka\b|\bworth\b|\bvalue\b|\bsize\b"):
+            if not has(r"\bamounts?\b") and has(r"\btonight\b|\btoday\b|\bso far\b|\bsaved\b|\bowes?\b|\bhas received\b|\btax\b"):
+                return self.undefined(t)             # a running total or a debt, not this payment
             return self.make("event.amount", t)
         if has("zl\\d") and has(r"event|kind|type|\bit\b|payment|this"):
             return self.make("event.type", t)
