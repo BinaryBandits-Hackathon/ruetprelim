@@ -1,0 +1,5310 @@
+[
+[
+"If the customer has withdrawn cash through 3 or more different MFS agents in the 90 minutes before this event, this one included, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.agents_90m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the number of different agents who paid out MFS cash-outs from this account in the 90 minutes up to and including this event is at least 2, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.agents_90m",
+"op": "gte",
+"value": 2
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If 4 or more bills have already been paid from this account in the 20 minutes before this one, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.bills_20m",
+"op": "gte",
+"value": 4
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the same account made more than 2 bill payments in the 20 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.bills_20m",
+"op": "gt",
+"value": 2
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If this card was already used for at least 5 card payments in the 30 minutes before this one, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.card_30m",
+"op": "gte",
+"value": 5
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If there have been 3 or more earlier payments with the same card in the last 5 minutes, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.card_cnt_5m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the card has been charged at least 4 times in the 10 minutes before this payment, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.card_count_10m",
+"op": "gte",
+"value": 4
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the biggest payment on this card in the 120 minutes before this event, counting this one as well, is 20000 Taka or more, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.card_max_120m",
+"op": "gte",
+"value": 20000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the largest amount paid with the same card in the 30 minutes before this payment, not counting this one, is no more than 200 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.card_max_30m",
+"op": "lte",
+"value": 200
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the same card has seen 6 or more card payments in the previous 15 minutes, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.card_txn_15m",
+"op": "gte",
+"value": 6
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer has already made 3 or more MFS cash-outs in the 60 minutes before this one, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.cash_count_60m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the highest single MFS cash-out from this account in the 45 minutes before this event was more than 15000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.cash_max_45m",
+"op": "gt",
+"value": 15000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If this account already had 2 or more MFS cash-outs in the 10 minutes before this one, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.cashouts_10m",
+"op": "gte",
+"value": 2
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee's account has received transfers from at least 4 different accounts in the 30 minutes before this event, including this one, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.cp_senders_30m",
+"op": "gte",
+"value": 4
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the total amount of this customer's transfers and logins in the 60 minutes before this event is 90000 Taka or more, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.cust_amt_60m",
+"op": "gte",
+"value": 90000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the sum of amounts over the same customer's earlier transfers or logins in the last 60 minutes is at least 5000, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.cust_amt_60m",
+"op": "gte",
+"value": 5000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the device was used for 2 or more transfers or MFS cash-outs of at least 10000 Taka each in the 60 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.dev_big_60m",
+"op": "gte",
+"value": 2
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If there were 5 or more failed logins on this device in the 30 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.dev_fail_30m",
+"op": "gte",
+"value": 5
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If at least 3 different customers have logged in or sent transfers from the same device in the 60 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.dev_people_60m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer has logged in from 3 or more different devices in the 60 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.devices_60m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer got their login wrong 4 or more times in the 25 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.failed_25m",
+"op": "gte",
+"value": 4
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer had at least 2 unsuccessful login attempts in the last 20 minutes, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.failed_logins_20m",
+"op": "gte",
+"value": 2
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the number of failed logins by this customer in the 60 minutes before this event is more than 4, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.failed_logins_60m",
+"op": "gt",
+"value": 4
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the memo on the account's most recent earlier transfer contains any of these, ignoring case: \"prize\", \"lottery\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.last_memo",
+"op": "contains_any",
+"value": [
+"prize",
+"lottery"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the memo of the latest earlier transfer or MFS cash-out from this account contains any of these, ignoring case: \"OTP\", \"কোড\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.last_out_memo",
+"op": "contains_any",
+"value": [
+"OTP",
+"কোড"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's most recent password reset was done by \"CALL_CENTER\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.last_reset_method",
+"op": "eq",
+"value": "CALL_CENTER"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the method of the customer's latest password reset is one of \"SMS_OTP\", \"CALL_CENTER\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.last_reset_method",
+"op": "in",
+"value": [
+"SMS_OTP",
+"CALL_CENTER"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the device the customer most recently moved to is \"D-9911\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.new_device",
+"op": "eq",
+"value": "D-9911"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer changed devices 30 minutes ago or less, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_device_change",
+"op": "lte",
+"value": 30
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If no more than 45 minutes have passed since the customer's last device change, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_device_change",
+"op": "lte",
+"value": 45
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's last failed login was 10 minutes ago or less, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_fail",
+"op": "lte",
+"value": 10
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer last logged in successfully less than 5 minutes ago, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_login",
+"op": "lt",
+"value": 5
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the last time the customer successfully logged in is missing or null, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_login",
+"op": "is_missing"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If at least 120 minutes have gone by since the last outgoing payment (transfers, MFS cash-outs, card payments or bill payments) from this account, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_out",
+"op": "gte",
+"value": 120
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's password was reset no more than 40 minutes ago, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_reset",
+"op": "lte",
+"value": 40
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the number of minutes since the customer's last password reset is missing or null, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_reset",
+"op": "is_missing"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's SIM card was replaced less than 90 minutes ago, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lt",
+"value": 90
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If this account has made more than 8 outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 60 minutes before this one, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_cnt_60m",
+"op": "gt",
+"value": 8
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the account has already sent 3 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 25 minutes before this one, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_count_25m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the total sent by transfer from this account in the 90 minutes before this event to payees the customer had never paid before is at least 60000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_new_sum_90m",
+"op": "gte",
+"value": 60000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the account's outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 30 minutes before this event, together with this one, add up to more than 100000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_sum_30m_inc",
+"op": "gt",
+"value": 100000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from this account in the 30 minutes before this one, not counting this one, come to 75000 Taka or more in total, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_sum_30m",
+"op": "gte",
+"value": 75000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the sum of the outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 90 minutes before this one is less than 1000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_sum_90m",
+"op": "lt",
+"value": 1000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee account was paid by 5 or more different accounts in the 60 minutes before this event, this one not counted, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.payers_60m",
+"op": "gte",
+"value": 5
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If 3 or more different accounts have sent transfers to this payee in the 15 minutes before this event, counting this one, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.senders_15m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the number of different accounts that sent transfers to this same payee account in the 60 minutes before this event, this transfer included, is at least 6, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.senders_to_cp_60m",
+"op": "gte",
+"value": 6
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the same card made 3 or more payments of 100 Taka or less in the 10 minutes before this one, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.small_card_10m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the largest transfer out of this account in the 60 minutes before this event was no more than 500 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.tr_max_60m",
+"op": "lte",
+"value": 500
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's available balance just before this event is less than 2000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "account.balance",
+"op": "lt",
+"value": 2000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If what the customer could still spend from the account right before this event is 100000 Taka or more, hold it as mule activity and keep checking the rest.",
+{
+"fact": "account.balance",
+"op": "gte",
+"value": 100000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it happened at hour 23 or later on a Dhaka clock, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.hour",
+"op": "gte",
+"value": 23
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the hour on the Dhaka clock when this happened is one of 1, 2, 3, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.hour",
+"op": "in",
+"value": [
+1,
+2,
+3
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the place it was made from is not the customer's home city, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": false
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payment was made away from the customer's usual city or district, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": false
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the amount is more than 300 percent of the customer's average monthly outgoing amount, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.amount_pct_of_monthly_avg",
+"op": "gt",
+"value": 300
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer has paid this payee before, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": false
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer is paying this payee for the first time, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's first payment to this payee was 7 days ago or less, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.first_seen_days",
+"op": "lte",
+"value": 7
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the analysts have already confirmed the payee as a fraudster, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": true
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer added this payee as a beneficiary less than 15 minutes ago, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.mins_since_beneficiary_add",
+"op": "lt",
+"value": 15
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If whether the payee is new equals the number 1, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": 1
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it's an MFS cash-out, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.type",
+"op": "eq",
+"value": "MFS_CASHOUT"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If this is a transfer or a card payment, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.type",
+"op": "in",
+"value": [
+"CARD_TXN",
+"TRANSFER"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the event is one of these: a transfer, an MFS cash-out, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.type",
+"op": "in",
+"value": [
+"TRANSFER",
+"MFS_CASHOUT"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the event is none of these: a bill payment, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.type",
+"op": "not_in",
+"value": [
+"BILL_PAY"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the amount is not equal to 500 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.amount",
+"op": "neq",
+"value": 500
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the amount equals the string \"7000\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.amount",
+"op": "eq",
+"value": "7000"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's account was opened less than 30 days ago, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.account_age_days",
+"op": "lt",
+"value": 30
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer had been inactive for 365 days or more before tonight, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.last_active_days",
+"op": "gte",
+"value": 365
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer usually sends out no more than 10000 Taka a month on average, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.avg_monthly_out",
+"op": "lte",
+"value": 10000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's home city is \"Rajshahi\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.home_geo",
+"op": "eq",
+"value": "Rajshahi"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the event was made from \"Dhaka\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.geo",
+"op": "eq",
+"value": "Dhaka"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the place is none of these: \"Rajshahi\", \"Bogura\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.geo",
+"op": "not_in",
+"value": [
+"Rajshahi",
+"Bogura"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it was made on the device \"D-ff02\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.device_id",
+"op": "eq",
+"value": "D-ff02"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it was sent over BEFTN, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "BEFTN"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the rail is something other than INTERNAL, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.rail",
+"op": "neq",
+"value": "INTERNAL"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the transfer went over NPSB or RTGS, hold it as mule activity and keep checking the rest.",
+{
+"any": [
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "NPSB"
+},
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer left no memo, that is, the memo is missing or null, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.memo",
+"op": "is_missing"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If what the customer wrote in the memo contains any of these, ignoring case: \"invest\", \"বোনাস\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.memo",
+"op": "contains_any",
+"value": [
+"invest",
+"বোনাস"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee's bank is \"Eastern Bank\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.counterparty.bank",
+"op": "eq",
+"value": "Eastern Bank"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee's name contains any of these, ignoring case: \"traders\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.counterparty.name",
+"op": "contains_any",
+"value": [
+"traders"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the date the customer first paid this payee is missing or null, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.counterparty.first_seen",
+"op": "is_missing"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee's account is \"X-771\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.counterparty.account_id",
+"op": "eq",
+"value": "X-771"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the cash was paid out by agent \"AG-12\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.agent_id",
+"op": "eq",
+"value": "AG-12"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the merchant sells \"GROCERY\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.merchant.category",
+"op": "eq",
+"value": "GROCERY"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the merchant's category is one of \"CRYPTO\", \"GIFT_CARD\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.merchant.category",
+"op": "in",
+"value": [
+"CRYPTO",
+"GIFT_CARD"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the merchant is in a country that is none of these: \"BD\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.merchant.country",
+"op": "not_in",
+"value": [
+"BD"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the card was used at a point of sale, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "POS"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it's an online card payment, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "ONLINE"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the bill is for \"GAS\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.biller_category",
+"op": "eq",
+"value": "GAS"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer belongs to the expat family segment, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "EXPAT_FAMILY"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer is a business customer, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "BUSINESS"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer is aged 46 to 59, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "46-59"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer is aged 60 or more, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "60+"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's segment is one of student, elderly, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.segment",
+"op": "in",
+"value": [
+"STUDENT",
+"ELDERLY"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If both the amount is at least 5000 Taka and either the customer's SIM was swapped 60 minutes ago or less or the Dhaka clock showed an hour less than 6, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"any": [
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "txn.hour",
+"op": "lt",
+"value": 6
+}
+]
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If any one of these holds: the amount is at least 5000 Taka; the customer's SIM was swapped 60 minutes ago or less; the payee is someone the customer has never paid before, hold it as mule activity and keep checking the rest.",
+{
+"any": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it is not the case that both the amount is at least 5000 Taka and the customer's SIM was swapped 60 minutes ago or less, hold it as mule activity and keep checking the rest.",
+{
+"not": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+}
+]
+}
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it is not the case that either the amount is at least 5000 Taka or the customer's SIM was swapped 60 minutes ago or less, and the payee is someone the customer has never paid before, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"not": {
+"any": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+}
+]
+}
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee is someone the customer has never paid before, and at least one of the following is true: the amount is at least 5000 Taka, or the Dhaka clock showed an hour less than 6, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"any": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "txn.hour",
+"op": "lt",
+"value": 6
+}
+]
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If either the amount is at least 5000 Taka, or all of these are true: the customer's SIM was swapped 60 minutes ago or less, the payee is someone the customer has never paid before, and the Dhaka clock showed an hour less than 6, hold it as mule activity and keep checking the rest.",
+{
+"any": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"all": [
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"fact": "txn.hour",
+"op": "lt",
+"value": 6
+}
+]
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If either both the amount is at least 5000 Taka and the customer's SIM was swapped 60 minutes ago or less, or both the payee is someone the customer has never paid before and the Dhaka clock showed an hour less than 6, hold it as mule activity and keep checking the rest.",
+{
+"any": [
+{
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+}
+]
+},
+{
+"all": [
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"fact": "txn.hour",
+"op": "lt",
+"value": 6
+}
+]
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If two things are true: the amount is at least 5000 Taka, and it is not the case that the payee is someone the customer has never paid before, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"not": {
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If all of an empty list of conditions are met, which is always true, hold it as mule activity and keep checking the rest.",
+{
+"all": []
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the amount is at least 5000 Taka and the rail is one of an empty list of values, which is never true, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "event.rail",
+"op": "in",
+"value": []
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If three things hold at the same time: the amount is at least 5000 Taka; the customer's SIM was swapped 60 minutes ago or less; and either the payee is someone the customer has never paid before or the Dhaka clock showed an hour less than 6, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"any": [
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"fact": "txn.hour",
+"op": "lt",
+"value": 6
+}
+]
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If cash from this account was paid out by at least 3 different MFS agents during the 90 minutes before this event, counting the current one, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.agents_90m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If this account has paid at least 3 bills in the 20 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.bills_20m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the number of earlier card payments on this card in the 5 minutes before this event is 2 or more, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.card_cnt_5m",
+"op": "gte",
+"value": 2
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If more than 3 payments were made with this card in the 10 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.card_count_10m",
+"op": "gt",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the highest amount charged to this card in the 120 minutes before this event, this payment included, is more than 9000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.card_max_120m",
+"op": "gt",
+"value": 9000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the largest earlier payment on the same card in the 30 minutes before this event is missing or null, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.card_max_30m",
+"op": "is_missing"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If in the 15 minutes before this event the same card had already been used 5 or more times, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.card_txn_15m",
+"op": "gte",
+"value": 5
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If in the 60 minutes before this event, this customer took out cash through MFS agents at least 4 times, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.cash_count_60m",
+"op": "gte",
+"value": 4
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the biggest earlier MFS cash-out from the account in the 45 minutes before this one was 10000 Taka or more, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.cash_max_45m",
+"op": "gte",
+"value": 10000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the account has had 3 or more cash-outs through MFS in the 10 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.cashouts_10m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If in the 30 minutes before this event, counting this transfer too, at least 3 different accounts sent money to this payee, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.cp_senders_30m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the money this customer moved in transfers or logins during the 60 minutes before this event adds up to at least 40000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.cust_amt_60m",
+"op": "gte",
+"value": 40000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the same device has made at least 3 transfers or MFS cash-outs of 10000 Taka or more in the 60 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.dev_big_60m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If logins failed on the same device 3 or more times in the 30 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.dev_fail_30m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If 2 or more different customers used this device for logins or transfers in the 60 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.dev_people_60m",
+"op": "gte",
+"value": 2
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the number of different devices this customer has logged in from in the 60 minutes before this event is more than 1, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.devices_60m",
+"op": "gt",
+"value": 1
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If this customer's login attempts failed at least 3 times in the 25 minutes before this one, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.failed_25m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If at least 5 of the customer's logins failed in the 30 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.failed_logins_30m",
+"op": "gte",
+"value": 5
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer could not log in 3 or more times in the 45 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.failed_logins_45m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the memo written on the previous transfer from this account is missing or null, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.last_memo",
+"op": "is_missing"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the account's last transfer before this one carried a memo that contains any of these, ignoring case: \"gift\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.last_memo",
+"op": "contains_any",
+"value": [
+"gift"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the most recent transfer or MFS cash-out before this one from the same account had a memo containing any of these, ignoring case: \"fee\", \"tax\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.last_out_memo",
+"op": "contains_any",
+"value": [
+"fee",
+"tax"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's password was last reset by \"SMS_OTP\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.last_reset_method",
+"op": "eq",
+"value": "SMS_OTP"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the way the customer's password was most recently reset is none of these: \"BRANCH\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.last_reset_method",
+"op": "not_in",
+"value": [
+"BRANCH"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the new device from the customer's latest device change is missing or null, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.new_device",
+"op": "is_missing"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer switched to a new device less than 20 minutes ago, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_device_change",
+"op": "lt",
+"value": 20
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it has been 15 minutes or less since the customer's last failed login, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_fail",
+"op": "lte",
+"value": 15
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's latest successful login was at least 240 minutes ago, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_login",
+"op": "gte",
+"value": 240
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the account's latest outgoing payment (a transfer, MFS cash-out, card payment or bill payment) was less than 2 minutes ago, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_out",
+"op": "lt",
+"value": 2
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the time since the customer last had their password reset is 25 minutes or less, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_reset",
+"op": "lte",
+"value": 25
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer had their SIM replaced 120 minutes ago or less, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 120
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it is 30 minutes or less since the customer's SIM swap, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 30
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If at least 10 outgoing payments (transfers, MFS cash-outs, card payments or bill payments) left this account in the 60 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_cnt_60m",
+"op": "gte",
+"value": 10
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the account has already made at least 2 outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 15 minutes before this one, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_count_15m",
+"op": "gte",
+"value": 2
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If this account's transfers to payees it had never paid before total 50000 Taka or more over the 90 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_new_sum_90m",
+"op": "gte",
+"value": 50000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the amounts this account sent by transfer to first-time payees in the 90 minutes before this event add up to more than 80000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_new_sum_90m",
+"op": "gt",
+"value": 80000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If counting this payment, the account has sent out 120000 Taka or more in outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 30 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_sum_30m_inc",
+"op": "gte",
+"value": 120000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the total of the account's outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 15 minutes before this event is at least 30000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_sum_15m",
+"op": "gte",
+"value": 30000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the account has already moved out at least 200000 Taka through outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 60 minutes before this one, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_sum_60m",
+"op": "gte",
+"value": 200000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If at least 4 different accounts had already sent transfers to this payee in the 60 minutes before this event, not counting this one, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.payers_60m",
+"op": "gte",
+"value": 4
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If with this transfer counted, 2 or more different accounts have paid this same payee account by transfer in the 15 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.senders_15m",
+"op": "gte",
+"value": 2
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee has been sent transfers by more than 5 different accounts in the 60 minutes before this event, and this transfer counts as well, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.senders_to_cp_60m",
+"op": "gt",
+"value": 5
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If there were at least 4 card payments of no more than 100 Taka with the same card in the 10 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.small_card_10m",
+"op": "gte",
+"value": 4
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the account's biggest transfer in the 60 minutes before this event was at least 25000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.tr_max_60m",
+"op": "gte",
+"value": 25000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the account holds less than 500 Taka just before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "account.balance",
+"op": "lt",
+"value": 500
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer had 50000 Taka or more available in the account just before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "account.balance",
+"op": "gte",
+"value": 50000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the event happened when a clock in Dhaka showed hour 2, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.hour",
+"op": "eq",
+"value": 2
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the hour in Dhaka is 5 or less, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.hour",
+"op": "lte",
+"value": 5
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it is true that the event was made in the customer's home city, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": true
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it was not made from the customer's home city, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": false
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If whether the event was made from the customer's home city is missing or null, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.geo_is_home",
+"op": "is_missing"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the amount is at least 150 percent of what the customer sends out in an average month, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.amount_pct_of_monthly_avg",
+"op": "gte",
+"value": 150
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee is not new to this customer, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": false
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee is new to this customer, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If whether this is a new payee is missing or null, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.is_new",
+"op": "is_missing"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer has known this payee for at least 30 days since the first payment, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.first_seen_days",
+"op": "gte",
+"value": 30
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer first paid this payee less than 3 days ago, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.first_seen_days",
+"op": "lt",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it is not the case that the payee has been confirmed as a fraudster by the bank's analysts, hold it as mule activity and keep checking the rest.",
+{
+"not": {
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": true
+}
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee is not a confirmed fraudster, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": false
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the minutes since this customer last added this payee as a beneficiary is missing or null, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.mins_since_beneficiary_add",
+"op": "is_missing"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If this customer saved this payee as a beneficiary 60 minutes ago or less, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.mins_since_beneficiary_add",
+"op": "lte",
+"value": 60
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the event is a bill payment, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.type",
+"op": "eq",
+"value": "BILL_PAY"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the event is something other than a transfer, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.type",
+"op": "neq",
+"value": "TRANSFER"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it is worth exactly 999 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.amount",
+"op": "eq",
+"value": 999
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the amount is one of 500, 1000, 2000, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.amount",
+"op": "in",
+"value": [
+500,
+1000,
+2000
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If more than 50000 Taka is being moved, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 50000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the account is at least 1000 days old, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.account_age_days",
+"op": "gte",
+"value": 1000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer was last active 200 days or more before tonight, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.last_active_days",
+"op": "gte",
+"value": 200
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's average monthly outgoing amount is 0, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.avg_monthly_out",
+"op": "eq",
+"value": 0
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's usual city or district is one of \"Sylhet\", \"Feni\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.home_geo",
+"op": "in",
+"value": [
+"Sylhet",
+"Feni"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it took place in \"Cox's Bazar\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.geo",
+"op": "eq",
+"value": "Cox's Bazar"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If where this event was made is missing or null, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.geo",
+"op": "is_missing"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it is an internal transfer, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "INTERNAL"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the rail used is one of NPSB, BEFTN, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.rail",
+"op": "in",
+"value": [
+"NPSB",
+"BEFTN"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If there is a memo that contains any of these, ignoring case: \"Cash\", \"লোন\", \"a, b and c\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.memo",
+"op": "contains_any",
+"value": [
+"Cash",
+"লোন",
+"a, b and c"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the memo is exactly \"rent\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.memo",
+"op": "eq",
+"value": "rent"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee banks with \"City Bank\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.counterparty.bank",
+"op": "eq",
+"value": "City Bank"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee's bank is none of these: \"Byte City Bank\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.counterparty.bank",
+"op": "not_in",
+"value": [
+"Byte City Bank"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee is called \"Rakib Traders\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.counterparty.name",
+"op": "eq",
+"value": "Rakib Traders"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the merchant's country is not equal to \"BD\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.merchant.country",
+"op": "neq",
+"value": "BD"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the card payment was made at a merchant selling \"ELECTRONICS\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.merchant.category",
+"op": "eq",
+"value": "ELECTRONICS"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payment was entered online, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "ONLINE"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the bill category is one of \"WATER\", \"GAS\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.biller_category",
+"op": "in",
+"value": [
+"WATER",
+"GAS"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's segment is none of these: BUSINESS, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.segment",
+"op": "not_in",
+"value": [
+"BUSINESS"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer is not a salaried customer, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.segment",
+"op": "neq",
+"value": "SALARIED"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer is between 18 and 25 years old, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "18-25"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's age band is one of 46-59, 60+, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.age_band",
+"op": "in",
+"value": [
+"46-59",
+"60+"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's risk score is 80 or more, hold it as mule activity and keep checking the rest.",
+"undef",
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If this account made 3 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 45 minutes before this one, hold it as mule activity and keep checking the rest.",
+"undef",
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the number of SIM swaps in the 30 minutes before this event is at least 1, hold it as mule activity and keep checking the rest.",
+"undef",
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer failed to log in 2 or more times in the 15 minutes before this event, hold it as mule activity and keep checking the rest.",
+"undef",
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the total of the account's MFS cash-outs in the 60 minutes before this event is 20000 Taka or more, hold it as mule activity and keep checking the rest.",
+"undef",
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If all of the following are true: the amount is more than 9000 Taka, the customer failed to log in 2 or more times in the 30 minutes before this event, and any one of these: it was sent by RTGS, or the customer's password was reset less than 15 minutes ago, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 9000
+},
+{
+"fact": "f.failed_logins_30m",
+"op": "gte",
+"value": 2
+},
+{
+"any": [
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+},
+{
+"fact": "f.mins_since_reset",
+"op": "lt",
+"value": 15
+}
+]
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If at least one of these two things is true: the amount is more than 9000 Taka, or both the customer failed to log in 2 or more times in the 30 minutes before this event and it was sent by RTGS, hold it as mule activity and keep checking the rest.",
+{
+"any": [
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 9000
+},
+{
+"all": [
+{
+"fact": "f.failed_logins_30m",
+"op": "gte",
+"value": 2
+},
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+}
+]
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the amount is more than 9000 Taka; and the customer failed to log in 2 or more times in the 30 minutes before this event; and either it was sent by RTGS or the customer's password was reset less than 15 minutes ago, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 9000
+},
+{
+"fact": "f.failed_logins_30m",
+"op": "gte",
+"value": 2
+},
+{
+"any": [
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+},
+{
+"fact": "f.mins_since_reset",
+"op": "lt",
+"value": 15
+}
+]
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it is not the case that any one of these is true: the amount is more than 9000 Taka; the customer failed to log in 2 or more times in the 30 minutes before this event; it was sent by RTGS, hold it as mule activity and keep checking the rest.",
+{
+"not": {
+"any": [
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 9000
+},
+{
+"fact": "f.failed_logins_30m",
+"op": "gte",
+"value": 2
+},
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+}
+]
+}
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If both of these are true: the amount is more than 9000 Taka, and it is not the case that both the customer failed to log in 2 or more times in the 30 minutes before this event and it was sent by RTGS, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 9000
+},
+{
+"not": {
+"all": [
+{
+"fact": "f.failed_logins_30m",
+"op": "gte",
+"value": 2
+},
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+}
+]
+}
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If either it is not the case that the amount is more than 9000 Taka, or the customer failed to log in 2 or more times in the 30 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"any": [
+{
+"not": {
+"fact": "event.amount",
+"op": "gt",
+"value": 9000
+}
+},
+{
+"fact": "f.failed_logins_30m",
+"op": "gte",
+"value": 2
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If either the amount is more than 9000 Taka or the customer failed to log in 2 or more times in the 30 minutes before this event, and also either it was sent by RTGS or the customer's password was reset less than 15 minutes ago, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"any": [
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 9000
+},
+{
+"fact": "f.failed_logins_30m",
+"op": "gte",
+"value": 2
+}
+]
+},
+{
+"any": [
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+},
+{
+"fact": "f.mins_since_reset",
+"op": "lt",
+"value": 15
+}
+]
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If any one of an empty list of conditions is met, which is never true, hold it as mule activity and keep checking the rest.",
+{
+"any": []
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If four things are all true: the amount is more than 9000 Taka, the customer failed to log in 2 or more times in the 30 minutes before this event, it was sent by RTGS, and the customer's password was reset less than 15 minutes ago, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 9000
+},
+{
+"fact": "f.failed_logins_30m",
+"op": "gte",
+"value": 2
+},
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+},
+{
+"fact": "f.mins_since_reset",
+"op": "lt",
+"value": 15
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the amount is more than 9000 Taka, and all of these hold too: the customer failed to log in 2 or more times in the 30 minutes before this event; it was sent by RTGS, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 9000
+},
+{
+"fact": "f.failed_logins_30m",
+"op": "gte",
+"value": 2
+},
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"Decline it as card testing and freeze the account if this card has already made 4 or more payments of no more than 100 Taka in the 10 minutes before this event and this payment is for at least 3000 Taka. Don't check any further rules after that.",
+{
+"all": [
+{
+"fact": "f.small_card_10m",
+"op": "gte",
+"value": 4
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 3000
+}
+]
+},
+"DECLINE",
+"CARD_TESTING",
+true,
+true
+],
+[
+"Where the customer's account has been quiet for 180 days or more before tonight, their password was reset 60 minutes ago or less, and the payment would take out 70 percent or more of their average monthly outgoing amount, hold it for the analysts as a dormant reactivation, and don't check any further rules.",
+{
+"all": [
+{
+"fact": "event.customer.last_active_days",
+"op": "gte",
+"value": 180
+},
+{
+"fact": "f.mins_since_reset",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "txn.amount_pct_of_monthly_avg",
+"op": "gte",
+"value": 70
+}
+]
+},
+"HOLD",
+"DORMANT_REACTIVATION",
+false,
+true
+],
+[
+"An elderly customer is sending a transfer to a payee they have never paid before and the memo contains any of these, ignoring case: \"police\", \"customs\", \"পুরস্কার\". In that case, hold it for the analysts as a social engineering scam and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "ELDERLY"
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"fact": "event.memo",
+"op": "contains_any",
+"value": [
+"police",
+"customs",
+"পুরস্কার"
+]
+}
+]
+},
+"HOLD",
+"SOCIAL_ENGINEERING_SCAM",
+false,
+false
+],
+[
+"Once 3 or more different accounts, this one included, have sent transfers to the same payee account in the 30 minutes before this event, decline it as mule activity. Keep checking the rest.",
+{
+"fact": "f.cp_senders_30m",
+"op": "gte",
+"value": 3
+},
+"DECLINE",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"Approve it with no fraud reason and don't check any further rules if it is a bill payment, the bill's category is one of \"ELECTRICITY\", \"GAS\", \"WATER\", and the amount is no more than 3000 Taka.",
+{
+"all": [
+{
+"fact": "event.type",
+"op": "eq",
+"value": "BILL_PAY"
+},
+{
+"fact": "event.biller_category",
+"op": "in",
+"value": [
+"ELECTRICITY",
+"GAS",
+"WATER"
+]
+},
+{
+"fact": "event.amount",
+"op": "lte",
+"value": 3000
+}
+]
+},
+"APPROVE",
+"NONE",
+false,
+true
+],
+[
+"If the same account has sent more than 60000 Taka in total through outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 30 minutes before this event, with this event included, then hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_sum_30m_inc",
+"op": "gt",
+"value": 60000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"Decline it as an account takeover, freeze the account, and don't check any further rules, provided all of these are true: the customer changed devices 30 minutes ago or less; the customer's password was reset 30 minutes ago or less; the event was not made in the customer's home city.",
+{
+"all": [
+{
+"fact": "f.mins_since_device_change",
+"op": "lte",
+"value": 30
+},
+{
+"fact": "f.mins_since_reset",
+"op": "lte",
+"value": 30
+},
+{
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": false
+}
+]
+},
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+],
+[
+"If the device this transfer was made on saw 4 or more failed logins in the 30 minutes before this event, and either the payee is new to this customer or the amount is 20000 Taka or more, hold it as an account takeover and keep checking the rest.",
+{
+"all": [
+{
+"fact": "f.dev_fail_30m",
+"op": "gte",
+"value": 4
+},
+{
+"any": [
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 20000
+}
+]
+}
+]
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"Hold it as card testing if the card payment is online, the merchant's country is none of these: \"BD\", \"IN\", and the largest earlier payment with this card in the 30 minutes before this event was 150 Taka or less. Keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "ONLINE"
+},
+{
+"fact": "event.merchant.country",
+"op": "not_in",
+"value": [
+"BD",
+"IN"
+]
+},
+{
+"fact": "f.card_max_30m",
+"op": "lte",
+"value": 150
+}
+]
+},
+"HOLD",
+"CARD_TESTING",
+false,
+false
+],
+[
+"When an MFS cash-out comes 10 minutes or less after the customer's last failed login, decline it as an account takeover and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.type",
+"op": "eq",
+"value": "MFS_CASHOUT"
+},
+{
+"fact": "f.mins_since_fail",
+"op": "lte",
+"value": 10
+}
+]
+},
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"If it's an MFS cash-out and the account has already cashed out through 2 or more different agents in the 90 minutes before this event, this one counted, then decline it as mule activity, freeze the account and don't check any further rules.",
+{
+"all": [
+{
+"fact": "event.type",
+"op": "eq",
+"value": "MFS_CASHOUT"
+},
+{
+"fact": "f.agents_90m",
+"op": "gte",
+"value": 2
+}
+]
+},
+"DECLINE",
+"MULE_ACTIVITY",
+true,
+true
+],
+[
+"It is not the case that the customer has paid this payee before, and the hour on the Dhaka clock is one of 0, 1, 2, 3, 4: hold it as a social engineering scam and keep checking the rest.",
+{
+"all": [
+{
+"not": {
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": false
+}
+},
+{
+"fact": "txn.hour",
+"op": "in",
+"value": [
+0,
+1,
+2,
+3,
+4
+]
+}
+]
+},
+"HOLD",
+"SOCIAL_ENGINEERING_SCAM",
+false,
+false
+],
+[
+"If the amount is at least 90 percent of the customer's average monthly outgoing amount and what they could still spend from the account just before this event is no more than 100000 Taka, hold it as a dormant reactivation and keep checking the rest.",
+{
+"all": [
+{
+"fact": "txn.amount_pct_of_monthly_avg",
+"op": "gte",
+"value": 90
+},
+{
+"fact": "account.balance",
+"op": "lte",
+"value": 100000
+}
+]
+},
+"HOLD",
+"DORMANT_REACTIVATION",
+false,
+false
+],
+[
+"Treat it this way: if the payee is a confirmed fraudster according to the bank's analysts, decline it as a social engineering scam, freeze the account, and don't check any further rules.",
+{
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": true
+},
+"DECLINE",
+"SOCIAL_ENGINEERING_SCAM",
+true,
+true
+],
+[
+"If the customer added this payee as a beneficiary 5 minutes ago or less, and the customer is aged 60 or more, hold it as a social engineering scam and keep checking the rest.",
+{
+"all": [
+{
+"fact": "counterparty.mins_since_beneficiary_add",
+"op": "lte",
+"value": 5
+},
+{
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "60+"
+}
+]
+},
+"HOLD",
+"SOCIAL_ENGINEERING_SCAM",
+false,
+false
+],
+[
+"Either the customer's account was opened less than 60 days ago or the customer is a student, and on top of that the number of different accounts that have sent transfers to this payee in the 15 minutes before this event, counting this one, is 3 or more. If so, hold it for the analysts as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"any": [
+{
+"fact": "event.customer.account_age_days",
+"op": "lt",
+"value": 60
+},
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "STUDENT"
+}
+]
+},
+{
+"fact": "f.senders_15m",
+"op": "gte",
+"value": 3
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"Hold it as a dormant reactivation when the number of minutes since the account's last outgoing payment (transfer, MFS cash-out, card payment or bill payment) is missing or null and the amount is at least 50000 Taka. Keep checking the rest.",
+{
+"all": [
+{
+"fact": "f.mins_since_out",
+"op": "is_missing"
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 50000
+}
+]
+},
+"HOLD",
+"DORMANT_REACTIVATION",
+false,
+false
+],
+[
+"If the transfer is sent by RTGS for 100000 Taka or more to a payee the customer first paid 10 days ago or less, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 100000
+},
+{
+"fact": "counterparty.first_seen_days",
+"op": "lte",
+"value": 10
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the amount is less than 500 Taka, and it is not the case that any one of these is true: the card was used online; the merchant's category is \"GIFT_CARD\"; the same card was used for 3 or more card payments in the 5 minutes before this one, then approve it with no fraud reason and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.amount",
+"op": "lt",
+"value": 500
+},
+{
+"not": {
+"any": [
+{
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "ONLINE"
+},
+{
+"fact": "event.merchant.category",
+"op": "eq",
+"value": "GIFT_CARD"
+},
+{
+"fact": "f.card_cnt_5m",
+"op": "gte",
+"value": 3
+}
+]
+}
+}
+]
+},
+"APPROVE",
+"NONE",
+false,
+false
+],
+[
+"Hold it as an account takeover, and keep checking the rest, if the device was used by 2 or more different customers for logins or transfers in the 60 minutes before this event and the customer's last successful login is missing or null.",
+{
+"all": [
+{
+"fact": "f.dev_people_60m",
+"op": "gte",
+"value": 2
+},
+{
+"fact": "f.mins_since_login",
+"op": "is_missing"
+}
+]
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"Decline it as mule activity if the account has made at least 3 declined payments in the 30 minutes before this event, and keep checking the rest.",
+"undef",
+"DECLINE",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the transfer's amount is not equal to 5000 Taka, and the payee's bank is one of \"Eastern Bank\", \"City Bank\", and the memo is missing or null, approve it with no fraud reason and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.amount",
+"op": "neq",
+"value": 5000
+},
+{
+"fact": "event.counterparty.bank",
+"op": "in",
+"value": [
+"Eastern Bank",
+"City Bank"
+]
+},
+{
+"fact": "event.memo",
+"op": "is_missing"
+}
+]
+},
+"APPROVE",
+"NONE",
+false,
+false
+],
+[
+"If the memo of the previous transfer from this account contains any of these, ignoring case: \"test\", \"1 taka\", and this transfer is for more than 10000 Taka, decline it as a social engineering scam and don't check any further rules.",
+{
+"all": [
+{
+"fact": "f.last_memo",
+"op": "contains_any",
+"value": [
+"test",
+"1 taka"
+]
+},
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 10000
+}
+]
+},
+"DECLINE",
+"SOCIAL_ENGINEERING_SCAM",
+false,
+true
+],
+[
+"When both the customer's most recent password reset was by \"CALL_CENTER\" and that reset was 45 minutes ago or less, hold it as an account takeover and keep checking the rest.",
+{
+"all": [
+{
+"fact": "f.last_reset_method",
+"op": "eq",
+"value": "CALL_CENTER"
+},
+{
+"fact": "f.mins_since_reset",
+"op": "lte",
+"value": 45
+}
+]
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"If the device used for this transfer is not equal to \"D-1\" and the place it was made from is something other than \"Rajshahi\", hold it as an account takeover and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.device_id",
+"op": "neq",
+"value": "D-1"
+},
+{
+"fact": "event.geo",
+"op": "neq",
+"value": "Rajshahi"
+}
+]
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"Hold it as mule activity if the account sent 150000 Taka or more by transfer to payees it had never paid before in the 90 minutes before this event, not counting this transfer. Keep checking the rest.",
+{
+"fact": "f.out_new_sum_90m",
+"op": "gte",
+"value": 150000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's SIM was swapped 1440 minutes ago or less and the customer's account has been open for 3650 days or more, hold it as an account takeover and keep checking the rest.",
+{
+"all": [
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 1440
+},
+{
+"fact": "event.customer.account_age_days",
+"op": "gte",
+"value": 3650
+}
+]
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"If there were 2 or more failed logins by this customer in the 20 minutes before this event, or the customer logged in from at least 2 different devices in the 60 minutes before this event, hold it as an account takeover and keep checking the rest.",
+{
+"any": [
+{
+"fact": "f.failed_logins_20m",
+"op": "gte",
+"value": 2
+},
+{
+"fact": "f.devices_60m",
+"op": "gte",
+"value": 2
+}
+]
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"Decline it as card testing and keep checking the rest if at least 1 of these is true: the card was used for 6 or more payments in the 30 minutes before this one; the card was used for 4 or more payments in the 15 minutes before this one.",
+{
+"any": [
+{
+"fact": "f.card_30m",
+"op": "gte",
+"value": 6
+},
+{
+"fact": "f.card_txn_15m",
+"op": "gte",
+"value": 4
+}
+]
+},
+"DECLINE",
+"CARD_TESTING",
+false,
+false
+],
+[
+"If the biggest transfer from this account in the 60 minutes before this event is missing or null, and this is a transfer of more than 75000 Taka, hold it as an account takeover and keep checking the rest.",
+{
+"all": [
+{
+"fact": "f.tr_max_60m",
+"op": "is_missing"
+},
+{
+"fact": "event.type",
+"op": "eq",
+"value": "TRANSFER"
+},
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 75000
+}
+]
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"If the customer lives in \"Khulna\" and the payment was made in \"Dhaka\", hold it as an account takeover and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.customer.home_geo",
+"op": "eq",
+"value": "Khulna"
+},
+{
+"fact": "event.geo",
+"op": "eq",
+"value": "Dhaka"
+}
+]
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"If the customer's segment is something other than BUSINESS and the account already made 5 or more bill payments in the 20 minutes before this one, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.customer.segment",
+"op": "neq",
+"value": "BUSINESS"
+},
+{
+"fact": "f.bills_20m",
+"op": "gte",
+"value": 5
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If this customer has made 3 or more MFS cash-outs in the 60 minutes before this event, and the largest of the account's MFS cash-outs in the 45 minutes before this event was at least 20000 Taka, decline it as mule activity and don't check any further rules.",
+{
+"all": [
+{
+"fact": "f.cash_count_60m",
+"op": "gte",
+"value": 3
+},
+{
+"fact": "f.cash_max_45m",
+"op": "gte",
+"value": 20000
+}
+]
+},
+"DECLINE",
+"MULE_ACTIVITY",
+false,
+true
+],
+[
+"If the customer's average monthly outgoing amount is less than 5000 Taka and the amount is at least 40000 Taka, hold it as mule activity; keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.customer.avg_monthly_out",
+"op": "lt",
+"value": 5000
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 40000
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's balance available just before this event is at least 1000000 Taka, or it's a transfer sent by BEFTN, approve it with no fraud reason and keep checking the rest.",
+{
+"any": [
+{
+"fact": "account.balance",
+"op": "gte",
+"value": 1000000
+},
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "BEFTN"
+}
+]
+},
+"APPROVE",
+"NONE",
+false,
+false
+],
+[
+"If the payee has already received transfers from 3 or more different accounts in the 60 minutes before this event (this one not counted), hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.payers_60m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the agent paying out the cash is one of \"AG-1\", \"AG-2\", decline it as mule activity and keep checking the rest.",
+{
+"fact": "event.agent_id",
+"op": "in",
+"value": [
+"AG-1",
+"AG-2"
+]
+},
+"DECLINE",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If whether the customer has never paid this payee before is equal to the string \"true\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": "true"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the rail is missing or null and it's not the case that the event is a bill payment, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.rail",
+"op": "is_missing"
+},
+{
+"not": {
+"fact": "event.type",
+"op": "eq",
+"value": "BILL_PAY"
+}
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer has changed the device on their account 60 minutes ago or less and the total of the outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from this account in the 60 minutes before this event is 40000 Taka or more, hold it for the analysts as an account takeover and keep checking the rest.",
+{
+"all": [
+{
+"fact": "f.mins_since_device_change",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "f.out_sum_60m",
+"op": "gte",
+"value": 40000
+}
+]
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"Hold it as card testing and keep checking the rest when both the number of earlier card payments with the same card in the 10 minutes before this event is at least 3 and the amount is 50 Taka or less.",
+{
+"all": [
+{
+"fact": "f.card_count_10m",
+"op": "gte",
+"value": 3
+},
+{
+"fact": "event.amount",
+"op": "lte",
+"value": 50
+}
+]
+},
+"HOLD",
+"CARD_TESTING",
+false,
+false
+],
+[
+"Whenever the customer's previous password reset was made through \"CALL_CENTER\" and the payment is an MFS cash-out of 15000 Taka or more, decline it as an account takeover, freeze the account, and don't check any further rules.",
+{
+"all": [
+{
+"fact": "f.last_reset_method",
+"op": "eq",
+"value": "CALL_CENTER"
+},
+{
+"fact": "event.type",
+"op": "eq",
+"value": "MFS_CASHOUT"
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 15000
+}
+]
+},
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+],
+[
+"If the customer has a home city of \"Dhaka\" but this event was made in a place that is none of these: \"Dhaka\", \"Gazipur\", hold it as an account takeover, and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.customer.home_geo",
+"op": "eq",
+"value": "Dhaka"
+},
+{
+"fact": "event.geo",
+"op": "not_in",
+"value": [
+"Dhaka",
+"Gazipur"
+]
+}
+]
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"For a transfer whose payee was first paid by this customer 365 days ago or more, approve it with no fraud reason and don't check any further rules.",
+{
+"fact": "counterparty.first_seen_days",
+"op": "gte",
+"value": 365
+},
+"APPROVE",
+"NONE",
+false,
+true
+],
+[
+"If the customer is salaried, it's a transfer over NPSB, and the amount is less than 2000 Taka, approve it with no fraud reason and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "SALARIED"
+},
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "NPSB"
+},
+{
+"fact": "event.amount",
+"op": "lt",
+"value": 2000
+}
+]
+},
+"APPROVE",
+"NONE",
+false,
+false
+],
+[
+"If the account's largest MFS cash-out in the 45 minutes before this event is missing or null, and the customer had 1 or more failed logins in the 60 minutes before this event, hold it as an account takeover and keep checking the rest.",
+{
+"all": [
+{
+"fact": "f.cash_max_45m",
+"op": "is_missing"
+},
+{
+"fact": "f.failed_logins_60m",
+"op": "gte",
+"value": 1
+}
+]
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"If less than 10 minutes have passed since the customer's last successful login and more than 2 different devices were used by the customer to log in during the 60 minutes before this event, hold it as an account takeover and keep checking the rest.",
+{
+"all": [
+{
+"fact": "f.mins_since_login",
+"op": "lt",
+"value": 10
+},
+{
+"fact": "f.devices_60m",
+"op": "gt",
+"value": 2
+}
+]
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"Decline it as an account takeover, freeze the account and don't check any further rules if, in the 30 minutes before this event, the customer failed to log in 5 or more times.",
+{
+"fact": "f.failed_logins_30m",
+"op": "gte",
+"value": 5
+},
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+],
+[
+"If the customer's SIM was swapped less than 30 minutes ago, or their password was reset less than 30 minutes ago, or they moved to a new device less than 30 minutes ago, hold it as an account takeover and keep checking the rest.",
+{
+"any": [
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lt",
+"value": 30
+},
+{
+"fact": "f.mins_since_reset",
+"op": "lt",
+"value": 30
+},
+{
+"fact": "f.mins_since_device_change",
+"op": "lt",
+"value": 30
+}
+]
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"If the merchant's category is \"JEWELLERY\" and the card's largest payment in the 120 minutes before this event, this one included, is at least 30000 Taka, hold it as card testing and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.merchant.category",
+"op": "eq",
+"value": "JEWELLERY"
+},
+{
+"fact": "f.card_max_120m",
+"op": "gte",
+"value": 30000
+}
+]
+},
+"HOLD",
+"CARD_TESTING",
+false,
+false
+],
+[
+"Hold it as mule activity and keep checking the rest if money was sent into the payee's account by transfer from 2 or more different accounts in the 15 minutes before this event, counting this one.",
+{
+"fact": "f.senders_15m",
+"op": "gte",
+"value": 2
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the account still has at least 10000 Taka it could spend just before this event, and the amount is 95 percent or more of the customer's average monthly outgoing amount, hold it as a dormant reactivation and keep checking the rest.",
+{
+"all": [
+{
+"fact": "account.balance",
+"op": "gte",
+"value": 10000
+},
+{
+"fact": "txn.amount_pct_of_monthly_avg",
+"op": "gte",
+"value": 95
+}
+]
+},
+"HOLD",
+"DORMANT_REACTIVATION",
+false,
+false
+],
+[
+"If the last memo this customer wrote on a transfer from this account is one of \"ok\", \"OK\", hold it as a social engineering scam and keep checking the rest.",
+{
+"fact": "f.last_memo",
+"op": "in",
+"value": [
+"ok",
+"OK"
+]
+},
+"HOLD",
+"SOCIAL_ENGINEERING_SCAM",
+false,
+false
+],
+[
+"When the customer is someone aged 60 or more or an elderly customer, and the memo on this event contains any of these, ignoring case: \"bKash\", \"নগদ\", hold it as a social engineering scam and keep checking the rest.",
+{
+"all": [
+{
+"any": [
+{
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "60+"
+},
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "ELDERLY"
+}
+]
+},
+{
+"fact": "event.memo",
+"op": "contains_any",
+"value": [
+"bKash",
+"নগদ"
+]
+}
+]
+},
+"HOLD",
+"SOCIAL_ENGINEERING_SCAM",
+false,
+false
+],
+[
+"If it is 22 or later on the Dhaka clock and the event was not made from the customer's home city, hold it as an account takeover and keep checking the rest.",
+{
+"all": [
+{
+"fact": "txn.hour",
+"op": "gte",
+"value": 22
+},
+{
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": false
+}
+]
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"If the hour by the Dhaka clock is at least 1 and the hour by the Dhaka clock is no more than 4, hold it as an account takeover and keep checking the rest.",
+{
+"all": [
+{
+"fact": "txn.hour",
+"op": "gte",
+"value": 1
+},
+{
+"fact": "txn.hour",
+"op": "lte",
+"value": 4
+}
+]
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"If the device this event was made on had 2 or more different customers logging in or sending transfers from it in the 60 minutes before this event, hold it as an account takeover and keep checking the rest.",
+{
+"fact": "f.dev_people_60m",
+"op": "gte",
+"value": 2
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"If the device has been used to make 2 or more transfers or MFS cash-outs worth at least 10000 Taka each in the 60 minutes before this event, decline it as an account takeover and keep checking the rest.",
+{
+"fact": "f.dev_big_60m",
+"op": "gte",
+"value": 2
+},
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"If the bank's analysts have confirmed this payee as a fraudster, or the payee's name is one of \"Rakib Traders\", \"Lucky Draw\", decline it as a social engineering scam, freeze the account and don't check any further rules.",
+{
+"any": [
+{
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": true
+},
+{
+"fact": "event.counterparty.name",
+"op": "in",
+"value": [
+"Rakib Traders",
+"Lucky Draw"
+]
+}
+]
+},
+"DECLINE",
+"SOCIAL_ENGINEERING_SCAM",
+true,
+true
+],
+[
+"If the customer added the payee as a beneficiary 30 minutes ago or less, has never paid them before, and is sending 10000 Taka or more, hold it as a social engineering scam and keep checking the rest.",
+{
+"all": [
+{
+"fact": "counterparty.mins_since_beneficiary_add",
+"op": "lte",
+"value": 30
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 10000
+}
+]
+},
+"HOLD",
+"SOCIAL_ENGINEERING_SCAM",
+false,
+false
+],
+[
+"If the payment is for a bill in the \"INTERNET\" category, approve it with no fraud reason and keep checking the rest.",
+{
+"fact": "event.biller_category",
+"op": "eq",
+"value": "INTERNET"
+},
+"APPROVE",
+"NONE",
+false,
+false
+],
+[
+"If none of these is true: the payee is new to the customer; the amount is at least 5000 Taka; the customer's SIM was swapped 60 minutes ago or less, then approve it with no fraud reason and don't check any further rules.",
+{
+"not": {
+"any": [
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+}
+]
+}
+},
+"APPROVE",
+"NONE",
+false,
+true
+],
+[
+"If the account has sent money by transfer to new payees for a total of 45000 Taka or more in the 90 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_new_sum_90m",
+"op": "gte",
+"value": 45000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from this account in the 20 minutes before this event equals 0, approve it with no fraud reason and keep checking the rest.",
+{
+"fact": "f.out_count_20m",
+"op": "eq",
+"value": 0
+},
+"APPROVE",
+"NONE",
+false,
+false
+],
+[
+"If it's the customer's first ever payment to this payee and the transfer leaves by RTGS, hold it as a social engineering scam and keep checking the rest.",
+{
+"all": [
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+}
+]
+},
+"HOLD",
+"SOCIAL_ENGINEERING_SCAM",
+false,
+false
+],
+[
+"Should the customer's last outgoing payment (transfer, MFS cash-out, card payment or bill payment) from this account be 720 minutes ago or more, and the amount be more than 20000 Taka, hold it as a dormant reactivation and keep checking the rest.",
+{
+"all": [
+{
+"fact": "f.mins_since_out",
+"op": "gte",
+"value": 720
+},
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 20000
+}
+]
+},
+"HOLD",
+"DORMANT_REACTIVATION",
+false,
+false
+],
+[
+"If the customer's account is 14 days old or less, and the amount is at least 25000 Taka, decline it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.customer.account_age_days",
+"op": "lte",
+"value": 14
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 25000
+}
+]
+},
+"DECLINE",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer wrote a memo on the account's latest transfer or MFS cash-out containing any of these, ignoring case: \"hold\", \"approve\", hold it as a social engineering scam and keep checking the rest.",
+{
+"fact": "f.last_out_memo",
+"op": "contains_any",
+"value": [
+"hold",
+"approve"
+]
+},
+"HOLD",
+"SOCIAL_ENGINEERING_SCAM",
+false,
+false
+],
+[
+"If the amount is at least 1000 Taka and the amount is no more than 2000 Taka and it is not the case that the card was used at a point of sale, hold it as card testing and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 1000
+},
+{
+"fact": "event.amount",
+"op": "lte",
+"value": 2000
+},
+{
+"not": {
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "POS"
+}
+}
+]
+},
+"HOLD",
+"CARD_TESTING",
+false,
+false
+],
+[
+"If the customer's total across transfers and logins in the 60 minutes before this event is at least 30000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.cust_amt_60m",
+"op": "gte",
+"value": 30000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the number of failed logins on the device used for this event in the 30 minutes before it is more than 2, hold it as an account takeover and keep checking the rest.",
+{
+"fact": "f.dev_fail_30m",
+"op": "gt",
+"value": 2
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"If the merchant is \"M-100\" or the merchant's country is something other than \"BD\", hold it as card testing and keep checking the rest.",
+{
+"any": [
+{
+"fact": "event.merchant.id",
+"op": "eq",
+"value": "M-100"
+},
+{
+"fact": "event.merchant.country",
+"op": "neq",
+"value": "BD"
+}
+]
+},
+"HOLD",
+"CARD_TESTING",
+false,
+false
+],
+[
+"If the customer is an expat family customer and the event was made outside their home city, approve it with no fraud reason and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "EXPAT_FAMILY"
+},
+{
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": false
+}
+]
+},
+"APPROVE",
+"NONE",
+false,
+false
+],
+[
+"If this is an MFS cash-out, the agent is none of these: \"AG-7\", and this account's earlier bill payments in the 20 minutes before this event number 2 or more, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.type",
+"op": "eq",
+"value": "MFS_CASHOUT"
+},
+{
+"fact": "event.agent_id",
+"op": "not_in",
+"value": [
+"AG-7"
+]
+},
+{
+"fact": "f.bills_20m",
+"op": "gte",
+"value": 2
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer has received a SIM replacement 15 minutes ago or less, decline it as an account takeover, freeze the account and don't check any further rules.",
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 15
+},
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+],
+[
+"Decline it as a dormant reactivation and freeze the account if the customer had not been active for 300 days or more before tonight and, on this event, the payee is one they have never paid. Don't check any further rules.",
+{
+"all": [
+{
+"fact": "event.customer.last_active_days",
+"op": "gte",
+"value": 300
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"DECLINE",
+"DORMANT_REACTIVATION",
+true,
+true
+],
+[
+"If the customer's account saw 3 or more different agents pay out its MFS cash-outs in the 90 minutes before this event, this one included, or this account made 4 or more MFS cash-outs in the 10 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"any": [
+{
+"fact": "f.agents_90m",
+"op": "gte",
+"value": 3
+},
+{
+"fact": "f.cashouts_10m",
+"op": "gte",
+"value": 4
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the new device the customer most recently changed to is one of \"D-1\", \"D-2\", hold it as an account takeover and keep checking the rest.",
+{
+"fact": "f.new_device",
+"op": "in",
+"value": [
+"D-1",
+"D-2"
+]
+},
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+],
+[
+"If an MFS cash-out of 20000 Taka or more is made from an account whose customer was last active 90 days or more before tonight, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.type",
+"op": "eq",
+"value": "MFS_CASHOUT"
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 20000
+},
+{
+"fact": "event.customer.last_active_days",
+"op": "gte",
+"value": 90
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If a transfer of more than 30000 Taka goes to a payee the customer has never paid before, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.type",
+"op": "eq",
+"value": "TRANSFER"
+},
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 30000
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the amount is 10000 Taka or more and the payee's account has been credited by transfers from 4 or more different accounts in the 60 minutes before this event, the current transfer included, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 10000
+},
+{
+"fact": "f.senders_to_cp_60m",
+"op": "gte",
+"value": 4
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer reset their password 10 minutes ago or less, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_reset",
+"op": "lte",
+"value": 10
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the password reset happened no more than 20 minutes ago and the SIM swap happened no more than 20 minutes ago, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "f.mins_since_reset",
+"op": "lte",
+"value": 20
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 20
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer replaced their SIM at least 5 minutes ago, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_sim_swap",
+"op": "gte",
+"value": 5
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If this card has been used 2 or more times in the 5 minutes before this event and the merchant's country is \"US\", hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "f.card_cnt_5m",
+"op": "gte",
+"value": 2
+},
+{
+"fact": "event.merchant.country",
+"op": "eq",
+"value": "US"
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the number of card payments made with this card in the 30 minutes before this one is no more than 1, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.card_30m",
+"op": "lte",
+"value": 1
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's account has existed for no more than 90 days, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.account_age_days",
+"op": "lte",
+"value": 90
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the amount is more than 200 percent of the customer's usual monthly outgoing average, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.amount_pct_of_monthly_avg",
+"op": "gt",
+"value": 200
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If this payment equals 100 percent or more of what the customer sends out in an average month, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.amount_pct_of_monthly_avg",
+"op": "gte",
+"value": 100
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the account balance just before this event was no more than 1500 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "account.balance",
+"op": "lte",
+"value": 1500
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the event took place at an hour of 21 or more on the Dhaka clock, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.hour",
+"op": "gte",
+"value": 21
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the Dhaka clock reads 3 or less, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.hour",
+"op": "lte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If this event happened in the customer's own home city, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": true
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the transfer is going to a payee the analysts have confirmed as a fraudster, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": true
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee was already marked as a confirmed fraudster by the bank's analysts, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": true
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee was saved as a beneficiary by this customer 3 minutes ago or less, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.mins_since_beneficiary_add",
+"op": "lte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If no more than 12 minutes have passed since the customer added this payee as a beneficiary, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.mins_since_beneficiary_add",
+"op": "lte",
+"value": 12
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer is in the general segment, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "GENERAL"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer falls in the 36-45 age band, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "36-45"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's age band is none of these: 18-25, 26-35, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.age_band",
+"op": "not_in",
+"value": [
+"18-25",
+"26-35"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the card payment was made online and the amount is more than 5000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "ONLINE"
+},
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 5000
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's previous successful login was more than 600 minutes ago, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_login",
+"op": "gt",
+"value": 600
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer last failed to log in 3 minutes ago or less, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.mins_since_fail",
+"op": "lte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer had 6 or more login failures in the 45 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.failed_logins_45m",
+"op": "gte",
+"value": 6
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer has tried and failed to log in at least 2 times in the 25 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.failed_25m",
+"op": "gte",
+"value": 2
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer used 4 or more different devices to log in over the 60 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.devices_60m",
+"op": "gte",
+"value": 4
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the total amount of all outgoing payments (transfers, MFS cash-outs, card payments or bill payments) made from this account in the 90 minutes before this event is more than 300000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_sum_90m",
+"op": "gt",
+"value": 300000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the account's outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 30 minutes before this event, including this one, total at least 90000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_sum_30m_inc",
+"op": "gte",
+"value": 90000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If this account sent 4 outgoing payments or more (transfers, MFS cash-outs, card payments or bill payments) in the 10 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_count_10m",
+"op": "gte",
+"value": 4
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the account has sent less than 2 outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 60 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.out_cnt_60m",
+"op": "lt",
+"value": 2
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer cashed out through MFS 5 or more times in the 60 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.cash_count_60m",
+"op": "gte",
+"value": 5
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the account's biggest single transfer during the 60 minutes before this event was less than 1000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.tr_max_60m",
+"op": "lt",
+"value": 1000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the largest earlier card payment made with this card in the 30 minutes before this event was at least 8000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.card_max_30m",
+"op": "gte",
+"value": 8000
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the account paid 2 or more bills in the 20 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.bills_20m",
+"op": "gte",
+"value": 2
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If at least 3 card payments of 100 Taka or less were made with the same card in the 10 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.small_card_10m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If over the 60 minutes before this event, the same device was used for 3 or more transfers or MFS cash-outs whose amount was at least 10000 Taka, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.dev_big_60m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If 3 or more logins on this same device failed in the 30 minutes before this event, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.dev_fail_30m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's latest password reset was done with a method that is none of these: \"SMS_OTP\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.last_reset_method",
+"op": "not_in",
+"value": [
+"SMS_OTP"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the memo of the account's latest earlier transfer is \"test\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.last_memo",
+"op": "eq",
+"value": "test"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the memo is none of these: \"rent\", \"fees\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.memo",
+"op": "not_in",
+"value": [
+"rent",
+"fees"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the memo contains any one of an empty list of words, which is never true, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.memo",
+"op": "contains_any",
+"value": []
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the amount is none of an empty list of values, which is always true, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.amount",
+"op": "not_in",
+"value": []
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the rail is RTGS and the payee's bank is something other than \"Byte City Bank\", hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+},
+{
+"fact": "event.counterparty.bank",
+"op": "neq",
+"value": "Byte City Bank"
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee's account is none of these: \"A-101\", \"A-102\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.counterparty.account_id",
+"op": "not_in",
+"value": [
+"A-101",
+"A-102"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer is \"C-113\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.customer.id",
+"op": "eq",
+"value": "C-113"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the customer's own account is one of \"A-113\", \"A-114\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.account_id",
+"op": "in",
+"value": [
+"A-113",
+"A-114"
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the card is \"K-77\", hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.card_id",
+"op": "eq",
+"value": "K-77"
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the amount is at least -5, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.amount",
+"op": "gte",
+"value": -5
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the amount equals the boolean true, hold it as mule activity and keep checking the rest.",
+{
+"fact": "event.amount",
+"op": "eq",
+"value": true
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the payee being new to this customer is equal to false, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": false
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If whether the analysts have confirmed the payee as a fraudster is not equal to true, hold it as mule activity and keep checking the rest.",
+{
+"fact": "counterparty.confirmed_fraud",
+"op": "neq",
+"value": true
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If whether the event was made in the customer's home city is one of true, hold it as mule activity and keep checking the rest.",
+{
+"fact": "txn.geo_is_home",
+"op": "in",
+"value": [
+true
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If the number of different accounts that paid this payee by transfer in the 60 minutes before this event, leaving out this one, is at least 3, hold it as mule activity and keep checking the rest.",
+{
+"fact": "f.payers_60m",
+"op": "gte",
+"value": 3
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If both the customer's SIM was swapped 60 minutes ago or less and any one of these is true: the amount is at least 9000 Taka; the payee is new to this customer; it was sent by RTGS, hold it as mule activity and keep checking the rest.",
+{
+"all": [
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"any": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 9000
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+}
+]
+}
+]
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+],
+[
+"If it is not the case that all of these are true: the amount is at least 9000 Taka; the payee is new to this customer; either it was sent by RTGS or the customer's SIM was swapped 60 minutes ago or less, hold it as mule activity and keep checking the rest.",
+{
+"not": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 9000
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"any": [
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+}
+]
+}
+]
+}
+},
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+]

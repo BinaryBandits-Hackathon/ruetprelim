@@ -1,6 +1,7 @@
 """Run against a deployed service: python tools/live_check.py https://your-url [nights at once]"""
 import asyncio
 import json
+import logging
 import random
 import sys
 import time
@@ -32,7 +33,13 @@ async def night_0(http):
         await go(seq)
 
 
-async def rush(http, k):
+async def rush(new_client, k):
+    # A pool per night: httpx gets slow, and sends events late, when hundreds share one pool.
+    async with new_client() as http:
+        return await rush_with(http, k)
+
+
+async def rush_with(http, k):
     c = Client(f"LIVE-{k}-{random.random()}", http)
     await c.send(c.start(balance=20000))
     batch = [c.money(i, "BILL_PAY", amount=1000) for i in range(2, 33) if i != 9]   # 9 is lost
@@ -54,14 +61,17 @@ async def rush(http, k):
 
 
 async def main(url, nights=4):
-    limits = httpx.Limits(max_connections=400)
-    async with httpx.AsyncClient(base_url=url.rstrip("/"), timeout=90, limits=limits) as http:
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+
+    def new_client():
+        return httpx.AsyncClient(base_url=url.rstrip("/"), timeout=90)
+    async with new_client() as http:
         health = await http.get("/health")
         assert (health.status_code, health.json()) == (200, {"status": "ok"})
         print("health ok")
         await night_0(http)
         print("Night 0: every graded field matches")
-        slowest = await asyncio.gather(*(rush(http, k) for k in range(nights)))
+        slowest = await asyncio.gather(*(rush(new_client, k) for k in range(nights)))
         print(f"{nights} nights at once, rush of 34 each, one lost event: ok, slowest answer {max(slowest):.2f}s (limit 8s)")
 
 

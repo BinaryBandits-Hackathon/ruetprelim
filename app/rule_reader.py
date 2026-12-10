@@ -83,14 +83,19 @@ def read_outcome(t):
     decision = None
     obj = (r"(?: (?:it|this|that|them|(?:the|this|that|any|such|every|each)(?: such)? (?:event|payment|transaction|transfer|money|request|case|one)|"
            r"(?:a|an) (?:event|payment|transaction)(?= (?:if|when|whenever|where))))?")
-    for pattern, value in DECISIONS:
-        # "hold" also appears in "these conditions hold"; those are cleaned before this point.
-        full = (r"(?:(?:it|this|the (?:event|payment|transaction)) )?(?:(?:should|must|is|gets|has|needs)(?: to)?(?: be)? )?(?:to be )?(?<![\w'])"
-                + pattern + r"(?![\w'])" + obj + r"(?: for (?:the |our |an )?analysts?(?: to (?:review|check|look at))?| for (?:analyst )?review)?")
-        m = re.search(full, t)
-        if m:
-            decision = value
-            t = t[:m.start()] + " " + t[m.end():]
+    # "hold it" is an order; "the account holds 500 Taka" or "3 declined payments" is not. Look for orders first.
+    for needs_object in (True, False):
+        for pattern, value in DECISIONS:
+            # "hold" also appears in "these conditions hold"; those are cleaned before this point.
+            full = (r"(?:(?:it|this|the (?:event|payment|transaction)) )?(?:(?:should|must|is|gets|has|needs)(?: to)?(?: be)? )?(?:to be )?(?<![\w'])(?<!account )(?<!customer )"
+                    + pattern + r"(?![\w'])" + (obj[:-1] if needs_object else obj)
+                    + r"(?: for (?:the |our |an )?analysts?(?: to (?:review|check|look at))?| for (?:analyst )?review)?")
+            m = re.search(full, t)
+            if m:
+                decision = value
+                t = t[:m.start()] + " " + t[m.end():]
+                break
+        if decision:
             break
     if decision is None:
         raise ValueError("no decision found")
@@ -164,6 +169,7 @@ def protect(p):
     t = re.sub(r"missing or (?:is )?null|null or (?:is )?missing|missing \(?(?:or )?null\)?", "zmissing", t)
     t = re.sub(r" (?:city|place|town) or (?:district|city)", " city", t)
     t = re.sub(r"rounded down", " ", t)
+    t = re.sub(r"\btried and (?=failed)|\btried (?:to log in )?but (?=failed)", "", t)
 
     # empty lists and groups
     lead = r"(?:(?:is|are|was|were) )?"
@@ -206,7 +212,7 @@ def protect(p):
             found.append("LOGIN")
         return " zk_" + "_".join(k.replace("_", "") for k in found) + " "
     t = KIND_SEQ.sub(kinds, t)
-    did = r"(?:made|sent|did|done|make|send)"
+    did = r"(?:made|sent|did|done|make|send|making|sending|doing)"
     t = re.sub(rf"(?:logged|log|logs|logging) in(?: to| on)? or (?:{did} )?(?:an? )?(?:money )?(?:transfers?|transferred)(?: money)?", " zk_LOGIN_TRANSFER ", t)
     t = re.sub(rf"(?:{did} (?:an? )?transfers?|transferred(?: money)?) or (?:logged|log) in", " zk_LOGIN_TRANSFER ", t)
 
@@ -223,13 +229,14 @@ def protect(p):
     t = re.sub(rf"(?:equals|equal to|exactly|precisely) {n}(?!\w)", r" zeq_\1", t)
 
     # windows: "in the 10 minutes before this one"
+    t = re.sub(r"(?:up )?(?:to|until) and including (?:this|the current)(?: (?:one|event|payment|transaction|transfer|cash-?out))?(?!\w)", "before this one including this one", t)
     t = re.sub(r"(?:(?:in|over|during|across|within|for|inside) )?(?:the |a |these )?(?:last |past |previous |preceding )?(?<![\w-])(\d+)[- ]minutes?(?: window| period| span)?"
                r"(?= (?:(?:just|right|immediately|directly) )?(?:before|leading up|prior|up to|preceding|ending|that|so far)|,| ?\.| ?$| and | or |;| from| on | by | to | is | was | has | the | this | with| \()"
                r"(?! ago)", r" zw_\1 ", t)
     t = re.sub(r" +", " ", t)
     t = re.sub(r"(zw_\d+) (?:that )?(?:(?:just|right|immediately|directly) )?(?:(?:came |come )?before|leading up to|prior to|preceding|ending (?:at|with)) (?:(?:this|the current|the present|that)(?: (?:very|current|same))?(?: (?:one|event|payment|transaction|transfer|login|cash-?out|card payment|bill payment|moment))?|it|now)(?!\w)", r"\1 ", t)
 
-    t = re.sub(r"\bthis (?:event|one|payment|transaction) (?:and|plus|together with) (?=(?:the|all|any|its|earlier)[\w' ]{0,30}(?:earlier|previous|other)\b)", " including this one ", t)
+    t = re.sub(r"(?<!including )(?<!counting )(?<!with )\bthis (?:event|one|payment|transaction) (?:and|plus|together with) (?=(?:the|all|any|its|earlier)[\w' ]{0,30}(?:earlier|previous|other)\b)", " including this one ", t)
 
     # parentheses: an explanation stays one phrase, a real group keeps its structure
     t = re.sub(r"\((?:[1-9a-f]|i{1,3}|iv|v)\)", " ; ", t)
@@ -342,9 +349,26 @@ def tokenize(t, reader):
                 tokens[k] = ("leaf", text + " " + tokens[k][1])
                 i = k
                 continue
-            i += 1           # nothing to attach it to
+            i += 1           # nothing to attach it to: keep it only if it means something by itself
+            before = len(reader.unknown)
+            reader.leaf(text)
+            if len(reader.unknown) == before:
+                glued.append((kind, text))
+            del reader.unknown[before:]
             continue
         glued.append(tokens[i])
+        i += 1
+
+    # A comma can cut one statement in two: "3 or more accounts, this one included, have sent ...".
+    # Two neighbours that mean nothing alone but something together are one phrase.
+    i = 0
+    while i + 2 < len(glued):
+        (a, text), (b, _), (c, after) = glued[i:i + 3]
+        if a == c == "leaf" and b == "," and "zw_" in text + after and (reader.op_value(text) is None or reader.op_value(after) is None):
+            alone = reader.known(reader.leaf, text) and reader.known(reader.leaf, after)
+            if not alone and reader.known(reader.leaf, text + " " + after):
+                glued[i:i + 3] = [("leaf", text + " " + after)]
+                continue
         i += 1
     return glued
 
@@ -493,4 +517,6 @@ def read_rule(text):
             parts.append(got)
         if tree.peek() == "zclose":
             tree.i += 1
+    if not parts and "zalways" not in p.text:
+        parts = [reader.undefined(text)]     # a condition we lost must never turn into "always true"
     return {"when": join("all", parts), "then": then, "stop": stop, "unknown": reader.unknown}
