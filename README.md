@@ -3,6 +3,32 @@
 Real-time fraud rule engine for the BYTE CITY AI Hackathon (RUET CSE Fest 2K27), Mission 01.
 It exposes `GET /health` and `POST /decide`.
 
+**Live:** https://binary-bandits-ruet-prelims.onrender.com ([health check](https://binary-bandits-ruet-prelims.onrender.com/health))
+
+## Status
+
+| Part | State |
+|---|---|
+| Validation and error codes | Done |
+| Event order, gaps, duplicates, late events | Done |
+| Ledger, holds, hourly capacity, freezes, verdicts | Done |
+| Every fact and feature of the keyword table | Done |
+| English rule reader | Done; see the latest fixes below |
+| Deployment | Live on Render (Docker, Singapore, one instance) |
+
+Checked on 10 December 2026, before this README update:
+
+- 784 automated tests pass.
+- Night 0 matches on every graded field, on the live URL.
+- 8 nights at once with about 30 requests each: slowest answer 3.65 s on the live URL (limit 8 s).
+- A separate 76-check audit written from the two PDFs passes on the live URL.
+
+Latest fixes to the rule reader (`tests/test_rules_second_fact.py`):
+
+- "... in the 10 minutes before this one, and this payment is 5000 Taka or more" keeps its second condition.
+- "... and it happened 45 minutes ago or less" refers to the event named just before.
+- A second comparison in a time-window phrase is never dropped silently.
+
 ## Run it
 
 ```
@@ -22,6 +48,12 @@ A `Dockerfile` is included; it listens on `$PORT` (default 8000).
 .venv/Scripts/python tools/live_check.py https://your-deployed-url
 .venv/Scripts/python tools/check_rule.py "If the amount is 5000 Taka or more, hold it ..."
 ```
+
+## Deployment
+
+Render builds the `Dockerfile` from `main`; no environment variables are needed. The health check path is `/health`.
+UptimeRobot calls `/health` every 5 minutes so that the free instance does not go to sleep.
+A restart or redeploy clears the nights in memory, so never deploy while nights are being played.
 
 ## How it works
 
