@@ -1,0 +1,423 @@
+"""Pass 4 of the rule reader: one phrase -> one {"fact", "op", "value"}.
+
+A phrase is recognised by what it talks about (which events, count or sum,
+which window, the same card or device ...), never by a fixed sentence.
+Anything the keyword table does not define becomes an "undefined" fact,
+which is always missing, exactly as Rule Language 1.6 item 5 asks.
+"""
+import re
+
+OUT4 = frozenset(("TRANSFER", "MFS_CASHOUT", "CARD_TXN", "BILL_PAY"))
+SQUASHED = {"TRANSFER": "TRANSFER", "MFSCASHOUT": "MFS_CASHOUT", "CARDTXN": "CARD_TXN",
+            "BILLPAY": "BILL_PAY", "LOGIN": "LOGIN"}
+LOGIN_RE = r"log(?:ged|ging|s)?[- ]?(?:in|ins|on)\b|sign(?:ed)?[- ]?in"
+FAIL_RE = r"\bfail|unsuccessful|did(?: not|n't) (?:work|succeed)|not succeed"
+LATEST_RE = r"\b(?:latest|last|previous|most recent|prior|earlier|most recently)\b"
+EXCLUDE_RE = (r"(?:not|without|doesn't|isn't) (?:counting|including|count|included|counted|to include)|excluding|"
+              r"leaving (?:this|the current)[\w ]* out|leaving out|excluded|aside from this|not itself|"
+              r"apart from this|other than this (?:one|event|payment|transfer)|before counting|doesn't count|does not count")
+THIS_ONE = r"(?:\b(?:this|the current|the present)\b(?! (?:account|payee|card(?! payment)|device|customer|same))|\bitself\b)"
+INCLUDE_RE = (r"\b(?:including|counting|count|counts|counted|included|includes|include|together with|adding|with)\b(?: \w+){0,3}? " + THIS_ONE + "|"
+              + THIS_ONE + r"(?: (?:one|event|payment|transaction|transfer|cash-?out))?(?: itself)?(?: is| also| too| being| as well)* (?:included|counts?|counted|including)\b|with this one|this one too")
+NEW_RE = (r"\bnever (?:been )?(?:paid|sent|transferred|made)|not (?:yet )?(?:been )?paid|\bnever before (?:been )?paid|"
+          r"hasn't (?:ever )?paid|haven't (?:ever )?paid|\bnew\b[\w' ]*\bpayee|"
+          r"payee\b[\w' ]*\bnew\b|for the (?:very )?first time|first[- ]time payee|first(?:-ever)? (?:payment|transfer) to|brand[- ]new|"
+          r"(?:has|have|had|already|'ve)(?: \w+)? paid[\w' ]*\bbefore|already paid|paid before|no (?:earlier|previous) payments? to")
+SEGMENTS = [("STUDENT", r"\bstudents?\b"), ("SALARIED", r"\bsalaried\b"), ("BUSINESS", r"\bbusiness"),
+            ("ELDERLY", r"\belderly\b"), ("EXPAT_FAMILY", r"\bexpat"), ("GENERAL", r"\bgeneral\b")]
+RAILS = [("NPSB", r"\bnpsb\b"), ("BEFTN", r"\bbeftn\b"), ("RTGS", r"\brtgs\b"), ("INTERNAL", r"\binternal")]
+MODES = [("ONLINE", r"\bonline\b"), ("POS", r"\bpos\b|point[- ]of[- ]sale|in person")]
+BANDS = [("18-25", r"\b18\D+25\b"), ("26-35", r"\b26\D+35\b"), ("36-45", r"\b36\D+45\b"), ("46-59", r"\b46\D+59\b"),
+         ("60+", r"60\+|zgte_60")]
+TYPES = [("SALARY_CREDIT", r"salary credit"), ("REMITTANCE_IN", r"remittance"), ("SIM_SWAP", r"sim(?: card)? swap"),
+         ("PASSWORD_RESET", r"password reset"), ("BENEFICIARY_ADD", r"beneficiary add"),
+         ("DEVICE_CHANGE", r"device change"), ("ANALYST_VERDICT", r"analysts?'? verdict"),
+         ("MFS_CASHOUT", r"cash[- ]?outs?\b"), ("CARD_TXN", r"card (?:payment|transaction|charge|purchase)"),
+         ("BILL_PAY", r"bill payment|\bbill\b"), ("TRANSFER", r"\btransfers?\b"), ("LOGIN", LOGIN_RE)]
+NEG_RE = r"not equal to|not equal|(?:something|anything|one|anyone|someone) other than|other than|differs? from|different from"
+
+COUNT, SUM, MAX, DISTINCT = "count", "sum", "max", "distinct"
+
+
+def pick(table, t):
+    return [name for name, pattern in table if re.search(pattern, t)]
+
+
+class Reader:
+    def __init__(self, protected):
+        self.p = protected
+        self.unknown = []
+
+    # --- helpers used by the structure pass ------------------------------------
+    def is_fragment(self, text):
+        t = " " + text + " "
+        if re.search(EXCLUDE_RE, t) and not re.search(r"z(?:gte|lte|gt|lt|eq|neq|in|notin|contains)", t):
+            return True
+        if re.search(INCLUDE_RE, t) and not re.search(r"z(?:gte|lte|gt|lt|eq|neq|in|notin|contains)", t):
+            return True
+        bare = re.sub(r"zw_\d+|z(?:gte|lte|gt|lt|eq|neq)_-?\d+|\b(?:if|when|whenever|where|each|is|was|are|in|it|the|taka|minutes?|times?|days?|total|of|"
+                      r"before|this|one|event|payment|that|comes? to|percent|ago|so far|tonight|zmissing|true|false)\b|[^\w]", "", t)
+        if not bare:
+            return True
+        if re.match(r" (?:whose|counted|measured|from the same|by the same|on the same|for the same|of the same|to the same|"
+                    r"(?:(?:were|was|have been|has been|had been) )?(?:made|sent)|coming|regardless|whatever|no matter|as (?:shown|seen|counted|measured|said)|according|based|"
+                    r"leading|ending|on a|on the dhaka|in dhaka|dhaka|across|among|taken)\b", t):
+            return True
+        # no comparison, no verb and nothing the table knows: a stray piece of the neighbouring phrase
+        if not re.search(r"\bz(?:gte|lte|gt|lt|eq|neq|in|notin|contains|k|w|q|always|never)|\b(?:is|are|was|were|has|have|had|"
+                         r"it's|made|paid|used|sent|true|false|did|does|goes|came|comes|shows?)\b", t):
+            before = len(self.unknown)
+            self.plain(t)
+            if len(self.unknown) > before:
+                del self.unknown[before:]
+                return True
+        return False
+
+    def quotes_in(self, t):
+        return [self.p.quotes[int(i)] for i in re.findall(r"zq(\d+)", t)]
+
+    def op_value(self, t):
+        """The comparison said in the phrase, or None."""
+        if "zmissing" in t:
+            return "is_missing", None
+        m = re.search(r"z(in|notin|contains) +zl(\d+)", t)
+        if m:
+            return ({"in": "in", "notin": "not_in", "contains": "contains_any"}[m.group(1)],
+                    self.p.lists[int(m.group(2))])
+        m = re.search(r"z(gte|lte|gt|lt|eq|neq)_(-?\d+)", t)
+        if m:
+            return m.group(1), int(m.group(2))
+        negative = bool(re.search(NEG_RE, t))
+        op = "neq" if negative else "eq"
+        quotes = self.quotes_in(t)
+        if quotes:
+            if not negative and re.search(r"(?:is|are|was|were|does|do)(?: not|n't) ", t):
+                op = "neq"
+            return op, quotes[-1]
+        m = re.search(r"\b(true|false|null)\b", t)
+        if m:
+            return op, {"true": True, "false": False, "null": None}[m.group(1)]
+        m = re.search(r"(?:is|was|equals?|equal to|than|=|of|showed|shows|the number) (-?\d+)(?!\w)", t)
+        if m:
+            return op, int(m.group(1))
+        return None
+
+    def make(self, name, t, implied=None):
+        ov = self.op_value(t)
+        if ov is None:
+            if implied is None:
+                return self.undefined(t)
+            ov = implied
+        op, value = ov
+        cond = {"fact": name, "op": op}
+        if op != "is_missing":
+            cond["value"] = value
+        return cond
+
+    def undefined(self, t):
+        self.unknown.append(t.strip())
+        ov = self.op_value(t) or ("eq", True)
+        return {"fact": "undefined." + re.sub(r"\W+", "_", t.strip())[:60], "op": ov[0], "value": ov[1]}
+
+    def enum_leaf(self, name, table, t):
+        """Values said in plain words: 'sent by RTGS', 'elderly customers'."""
+        if re.search(r"zmissing|zl\d|zq\d|\btrue\b|\bfalse\b", t) and self.op_value(t):
+            return self.make(name, t)
+        found = pick(table, t)
+        if not found:
+            return self.make(name, t)
+        negative = re.search(NEG_RE + r"|\b(?:is|are|was|were)(?: not|n't)\b", t)
+        if len(found) > 1:
+            return {"fact": name, "op": "not_in" if negative else "in", "value": found}
+        return {"fact": name, "op": "neq" if negative else "eq", "value": found[0]}
+
+    def bool_leaf(self, name, t, value):
+        return self.make(name, t, ("eq", value))
+
+    # --- the phrase itself ---------------------------------------------------------
+    def leaf(self, text):
+        t = " " + text + " "
+        if re.search(r"\bzalways\b", t):
+            return {"all": []}
+        if re.search(r"\bznever\b", t):
+            return {"any": []}
+        window = re.search(r"zw_(\d+)", t)
+        if window:
+            return self.windowed(t, int(window.group(1)))
+        parts = self.split_composite(t)
+        if parts:
+            return {"all": parts}
+        return self.plain(t)
+
+    def kinds(self, t):
+        found = set()
+        for group in re.findall(r"zk_([A-Z_]+)", t):
+            found |= {SQUASHED[k] for k in group.split("_")}
+        rest = re.sub(r"zk_[A-Z_]+", " ", t)
+        if re.search(r"\btransfer", rest):
+            found.add("TRANSFER")
+        if re.search(r"cash(?:ed)?[- ]?outs?\b", rest):
+            found.add("MFS_CASHOUT")
+        if re.search(r"card (?:payment|transaction|charge|purchase|was used|has been used)|card\b.*\b(?:used|charged|charges?|payments?|paid|purchases?)\b|paid (?:by|with) card", rest) and not found:
+            found.add("CARD_TXN")
+        if re.search(r"\bbills?\b", rest):
+            found.add("BILL_PAY")
+        if re.search(LOGIN_RE, rest):
+            found.add("LOGIN")
+        if not found and re.search(r"outgoing|sent out|going out|moved out|spent", rest):
+            found |= OUT4
+        return frozenset(found)
+
+    def windowed(self, t, w):
+        """Counts, sums, maxima and distinct counts over the last w minutes."""
+        without = bool(re.search(EXCLUDE_RE, t))
+        with_this = not without and bool(re.search(INCLUDE_RE, t))
+        t = re.sub(EXCLUDE_RE + "|" + INCLUDE_RE, " ", t)
+        kinds = self.kinds(t)
+        device = bool(re.search(r"\b(?:same|this|that|the|one) device\b|\bdevice (?:used|has|was|had)\b|\bby device\b", t))
+        fail = bool(re.search(FAIL_RE, t))
+
+        # an amount filter inside the count: "card payments of 100 Taka or less"
+        comparisons = re.findall(r"z(gte|lte|gt|lt|eq|neq)_(-?\d+)", t)
+        has_op = len(comparisons) + len(re.findall(r"zmissing|zl\d+", t))
+        big = small = False
+        if has_op > 1 and ("gte", "10000") in comparisons and not kinds - {"TRANSFER", "MFS_CASHOUT"}:
+            big, t = True, t.replace("zgte_10000", " ", 1)
+        elif has_op > 1 and ("lte", "100") in comparisons and kinds == {"CARD_TXN"}:
+            small = True
+            # drop the one that speaks of money
+            money = re.search(r"zlte_100(?= taka)|(?<=amount is )zlte_100|(?<= of )zlte_100", t)
+            at = money.start() if money else t.index("zlte_100")
+            t = t[:at] + " " + t[at + len("zlte_100"):]
+        elif len(comparisons) > 1:
+            return self.undefined(t)
+
+        if re.search(r"\b(?:different|distinct|separate|unique)\b", t):
+            name = self.distinct(t, w, with_this, without, device, kinds)
+        elif re.search(r"\b(?:largest|biggest|highest|maximum|greatest|max)\b", t):
+            name = {(frozenset({"CARD_TXN"}), 30): "f.card_max_30m",
+                    (frozenset({"CARD_TXN"}), 120): "f.card_max_120m",
+                    (frozenset({"MFS_CASHOUT"}), 45): "f.cash_max_45m",
+                    (frozenset({"TRANSFER"}), 60): "f.tr_max_60m"}.get((kinds, w))
+            if (name == "f.card_max_120m" and without) or (name != "f.card_max_120m" and with_this):
+                name = None
+        elif fail:
+            if kinds != {"LOGIN"}:
+                name = None
+            elif device:
+                name = "f.dev_fail_30m" if w == 30 else None
+            else:
+                name = ("f.failed_25m" if w == 25 else
+                        f"f.failed_logins_{w}m" if w in (20, 30, 45, 60) else None)
+        elif re.search(r"\b(?:total|sum|sums|altogether|combined|add(?:s|ed)? up|worth|taka|amount|amounts|money)\b", t) and not big and not small:
+            if kinds == {"TRANSFER"} and re.search(NEW_RE + r"|first (?:paid|seen|payment)|\bnew payees?", t):
+                name = "f.out_new_sum_90m" if w == 90 else None
+            elif kinds == {"TRANSFER", "LOGIN"}:
+                name = "f.cust_amt_60m" if w == 60 else None
+            elif kinds == OUT4:
+                name = f"f.out_sum_{w}m" if w in (15, 30, 60, 90) else None
+                if with_this:
+                    name = "f.out_sum_30m_inc" if w == 30 else None
+            else:
+                name = None
+            if with_this and name != "f.out_sum_30m_inc":
+                name = None
+        else:
+            name = self.count(t, w, kinds, device, big, small)
+            if name is None and self.op_value(t) is None:
+                # "the SIM was swapped in the 60 minutes before this": no such count, but an age exists
+                since = self.since(t + " minutes ago ")
+                if since:
+                    return {"fact": since, "op": "lte", "value": w}
+            if with_this:
+                name = None
+        if name is None:
+            return self.undefined(t)
+        return self.make(name, t, ("gte", 1) if re.search(r"\b(?:any|an?|at all)\b", t) else None)
+
+    def count(self, t, w, kinds, device, big, small):
+        if big:
+            return "f.dev_big_60m" if device and w == 60 else None
+        if small:
+            return "f.small_card_10m" if w == 10 else None
+        if kinds == OUT4:
+            return "f.out_cnt_60m" if w == 60 else f"f.out_count_{w}m" if w in (10, 15, 20, 25, 30) else None
+        if kinds == {"CARD_TXN"}:
+            return {5: "f.card_cnt_5m", 10: "f.card_count_10m", 15: "f.card_txn_15m", 30: "f.card_30m"}.get(w)
+        if kinds == {"BILL_PAY"}:
+            return "f.bills_20m" if w == 20 else None
+        if kinds == {"MFS_CASHOUT"}:
+            return {60: "f.cash_count_60m", 10: "f.cashouts_10m"}.get(w)
+        return None
+
+    def distinct(self, t, w, with_this, without, device, kinds):
+        noun = re.search(r"\b(?:different|distinct|separate|unique)\b((?: [\w'-]+){1,4})", t)
+        what = noun.group(1) if noun else t
+        if "agent" in what:
+            return "f.agents_90m" if w == 90 and not without else None
+        if "device" in what:
+            return "f.devices_60m" if w == 60 and not with_this else None
+        if re.search(r"customer|people|person|user", what) and device:
+            return "f.dev_people_60m" if w == 60 and not with_this else None
+        if (re.search(r"account|sender|payer|customer|people|source", what)
+                and re.search(r"payee|receiv|recipient|counterparty|beneficiary|paid|sent|sender", t)):
+            if w == 60:
+                return "f.senders_to_cp_60m" if with_this else "f.payers_60m"
+            if not without:
+                return {15: "f.senders_15m", 30: "f.cp_senders_30m"}.get(w)
+        return None
+
+    def since(self, t):
+        """'minutes since the latest ...' features."""
+        kinds = self.kinds(t)
+        if re.search(r"\b(?:add(?:ed|s|ing)?|saved?|saving|beneficiary)\b", t) and re.search(r"payee|beneficiary|recipient", t):
+            return "counterparty.mins_since_beneficiary_add"
+        if re.search(r"\bsim\b", t):
+            return "f.mins_since_sim_swap"
+        if "password" in t or re.search(r"\breset", t):
+            return "f.mins_since_reset"
+        if "device" in t and re.search(r"chang|switch|moved|new device|replac", t):
+            return "f.mins_since_device_change"
+        if "LOGIN" in kinds and kinds == {"LOGIN"}:
+            return "f.mins_since_fail" if re.search(FAIL_RE, t) else "f.mins_since_login"
+        if kinds == OUT4:
+            return "f.mins_since_out"
+        return None
+
+    def split_composite(self, t):
+        """'it's a transfer of 50000 Taka or more sent by RTGS' says several things in one breath."""
+        compares = re.search(r"z(?:gte|lte|gt|lt|eq|neq)_", t)
+        if re.search(r"zq\d|\btrue\b|\bfalse\b|zmissing|zl\d|\bwhether\b|\bago\b|\bsince\b", t):
+            return None
+        parts, rest = [], t
+        for pattern, build in (
+            (NEW_RE, lambda s: {"fact": "counterparty.is_new", "op": "eq", "value": self.is_new(s)}),
+            (r"\b(?:by|over|through|via|on|using|an?)(?: the)? (?:npsb|beftn|rtgs|internal)\b(?: rail)?",
+             lambda s: self.enum_leaf("event.rail", RAILS, s)),
+            (r"\b(?:an? |the )?(?:elderly|salaried|student|business|expat[- ]family) customers?\b|customer is (?:an? )?(?:elderly|salaried|student|business)\b",
+             lambda s: self.enum_leaf("event.customer.segment", SEGMENTS, s)),
+            (r"(?:it's|it is|this is|event is) (?:an? )?(?:mfs )?(?:transfer|cash[- ]?out|card payment|bill payment)\b",
+             lambda s: self.enum_leaf("event.type", TYPES, s)),
+        ):
+            m = re.search(pattern, rest)
+            if m:
+                parts.append(build(" " + m.group() + " "))
+                rest = rest[:m.start()] + " " + rest[m.end():]
+        if not compares:
+            # nothing left to compare: useful only if the phrase really said two things
+            said = [p for p in parts if p["fact"] != "event.type"]
+            return said if len(said) > 1 else None
+        if not parts:
+            return None
+        return parts + [self.plain(rest + (" amount " if re.search(r"taka| of z", rest) else ""))]
+
+    def is_new(self, t):
+        if re.search(r"\bnot (?:a )?(?:brand[- ])?new\b|isn't (?:a )?new", t):
+            return False
+        return not (re.search(r"(?:has|have|had|already|'ve)(?: \w+)? paid|already paid|paid before", t)
+                    and not re.search(r"\bnever\b|\bnot\b|n't|first time", t))
+
+    def plain(self, t):
+        """Facts that need no window."""
+        has = lambda pattern: re.search(pattern, t)
+        valued = has(r"zq\d|zl\d")
+        minutes = has(r"minutes?\b|\bago\b|\bsince\b") and not has(r"\bdays?\b")
+
+        if has(r"\bmemo\b|\bnote\b"):
+            if has(LATEST_RE):
+                return self.make("f.last_out_memo" if "MFS_CASHOUT" in self.kinds(t) else "f.last_memo", t)
+            return self.make("event.memo", t)
+        if has(r"\brisk\b|\bscore\b|probability|reputation|blacklist|watch ?list|velocity"):
+            return self.undefined(t)
+        if has(r"per ?cent|%|\bpct\b"):
+            return self.make("txn.amount_pct_of_monthly_avg", t)
+        if minutes:
+            name = self.since(t)
+            return self.make(name, t) if name else self.undefined(t)
+        if has(r"confirmed|fraudster"):
+            return self.bool_leaf("counterparty.confirmed_fraud", t, not has(r"\bnot\b|n't|\bnever"))
+        if has(r"first (?:paid|payment|seen|transfer|time)|paid[\w' ]*first") and has(r"\bdays?\b"):
+            return self.make("counterparty.first_seen_days", t)
+        if has(r"\bdate\b") and has(r"first|paid"):
+            return self.make("event.counterparty.first_seen", t)
+        if has(NEW_RE):
+            return self.bool_leaf("counterparty.is_new", t, self.is_new(t))
+        if has(r"\bhour\b|\bclock\b"):
+            return self.make("txn.hour", t)
+        if has(r"average|monthly"):
+            return self.make("event.customer.avg_monthly_out", t)
+        if has(r"\bbalance\b|still spend|could spend|can spend|available|left in (?:the|their|this) account|left to spend|funds"):
+            return self.make("account.balance", t)
+        if has(r"\bactiv|\binactive|\bdormant|\bidle"):
+            return self.make("event.customer.last_active_days", t)
+        if has(r"\bopened\b|\bopening\b|days old|account'?s? (?:has existed|age)|age of (?:the|their|this) (?:customer's )?account|existed|account has been open|old(?:er)? (?:is )?the account"):
+            return self.make("event.customer.account_age_days", t)
+        if has(r"\breset"):
+            return self.make("f.last_reset_method" if has(LATEST_RE) else "event.method", t)
+        if has(r"merchant|shop|store"):
+            if has(r"countr"):
+                return self.make("event.merchant.country", t)
+            if has(r"categor|sells|selling|kind|type"):
+                return self.make("event.merchant.category", t)
+            return self.make("event.merchant.id", t) if valued or has("zmissing") else self.undefined(t)
+        if has(r"remittance") and has(r"came from|countr|from"):
+            return self.make("event.source_country", t)
+        if has(r"salary") and has(r"who paid|source|employer|paid by"):
+            return self.make("event.source", t)
+        if has(r"biller|(?:kind|type|category|sort) of bill|\bbill'?s?\b(?: \w+)? (?:category|kind|type|is for)|bill[\w ]* zq|utility"):
+            return self.make("event.biller_category", t)
+        if has(r"\bagent") and (valued or has("zmissing")):
+            return self.make("event.agent_id", t)
+        if has(r"sav(?:ed|ing)|beneficiary|added") and has(r"payee|beneficiary|account") and (valued or has("zmissing")):
+            part = "bank" if has(r"\bbank\b(?!'s)") else "name" if has(r"\bnames?\b|\bnamed\b") else "account_id"
+            return self.make("event.beneficiary." + part, t)
+        if has(r"payee|recipient|receiver|counterparty|receiving") and (valued or has("zmissing")):
+            part = "bank" if has(r"\bbank\b(?!'s)|\bbanks with\b") else "name" if has(r"\bnames?\b|\bnamed\b|\bcalled\b") else "account_id"
+            return self.make("event.counterparty." + part, t)
+        if has(r"\bhome\b|usual|hometown"):
+            about_event = has(r"whether|made|event|happen|came|took place|away|outside|\btrue\b|\bfalse\b|transfer|cash|payment|transaction|place")
+            if (valued or has("zmissing")) and not (has("zmissing") and about_event):
+                return self.make("event.customer.home_geo", t)
+            return self.bool_leaf("txn.geo_is_home", t,
+                                  not has(r"other than|\bnot\b|n't|outside|away|different"))
+        if has(r"\brail\b") or pick(RAILS, t):
+            return self.enum_leaf("event.rail", RAILS, t)
+        if has(r"age band|\baged\b|age group|years old"):
+            return self.enum_leaf("event.customer.age_band", BANDS, t)
+        if has(r"entry mode|card (?:was|is|being) (?:used|entered)|how the card") or pick(MODES, t):
+            return self.enum_leaf("event.entry_mode", MODES, t)
+        if has(r"segment") or pick(SEGMENTS, t):
+            return self.enum_leaf("event.customer.segment", SEGMENTS, t)
+        if has(r"\bdevice\b"):
+            if has(r"chang|switch|moved|\bnew\b"):
+                if has(r"before the change|\bold\b"):
+                    return self.make("event.old_device_id", t)
+                return self.make("f.new_device" if has(LATEST_RE + r"|switched|moved|changed") else "event.new_device_id", t)
+            return self.make("event.device_id", t)
+        if has(r"\bverdict\b"):
+            return self.enum_leaf("event.verdict", [("FRAUD", r"\bfraud\b"), ("LEGIT", r"legit")], t)
+        if has(LOGIN_RE) and has(r"work|succe|fail"):
+            return self.bool_leaf("event.success", t, not has(FAIL_RE))
+        if has(r"\bcard\b") and valued:
+            return self.make("event.card_id", t)
+        if has(r"\bcity\b|\bdistrict\b|\blocation\b|\bplace\b|\bwhere\b|\bmade (?:in|from)\b|\bcame from\b") and not has(r"z(?:gte|lte|gt|lt)_"):
+            return self.make("event.geo", t)
+        if has(r"customer") and valued and not has(r"account"):
+            return self.make("event.customer.id", t)
+        if has(r"\baccount\b") and valued:
+            return self.make("event.account_id", t)
+        if has(r"\bamounts?\b|\btaka\b|\bworth\b|\bvalue\b|\bsize\b"):
+            return self.make("event.amount", t)
+        if has("zl\\d") and has(r"event|kind|type|\bit\b|payment|this"):
+            return self.make("event.type", t)
+        if "zk_" in t:
+            values = sorted(self.kinds(t))
+            negative = has(NEG_RE + r"|\bnot\b")
+            return {"fact": "event.type", "op": "not_in" if negative else "in", "value": values}
+        if pick(TYPES, t) and not has(r"z(?:gte|lte|gt|lt|eq|neq)_|zmissing"):
+            found = pick(TYPES, t)[:1]
+            negative = has(NEG_RE + r"|\bis not\b|\bisn't\b")
+            return {"fact": "event.type", "op": "neq" if negative else "eq", "value": found[0]}
+        if has("zmissing") and has(r"event type|type of (?:event|the event)"):
+            return self.make("event.type", t)
+        return self.undefined(t)

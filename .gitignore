@@ -1,2 +1,7 @@
 # Local-only documents: never commit or push
 docs/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
