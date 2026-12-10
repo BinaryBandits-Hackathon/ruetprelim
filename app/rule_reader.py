@@ -10,7 +10,7 @@ Four passes:
 """
 import re
 
-from .leaf import EXCLUDE_RE, INCLUDE_RE, Reader
+from .leaf import EXCLUDE_RE, INCLUDE_RE, IT_AGO_RE, Reader
 
 NUM_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
 NUM = r"(?:two|three|four|five|six|seven|eight|\d+)"
@@ -338,6 +338,10 @@ def tokenize(t, reader):
             j = len(glued) - 1
             while j >= 0 and glued[j][0] in (",", "and"):
                 j -= 1
+            if j >= 0 and glued[j][0] == "leaf" and re.search(IT_AGO_RE, text) and reader.op_value(glued[j][1]):
+                glued.append((kind, text))     # the phrase before is complete: this is a second fact
+                i += 1
+                continue
             if j >= 0 and glued[j][0] == "leaf" and not (re.fullmatch(r"zw_\d+", text.strip()) and "zw_" in glued[j][1]):
                 glued[j:] = [("leaf", glued[j][1] + " " + text)]
                 i += 1
@@ -402,7 +406,9 @@ class Tree:
         value = self.toks[self.i][1]
         self.i += 1
         if kind == "leaf":
-            return self.reader.leaf(value)
+            got = self.reader.leaf(value)
+            self.reader.previous = f" {value} "
+            return got
         if kind == "znot":
             child = self.item(stop_semi)
             return {"not": child} if child else None

@@ -1,5 +1,6 @@
 # Local-only documents: never commit or push
 docs/
+papers/
 .venv/
 __pycache__/
 *.pyc

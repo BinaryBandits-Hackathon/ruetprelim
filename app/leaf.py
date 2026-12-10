@@ -36,6 +36,13 @@ TYPES = [("SALARY_CREDIT", r"salary credit"), ("REMITTANCE_IN", r"remittance"), 
          ("BILL_PAY", r"bill payment|\bbill\b"), ("TRANSFER", r"\btransfers?\b"), ("LOGIN", LOGIN_RE)]
 NEG_RE = r"not equal to|not equal|(?:something|anything|one|anyone|someone) other than|other than|differs? from|different from"
 
+# "this payment is 5000 Taka or more" is a whole statement about the amount, not a stray piece
+THIS_AMOUNT_RE = (r"^ *(?:(?:if|when|whenever|where) )?(?:this|the|the current) (?:payment|transaction|transfer|cash-?out|card payment|bill payment)"
+                  r"(?: itself)? (?:is|was)(?: (?:for|of|worth))? z(?:gte|lte|gt|lt|eq|neq)_-?\d+(?: taka)? *$")
+# "... and it happened 45 minutes ago or less": "it" is the event of the phrase before
+IT_AGO_RE = (r"^ *(?:it|that|this|which) (?:(?:was|is|has|had|came|took|happened|occurred|done|made|been|place) )+"
+             r"z(?:gte|lte|gt|lt|eq|neq)_-?\d+ minutes? ago *$")
+
 COUNT, SUM, MAX, DISTINCT = "count", "sum", "max", "distinct"
 
 
@@ -54,10 +61,13 @@ class Reader:
     def __init__(self, protected):
         self.p = protected
         self.unknown = []
+        self.previous = ""       # the phrase before this one, for "it happened ..."
 
     # --- helpers used by the structure pass ------------------------------------
     def is_fragment(self, text):
         t = " " + text + " "
+        if re.search(THIS_AMOUNT_RE, t):
+            return False
         if re.search(EXCLUDE_RE, t) and not re.search(r"z(?:gte|lte|gt|lt|eq|neq|in|notin|contains)", t):
             return True
         if re.search(INCLUDE_RE, t) and not re.search(r"z(?:gte|lte|gt|lt|eq|neq|in|notin|contains)", t):
@@ -234,6 +244,8 @@ class Reader:
             t = t[:at] + " " + t[at + len("zlte_100"):]
         elif len(comparisons) > 1:
             return self.undefined(t)
+        if len(re.findall(r"z(?:gte|lte|gt|lt|eq|neq)_-?\d+", t)) > 1:
+            return self.undefined(t)     # never drop a comparison silently
 
         if re.search(r"\b(?:different|distinct|separate|unique)\b", t):
             name = self.distinct(t, w, with_this, without, device, kinds)
@@ -381,7 +393,7 @@ class Reader:
         if has(r"per ?cent|%|\bpct\b"):
             return self.make("txn.amount_pct_of_monthly_avg", t)
         if minutes:
-            name = self.since(t)
+            name = self.since(t) or (self.since(self.previous) if re.search(IT_AGO_RE, t) else None)
             return self.make(name, t) if name else self.undefined(t)
         if has(r"confirmed|fraudster"):
             return self.bool_leaf("counterparty.confirmed_fraud", t, not has(r"\bnot\b|n't|\bnever"))
@@ -463,7 +475,7 @@ class Reader:
             return self.make("event.customer.id", t)
         if has(r"\baccount\b") and valued:
             return self.make("event.account_id", t)
-        if has(r"\bamounts?\b|\btaka\b|\bworth\b|\bvalue\b|\bsize\b"):
+        if has(THIS_AMOUNT_RE) or has(r"\bamounts?\b|\btaka\b|\bworth\b|\bvalue\b|\bsize\b"):
             return self.make("event.amount", t)
         if has("zl\\d") and has(r"event|kind|type|\bit\b|payment|this"):
             return self.make("event.type", t)
