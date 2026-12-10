@@ -10,7 +10,7 @@ Four passes:
 """
 import re
 
-from .leaf import EXCLUDE_RE, INCLUDE_RE, IT_AGO_RE, Reader
+from .leaf import EXCLUDE_RE, FOREIGN_RE, INCLUDE_RE, IT_AGO_RE, Reader
 
 NUM_WORDS = {"two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8}
 NUM = r"(?:two|three|four|five|six|seven|eight|\d+)"
@@ -198,6 +198,9 @@ def protect(p):
     link = r"(?<![\w'])(?:is|are|was|were|be|being|by|from|in|to|with|as|equals|on|at|for|through|via|over) "
     t = re.sub(rf"{link}(?:one|any(?: one)?|either) of{these[8:]}(?P<seq>{SEQUENCE})", listing("zin"), t)
 
+    # "it's either a transfer or an MFS cash-out": a list of values, not two conditions
+    t = re.sub(rf"(?:(?<![\w'])(?:is|was)|(?<=\w)'s) either (?P<seq>{ELEMENT}(?: ?, ?(?!or ){ELEMENT})* ?,? or {ELEMENT})(?= ?(?:[,;.]| and | then |$))", listing("zin"), t)
+
     # "aged 60 or more" is an age band, not a number
     band = "|".join(p_ for p_, _ in ENUMS[:5])
     def age(m):
@@ -211,6 +214,8 @@ def protect(p):
         if re.search(r"log[- ]?in", m.group()):
             found.append("LOGIN")
         return " zk_" + "_".join(k.replace("_", "") for k in found) + " "
+    t = re.sub(rf"(?<= )(last|latest|previous|earlier|most recent) ({KIND['TRANSFER']} or (?:an? )?{KIND['MFS_CASHOUT']}|"
+               rf"{KIND['MFS_CASHOUT']} or (?:an? )?{KIND['TRANSFER']})(?![\w'])", r"\1 zk_TRANSFER_MFSCASHOUT ", t)
     t = KIND_SEQ.sub(kinds, t)
     did = r"(?:made|sent|did|done|make|send|making|sending|doing)"
     t = re.sub(rf"(?:logged|log|logs|logging) in(?: to| on)? or (?:{did} )?(?:an? )?(?:money )?(?:transfers?|transferred)(?: money)?", " zk_LOGIN_TRANSFER ", t)
@@ -232,7 +237,7 @@ def protect(p):
     # windows: "in the 10 minutes before this one"
     t = re.sub(r"(?:up )?(?:to|until) and including (?:this|the current)(?: (?:one|event|payment|transaction|transfer|cash-?out))?(?!\w)", "before this one including this one", t)
     t = re.sub(r"(?:(?:in|over|during|across|within|for|inside) )?(?:the |a |these )?(?:last |past |previous |preceding )?(?<![\w-])(\d+)[- ]minutes?(?: window| period| span)?"
-               r"(?= (?:(?:just|right|immediately|directly) )?(?:before|leading up|prior|up to|preceding|ending|that|so far)|,| ?\.| ?$| and | or |;| from| on | by | to | is | was | has | the | this | with| \()"
+               r"(?= (?:(?:just|right|immediately|directly) )?(?:before|leading up|prior|up to|preceding|ending|that|so far)|,| ?\.| ?$| and | or |;| from| on | by | to | is | was | has | are | were | have | had | number| adds? | totals?| comes? | reach| amounts? | the | this | with| \()"
                r"(?! ago)", r" zw_\1 ", t)
     t = re.sub(r" +", " ", t)
     t = re.sub(r"(zw_\d+) (?:that )?(?:(?:just|right|immediately|directly) )?(?:(?:came |come )?before|leading up to|prior to|preceding|ending (?:at|with)) (?:(?:this|the current|the present|that)(?: (?:very|current|same))?(?: (?:one|event|payment|transaction|transfer|login|cash-?out|card payment|bill payment|moment))?|it|now)(?!\w)", r"\1 ", t)
@@ -282,7 +287,7 @@ def mark_groups(t):
         # "for any payment where the amount is zgte_5: hold it" says its condition before the colon: no list opens here
         said_already = quant and (is_noise(rest) or re.search(r"\bz(?:gte|lte|gt|lt|eq|neq)_(?=.*\w)|\bz[lq]\d|zmissing", clause[quant.end():]))
         if not quant or said_already:
-            out += head + " , "
+            out += (before if is_talk(clause) else head) + " , "
             continue
         before += clause[:quant.start()]
         phrase = clause[quant.start():]
@@ -312,11 +317,28 @@ NOISE = re.compile(r"\b(?:if|when|whenever|where|once|then|also|so|the|a|an|that
                    r"finally|first|second|third|fourth|fifth|lastly|next|either way|every|each|whose|any time|anytime|cases?|"
                    r"have|has|we|you|and|one|regardless|otherwise|now|go|ahead|by|doing|afterwards|even|however|until|"
                    r"soon|long|always|condition|for which|immediately|look|looking|consider|watch|watching|check|see|whether|we're|"
-                   r"situation|following facts|facts|say|let's|here|what|matters|need|needs)\b|[^\w]")
+                   r"situation|following facts|facts|say|let's|here|what|matters|need|needs|"
+                   # "When they are, hold it", "If all three line up, ...": points back at the conditions, adds none
+                   r"parts?|pieces?|signs?|they|they're|that's|two|three|four|five|six|seven|eight|both|either|everything|present|satisfied|fulfilled|"
+                   r"line up|lines up|fit|fits|in place|occurs?|happening|found|seen|once|act|action)\b|[^\w]")
 
 
 def is_noise(text):
     return not NOISE.sub("", text)
+
+
+# Words that make a phrase a statement about the event. A phrase with none of them is only talk:
+# "here is the pattern", "if that is how it looks".
+SUBJECT = re.compile(r"\bz[a-z]+_|\bz[ql]\d|\bz(?:in|notin|contains|missing|always|never)\b|\d|\b(?:customers?|accounts?|payees?|recipients?|"
+                     r"receivers?|beneficiar\w+|merchants?|shops?|stores?|agents?|cards?|devices?|sims?|passwords?|log\w*|memos?|notes?|rails?|"
+                     r"amounts?|taka|balance|bills?|billers?|transfer\w*|cash\w*|paid|pay|pays|sent|send|money|hours?|clock|home|city|district|"
+                     r"geo|places?|location|segment|age|aged|bank\w*|analysts?|fraud\w*|verdict|salary|remittances?|source|country|risk|scores?|"
+                     r"online|pos|point[- ]of[- ]sale|in person|npsb|beftn|rtgs|internal|elderly|students?|salaried|business|expat|general|someone|somebody|"
+                     r"fail\w*|new|reset|swap\w*|true|false|null)\b")
+
+
+def is_talk(text):
+    return not SUBJECT.search(text) and not re.search(INCLUDE_RE + "|" + EXCLUDE_RE + "|" + FOREIGN_RE, text)
 
 
 def tokenize(t, reader):
@@ -330,6 +352,8 @@ def tokenize(t, reader):
         elif re.fullmatch(r"z(all|any)_\d+", piece):
             kind, size = piece.split("_")
             tokens.append((kind, int(size)))
+        elif re.match(r"(?:if|when|whenever|once|where|as soon as)\b", piece) and is_talk(piece) and reader.known(reader.leaf, piece) is None:
+            continue
         elif not is_noise(piece) or re.search(INCLUDE_RE + "|" + EXCLUDE_RE, piece):
             tokens.append(("leaf", piece))
 
@@ -338,6 +362,21 @@ def tokenize(t, reader):
     i = 0
     while i < len(tokens):
         kind, text = tokens[i]
+        # "the money that left ... in the 30 minutes before, this one not counted, totals 50000 or more":
+        # a subject whose comparison is still to come belongs to what follows, not to the phrase before
+        if kind == "leaf" and re.search(r"zw_\d", text) and re.search(r"\bzk_|\b(?:transfers?|payments?|cash|bills?|logins?|card|money)\b", text) and reader.op_value(text) is None:
+            k = i + 1
+            extra = []
+            while k < len(tokens) and (tokens[k][0] == "," or (tokens[k][0] == "leaf" and reader.op_value(tokens[k][1]) is None and reader.is_fragment(tokens[k][1]))):
+                extra += [tokens[k][1]] if tokens[k][0] == "leaf" else []
+                k += 1
+            done = next((tok for tok in reversed(glued) if tok[0] not in (",", "and")), None)
+            if (done is None or done[0] != "leaf" or reader.known(reader.leaf, done[1])) and k < len(tokens) and tokens[k][0] == "leaf":
+                whole = " ".join([text, *extra, tokens[k][1]])
+                if re.match(r"(?:totals?|adds?|comes?|is|are|was|were|reach|amounts?|sums?|z(?:gte|lte|gt|lt|eq|neq)_)", tokens[k][1]) and reader.known(reader.leaf, whole):
+                    tokens[k] = ("leaf", whole)
+                    i = k
+                    continue
         if kind == "leaf" and reader.is_fragment(text):
             j = len(glued) - 1
             while j >= 0 and glued[j][0] in (",", "and"):
@@ -459,6 +498,15 @@ class Tree:
                 break
             items.append(got)
             seps, length = self.run()
+            # "either a and b, or c": no "or" was said yet, so this "and" is still inside the first choice
+            while (conj == "or" and not is_list and not final and "and" in seps and "or" not in seps and "." not in seps
+                   and any(k == "or" for k, _ in self.toks[self.i + length:])):
+                self.i += length
+                more = self.item(True)
+                if more is None:
+                    break
+                items.append(join("all", [items.pop(), more]))
+                seps, length = self.run()
             if not seps or self.peek(length) in (None, "zclose"):
                 break
             if size and len(items) >= size:

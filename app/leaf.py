@@ -19,7 +19,7 @@ EXCLUDE_RE = (r"(?:not|without|doesn't|isn't) (?:counting|including|count|includ
 THIS_ONE = r"(?:\b(?:this|the current|the present)\b(?! (?:account|payee|card(?! payment)|device|customer|same))|\bitself\b)"
 INCLUDE_RE = (r"\b(?:including|counting|count|counts|counted|included|includes|include|together with|adding|with)\b(?: \w+){0,3}? " + THIS_ONE + "|"
               + THIS_ONE + r"(?: (?:one|event|payment|transaction|transfer|cash-?out))?(?: itself)?(?: is| also| too| being| as well)* (?:included|counts?|counted|including)\b|with this one|this one too")
-NEW_RE = (r"\bnever (?:been )?(?:paid|sent|transferred|made)|not (?:yet )?(?:been )?paid|\bnever before (?:been )?paid|"
+NEW_RE = (r"\bnever[- ]before[- ](?:been[- ])?paid|\bnever (?:been )?(?:paid|sent|transferred|made)|not (?:yet )?(?:been )?paid|\bnever before (?:been )?paid|"
           r"hasn't (?:ever )?paid|haven't (?:ever )?paid|\bnew\b[\w' ]*\bpayee|"
           r"payee\b[\w' ]*\bnew\b|for the (?:very )?first time|first[- ]time payee|first(?:[- ]ever)? (?:payment|transfer) to|brand[- ]new|"
           r"(?:has|have|had|already|'ve)(?: \w+)? paid[\w' ]*\bbefore|already paid|paid before|(?:previously|once|earlier) paid|no (?:earlier|previous) payments? to")
@@ -37,11 +37,22 @@ TYPES = [("SALARY_CREDIT", r"salary credit"), ("REMITTANCE_IN", r"remittance"), 
 NEG_RE = r"not equal to|not equal|(?:something|anything|one|anyone|someone) other than|other than|differs? from|different from"
 
 # "this payment is 5000 Taka or more" is a whole statement about the amount, not a stray piece
-THIS_AMOUNT_RE = (r"^ *(?:(?:if|when|whenever|where) )?(?:this|the|the current) (?:payment|transaction|transfer|cash-?out|card payment|bill payment)"
+THIS_AMOUNT_RE = (r"^ *(?:(?:if|when|whenever|where) )?(?:this|the|the current) (?:payment|transaction|transfer|cash-?out|card payment|bill payment|one)"
                   r"(?: itself)? (?:is|was)(?: (?:for|of|worth))? z(?:gte|lte|gt|lt|eq|neq)_-?\d+(?: taka)? *$")
 # "... and it happened 45 minutes ago or less": "it" is the event of the phrase before
-IT_AGO_RE = (r"^ *(?:it|that|this|which) (?:(?:was|is|has|had|came|took|happened|occurred|done|made|been|place) )+"
+IT_AGO_RE = (r"^ *(?:(?:it|that|this|which) )?(?:(?:was|is|has|had|came|took|happened|occurred|done|made|been|place) )+"
              r"z(?:gte|lte|gt|lt|eq|neq)_-?\d+ minutes? ago *$")
+
+# "it's an MFS cash-out made away from home": the kind of event is a condition of its own
+IT_IS_RE = re.compile(r"^ *(?:(?:if|when|whenever|where) )?(?:it's|it is|this is|(?:the|this) (?:event|payment|transaction) is) (an?) "
+                      r"((?:mfs )?(?:transfer|cash[- ]?out)|card payment|bill payment)(?= )(.*\S.*)$")
+# Facts that are not numbers: "more than" can never be about them.
+NOT_A_NUMBER = re.compile(r"event\.(?!amount$|customer\.(?:account_age_days|last_active_days|avg_monthly_out)$|ref_seq$)|txn\.geo_is_home$|"
+                          r"counterparty\.(?:is_new|confirmed_fraud)$|f\.(?:last_\w+|new_device)$")
+# Facts that only one kind of event has, so that naming the kind adds nothing.
+ONLY_ON = {"TRANSFER": re.compile(r"counterparty\.|event\.(?:counterparty\.|rail$)"), "MFS_CASHOUT": re.compile(r"event\.agent_id$"),
+           "CARD_TXN": re.compile(r"event\.(?:merchant\.|entry_mode$|card_id$)"), "BILL_PAY": re.compile(r"event\.biller_category$")}
+SUBJECT_RE = re.compile(r"\b(device|card|payee|account|customer)\b")
 
 # --- things the keyword table does not have (Rule Language 1.6, item 5) ---
 # Words for things no keyword measures. Quoted text is hidden before this point, so it never matches.
@@ -219,11 +230,105 @@ class Reader:
             kind = pick(TYPES, head)
             return join_all(([{"fact": "event.type", "op": "eq", "value": kind[0]}] if kind else [])
                             + [self.plain(f" minutes since {anchor} {number} ")])
+        # "more than 5000 Taka but no more than 10000 Taka": two limits for one fact
+        unit = r"(?: (?:taka|days?|minutes?|percent|times?))?(?: ago)?"
+        both = re.search(rf"(z(?:gte|lte|gt|lt)_-?\d+{unit}) *(z(?:gte|lte|gt|lt)_-?\d+{unit})(?= |$)", t)
+        if both:
+            first = self.known(self.leaf, t[:both.start(2)] + t[both.end(2):])
+            second = first and self.known(self.leaf, t[:both.start(1)] + both.group(2) + t[both.end(2):])
+            if second and first.get("fact") and first.get("fact") == second.get("fact"):
+                return {"all": [first, second]}
         if len(re.findall(r"z(?:gte|lte|gt|lt|eq|neq)_", t)) > 1:
             return self.known(self.whole, t) if "zw_" in t and self.known(self.whole, t) else (self.split_two(t) or self.whole(t))
+        it_is = IT_IS_RE.match(t)
+        if it_is:
+            rest = self.known(self.leaf, " " + it_is.group(3).strip())
+            if rest and not self.merged(rest):
+                facts = [c.get("fact", "") for c in rest.get("all", [rest])]
+                if any(ONLY_ON.get(pick(TYPES, it_is.group(2))[0]).match(f) for f in facts):
+                    return rest          # "it's a transfer to a new payee": only transfers have one (PDF example)
+                return join_all([{"fact": "event.type", "op": "eq", "value": pick(TYPES, it_is.group(2))[0]}, rest])
+        # "the same device saw ... and was used by ...": the second half borrows its subject
+        if re.match(r" *(?:also |already )?(?:was|were|has|have|had|got|made|sent|received|saw)\b", t):
+            owner = SUBJECT_RE.search(self.previous)
+            if owner and self.known(self.whole, t) is None:
+                got = self.known(self.whole, f" the same {owner.group(1)} {t.strip()} ")
+                if got and not self.merged(got):
+                    return got
         return self.whole(t)
 
+    @staticmethod
+    def merged(cond):
+        """Did two facts end up in one comparison, like "the merchant's country is more than 10000"?"""
+        return any(NOT_A_NUMBER.match(c.get("fact", "")) and c["op"] in ("gt", "gte", "lt", "lte") for c in cond.get("all", [cond]))
+
+    def mentions(self, t):
+        """Several facts in one breath: "a customer aged 60+ sends 20000 Taka or more to a payee they never paid"."""
+        parts, rest = [], t
+
+        def take(pattern, build):
+            nonlocal rest
+            m = re.search(pattern, rest)
+            if m:
+                parts.append(build(" " + m.group().strip() + " "))
+                rest = rest[:m.start()] + " " + rest[m.end():]
+            return m
+        noun = r"\b(?:merchant|payee|bill|memo|agent|device|card|bank|city|place|made|segment|rail)\b"
+        kind = re.search(r"\b(?:an?|any|every|each)(?: \w+)? (?:mfs )?(?:transfer|cash[- ]?out|card payment|bill payment)\b(?!s)", rest)
+        if kind:
+            parts.append({"fact": "event.type", "op": "eq", "value": pick(TYPES, kind.group())[0]})
+            rest = rest[:kind.start()] + " " + rest[kind.end():]
+        take(r"age band +zq\d+", lambda s: self.plain(" customer's " + s))
+        number = r"z(?:gte|lte|gt|lt|eq|neq)_-?\d+(?!\d)"
+        take(number + " taka", lambda s: self.plain(" the amount is " + s))
+        while take(rf"{noun}(?:(?!{noun}|\bz[a-z]).)*(?:\bz(?:in|notin|contains) +zl\d+|\bzq\d+)", self.plain):
+            pass
+        if kind and "bill" in kind.group():
+            take(r"\bfor +(?:an? |the )?zq\d+", lambda s: self.plain(" the kind of bill is " + s))
+        take(r"\b(?:to|for|with)\b(?:(?!\bz[a-z]).)*\b(?:never|new|first[- ]time)\b(?:(?!\bz[a-z]).)*?(?:before|payee|paid|$)", self.plain)
+        take(r"\b(?:by|over|through|via|on|using|an?)(?: the)? (?:npsb|beftn|rtgs|internal)\b", self.plain)
+        take(r"\b(?:elderly|salaried|student|business|expat[- ]family) customer\b|\bstudent\b", self.plain)
+        take(r"\bonline\b|\bpoint of sale\b", lambda s: self.enum_leaf("event.entry_mode", MODES, s))
+        take(r"\b(?:somewhere |anywhere )?(?:other than|outside|away from|in|from)(?: of)? (?:the customer's|their) (?:usual|home)\b[\w ]*", self.plain)
+        if parts and len(re.findall(r"\bz(?:gte|lte|gt|lt|eq|neq)_", rest)) == 1:
+            left = self.known(self.whole_as_said, rest)      # "opened 15 days ago or less", "the hour is 3 or less"
+            if left and not self.merged(left):
+                return join_all(parts + [left])
+        if len(parts) < 2 or re.search(r"\bz(?!_)[a-z]+(?:_|\b| *zl)|\bz[ql]\d", rest):
+            return None
+        return join_all(parts)
+
     def whole(self, t):
+        got = self.whole_as_said(t)
+        lost = self.dropped(got, t)
+        how = re.search(r"z(?:in|notin) +zl\d+|zq\d+", t)
+        if lost and how and got.get("fact") == "f.mins_since_reset":     # "was reset 15 minutes ago or less through X"
+            return {"all": [got, self.make("f.last_reset_method", f" is {how.group()} ")]}
+        if lost or self.merged(got):
+            better = self.known(self.mentions, t)
+            if better and not self.merged(better) and self.dropped(better, t) < max(lost, 1):
+                return better
+        return got
+
+    def dropped(self, cond, t):
+        """How many values said in the phrase are not in what was read from it?"""
+        if "zw_" in t:
+            return 0             # "of 100 Taka or less" is part of the feature there
+        used = []
+
+        def walk(c):
+            for child in c.get("all", c.get("any", ())):
+                walk(child)
+            if "fact" in c:
+                value = c.get("value")
+                used.append(value)
+                used.extend(value if isinstance(value, list) else ())
+        walk(cond)
+        said = [int(n) for n in re.findall(r"z(?:gte|lte|gt|lt|eq|neq)_(-?\d+)", t)] + self.quotes_in(t)
+        said += pick(RAILS, t) + pick(MODES, t)
+        return sum(value not in used for value in said)
+
+    def whole_as_said(self, t):
         """The phrase taken as one statement (or a few said in one breath)."""
         window = re.search(r"zw_(\d+)", t)
         if window:
@@ -443,6 +548,12 @@ class Reader:
         valued = has(r"zq\d|zl\d")
         minutes = has(r"minutes?\b|\bago\b|\bsince\b") and not has(r"\bdays?\b")
 
+        # "over one of these rails: NPSB, BEFTN": the values themselves say which field is meant
+        said = self.op_value(t)
+        if said and said[0] in ("in", "not_in") and said[1] and not has(r"memo|note|bank|merchant|bill|name|agent"):
+            for name, table in (("event.rail", RAILS), ("event.customer.age_band", BANDS)):
+                if all(v in [n for n, _ in table] for v in said[1]):
+                    return self.make(name, t)
         if has(r"\bmemo\b|\bnote\b"):
             if has(LATEST_RE):
                 return self.make("f.last_out_memo" if "MFS_CASHOUT" in self.kinds(t) else "f.last_memo", t)
@@ -486,24 +597,24 @@ class Reader:
         if has(r"\breset"):
             return self.make("f.last_reset_method" if has(LATEST_RE) else "event.method", t)
         if has(r"merchant|shop|store"):
-            if has(r"countr"):
+            if has(r"countr|\blocated\b|\bbased\b|\bmerchant (?:is |comes )?(?:in|from)\b"):
                 return self.make("event.merchant.country", t)
-            if has(r"categor|sells|selling|kind|type|line of business"):
+            if has(r"categor|sells|selling|deals|trades|kind|type|line of business"):
                 return self.make("event.merchant.category", t)
             return self.make("event.merchant.id", t) if valued or has("zmissing") else self.undefined(t)
         if has(r"remittance") and has(r"came from|countr|from"):
             return self.make("event.source_country", t)
         if has(r"salary") and has(r"who paid|source|employer|paid by"):
             return self.make("event.source", t)
-        if has(r"biller|(?:kind|type|category|sort) of bill|\bbill'?s?\b(?: \w+)? (?:category|kind|type|is for)|bill[\w ]* zq|utility"):
+        if has(r"biller|bill (?:being|that is|that's|to be) paid|(?:kind|type|category|sort) of bill|\bbill'?s?\b(?: \w+)? (?:category|kind|type|is for)|bill[\w ]* zq|utility"):
             return self.make("event.biller_category", t)
         if has(r"\bagent") and (valued or has("zmissing")):
             return self.make("event.agent_id", t)
         if has(r"sav(?:ed|ing)|beneficiary|added") and has(r"payee|beneficiary|account") and (valued or has("zmissing")):
             part = "bank" if has(r"\bbank\b(?!'s)") else "name" if has(r"\bnames?\b|\bnamed\b") else "account_id"
             return self.make("event.beneficiary." + part, t)
-        if has(r"payee|recipient|receiver|counterparty|receiving") and (valued or has("zmissing")):
-            part = "bank" if has(r"\bbank\b(?!'s)|\bbanks with\b") else "name" if has(r"\bnames?\b|\bnamed\b|\bcalled\b") else "account_id"
+        if has(r"payee|recipient|receiver|counterparty|receiving|\b(?:to|into|towards?) (?:the )?account\b") and (valued or has("zmissing")):
+            part = "bank" if has(r"\bbank\b(?!'s)|\bbanks\b|\bheld\b|account is (?:with|at)\b") else "name" if has(r"\bnames?\b|\bnamed\b|\bcalled\b") else "account_id"
             return self.make("event.counterparty." + part, t)
         if has(r"customer (?:usually |normally )?(?:lives|resides|is based|is from)\b") and valued:
             return self.make("event.customer.home_geo", t)
@@ -513,7 +624,7 @@ class Reader:
             about_event = about_event or (said and isinstance(said[1], list) and any(isinstance(v, bool) for v in said[1]))
             if about_event and said and isinstance(said[1], list) and not any(isinstance(v, str) for v in said[1]) and said[1]:
                 return self.make("txn.geo_is_home", t)
-            if (valued or has("zmissing")) and not (has("zmissing") and about_event):
+            if (valued or has("zmissing")) and not ((has("zmissing") or has(r"\bwhether\b")) and about_event):
                 return self.make("event.customer.home_geo", t)
             return self.bool_leaf("txn.geo_is_home", t,
                                   not has(r"other than|\bnot\b|n't|outside|away|different"))
@@ -552,6 +663,12 @@ class Reader:
             if not has(r"\bamounts?\b") and has(r"\btonight\b|\btoday\b|\bso far\b|\bsaved\b|\bowes?\b|\bhas received\b|\btax\b"):
                 return self.undefined(t)             # a running total or a debt, not this payment
             return self.make("event.amount", t)
+        if has(r"zcontains +zl"):                    # "the memo is missing or null or it contains any of ..."
+            if re.search(r"\bmemo\b|\bnote\b|\bnames?\b", self.previous) and "zcontains" not in self.previous:
+                before = self.known(self.plain, re.sub(r"\bzq\d+", "zmissing", self.previous))
+                if before and before.get("fact"):
+                    return self.make(before["fact"], t)
+            return self.make("event.memo", t)
         if has("zl\\d") and has(r"event|kind|type|\bit\b|payment|this"):
             return self.make("event.type", t)
         if "zk_" in t:

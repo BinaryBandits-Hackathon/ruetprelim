@@ -1,0 +1,7249 @@
+[
+{
+"text": "If the transfer goes over one of these rails: NPSB, BEFTN, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.rail",
+"op": "in",
+"value": [
+"NPSB",
+"BEFTN"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If it was sent over one of these rails: NPSB, BEFTN, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.rail",
+"op": "in",
+"value": [
+"NPSB",
+"BEFTN"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the rail used is one of these: NPSB or BEFTN, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.rail",
+"op": "in",
+"value": [
+"NPSB",
+"BEFTN"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer's failed logins in the last 60 minutes number more than 3, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.failed_logins_60m",
+"op": "gt",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If somebody got the customer's login wrong 2 or more times in the 30 minutes before this event, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.failed_logins_30m",
+"op": "gte",
+"value": 2
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer has had at least 2 unsuccessful login attempts in the 45 minutes leading up to this event, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.failed_logins_45m",
+"op": "gte",
+"value": 2
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the account's outgoing payments (transfers, MFS cash-outs, card payments, or bill payments) over the 60 minutes before this one total 80000 Taka or more, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.out_sum_60m",
+"op": "gte",
+"value": 80000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If adding up the outgoing payments (transfers, MFS cash-outs, card payments, or bill payments) from the same account in the 30 minutes before this one, with this one included, gives 90000 Taka or more, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.out_sum_30m_inc",
+"op": "gte",
+"value": 90000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the sum of all outgoing payments (transfers, MFS cash-outs, card payments, or bill payments) made from the account in the 30 minutes up to and including this one is more than 90000 Taka, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.out_sum_30m_inc",
+"op": "gt",
+"value": 90000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the account already made 2 or more outgoing payments (transfers, MFS cash-outs, card payments, or bill payments) during the 10 minutes before this one, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.out_count_10m",
+"op": "gte",
+"value": 2
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If at least 20 minutes have passed since the last outgoing payment (transfers, MFS cash-outs, card payments, or bill payments) from the same account, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.mins_since_out",
+"op": "gte",
+"value": 20
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer's SIM card was replaced 30 minutes ago or less, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 30
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer's SIM was last swapped less than 45 minutes before this event, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.mins_since_sim_swap",
+"op": "lt",
+"value": 45
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If it has been no more than 90 minutes since the customer's SIM was swapped, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 90
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the time since the customer's latest SIM swap is 60 minutes or less, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the number of minutes since the customer last changed devices is no more than 15, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.mins_since_device_change",
+"op": "lte",
+"value": 15
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer switched to a new device no more than 60 minutes before this, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.mins_since_device_change",
+"op": "lte",
+"value": 60
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer's password was last reset at least 10 minutes ago, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.mins_since_reset",
+"op": "gte",
+"value": 10
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the way the customer's password was last reset is \"CALL_CENTER\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.last_reset_method",
+"op": "eq",
+"value": "CALL_CENTER"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the latest password reset of the customer went through \"CALL_CENTER\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.last_reset_method",
+"op": "eq",
+"value": "CALL_CENTER"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer's latest password reset used the method \"SMS_OTP\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.last_reset_method",
+"op": "eq",
+"value": "SMS_OTP"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the new device from the customer's latest device change is something other than \"D-1\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.new_device",
+"op": "neq",
+"value": "D-1"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer logged in successfully 5 minutes ago or less, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.mins_since_login",
+"op": "lte",
+"value": 5
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer's most recent failed login attempt was no more than 15 minutes ago, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.mins_since_fail",
+"op": "lte",
+"value": 15
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the device has seen at least 4 failed logins in the 30 minutes before this event, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.dev_fail_30m",
+"op": "gte",
+"value": 4
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If 3 or more failed logins came from this same device in the 30 minutes before this event, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.dev_fail_30m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the device was used by 2 or more different customers for logins or transfers in the 60 minutes before this event, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.dev_people_60m",
+"op": "gte",
+"value": 2
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the number of different devices the customer logged in from in the 60 minutes before this event is at least 3, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.devices_60m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If at least 2 transfers or MFS cash-outs of 10000 Taka or more were made from the same device in the 60 minutes before this one, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.dev_big_60m",
+"op": "gte",
+"value": 2
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the same card has been used 4 or more times in the 5 minutes before this payment, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.card_cnt_5m",
+"op": "gte",
+"value": 4
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the card already had 5 or more payments in the 15 minutes before this one, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.card_txn_15m",
+"op": "gte",
+"value": 5
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If there have been 2 or more earlier card payments on this card in the last 10 minutes, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.card_count_10m",
+"op": "gte",
+"value": 2
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the same card was charged 100 Taka or less at least 3 times in the 10 minutes before this one, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.small_card_10m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the number of card payments of 100 Taka or less made with the same card in the 10 minutes before this one is 5 or more, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.small_card_10m",
+"op": "gte",
+"value": 5
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the highest amount charged to the same card in the 30 minutes before this one is less than 50 Taka, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.card_max_30m",
+"op": "lt",
+"value": 50
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the largest payment on the same card in the 120 minutes before this one, this one included, is at least 15000 Taka, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.card_max_120m",
+"op": "gte",
+"value": 15000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer has cashed out through MFS 3 or more times in the 60 minutes before this event, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.cash_count_60m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the account has cashed out 2 or more times through MFS in the 10 minutes before this event, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.cashouts_10m",
+"op": "gte",
+"value": 2
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the biggest MFS cash-out on this account in the 45 minutes before this one is 15000 Taka or more, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.cash_max_45m",
+"op": "gte",
+"value": 15000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the account has used at least 3 different MFS agents for cash-outs in the 90 minutes before this event, this one counted too, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.agents_90m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If this account has paid at least 4 bills in the 20 minutes before this one, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.bills_20m",
+"op": "gte",
+"value": 4
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If this payee has received transfers from 3 or more different accounts in the 30 minutes before this event, counting this one, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.cp_senders_30m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the payee has been sent transfers by at least 5 different accounts in the 60 minutes before this event, counting this transfer, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.senders_to_cp_60m",
+"op": "gte",
+"value": 5
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the payee got transfers from 2 or more different accounts in the 60 minutes before this event, without counting this one, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.payers_60m",
+"op": "gte",
+"value": 2
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the payee has received transfers from at least 3 different accounts in the 15 minutes before this event, including the current one, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.senders_15m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the same account's transfers to never-before-paid payees in the 90 minutes before this one total 40000 Taka or more, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.out_new_sum_90m",
+"op": "gte",
+"value": 40000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If in the 90 minutes before this one, the account sent 40000 Taka or more in total by transfer to payees the customer had never paid before, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.out_new_sum_90m",
+"op": "gte",
+"value": 40000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If in the 60 minutes before this one, the largest transfer from the same account was 30000 Taka or more, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.tr_max_60m",
+"op": "gte",
+"value": 30000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the account's biggest transfer in the 60 minutes before this one is more than 10000 Taka, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.tr_max_60m",
+"op": "gt",
+"value": 10000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer's logins and transfers in the 60 minutes before this event add up to 50000 Taka or more, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.cust_amt_60m",
+"op": "gte",
+"value": 50000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the memo on the latest earlier transfer from this account contains any of these, ignoring case: \"rent\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.last_memo",
+"op": "contains_any",
+"value": [
+"rent"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the memo of the account's last transfer or MFS cash-out is \"gift\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.last_out_memo",
+"op": "eq",
+"value": "gift"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the account's previous transfer carried a memo that contains any of these, ignoring case: \"OTP\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "f.last_memo",
+"op": "contains_any",
+"value": [
+"OTP"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the memo contains any of these, ignoring case: \"lottery\", \"পুরস্কার\", \"tax, fee or fine\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.memo",
+"op": "contains_any",
+"value": [
+"lottery",
+"পুরস্কার",
+"tax, fee or fine"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the memo the customer wrote contains any of an empty list of words, which is never true, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.memo",
+"op": "contains_any",
+"value": []
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the account's available balance just before this event was no more than 2000 Taka, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "account.balance",
+"op": "lte",
+"value": 2000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer had at least 100000 Taka left to spend in the account just before this event, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "account.balance",
+"op": "gte",
+"value": 100000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If it happened at hour 1 on the Dhaka clock, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "txn.hour",
+"op": "eq",
+"value": 1
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the Dhaka clock showed an hour of 3 or less, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "txn.hour",
+"op": "lte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the hour in Dhaka when it happened is at least 22, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "txn.hour",
+"op": "gte",
+"value": 22
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the hour shown by a clock in Dhaka is more than 0, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "txn.hour",
+"op": "gt",
+"value": 0
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If whether it was made in the customer's home city is false, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": false
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If whether the payment was made from the customer's usual city or district equals the string \"true\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": "true"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the amount is at least 200 percent of the customer's monthly average, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "txn.amount_pct_of_monthly_avg",
+"op": "gte",
+"value": 200
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the amount, as a percentage of the customer's average monthly outgoing amount, is 500 or more, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "txn.amount_pct_of_monthly_avg",
+"op": "gte",
+"value": 500
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the payee is new to the customer, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the money goes to someone the customer has never paid before, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer first paid this payee no more than 3 days ago, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "counterparty.first_seen_days",
+"op": "lte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If it has been 30 days or less since the customer's first payment to this payee, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "counterparty.first_seen_days",
+"op": "lte",
+"value": 30
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the analysts have confirmed this payee as a fraudster, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": true
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the payee is a confirmed fraudster, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": true
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the payee was added as a beneficiary no more than 10 minutes ago, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "counterparty.mins_since_beneficiary_add",
+"op": "lte",
+"value": 10
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer saved this payee as a beneficiary less than 20 minutes before this transfer, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "counterparty.mins_since_beneficiary_add",
+"op": "lt",
+"value": 20
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If at least 60 minutes have passed since this payee was last added as a beneficiary, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "counterparty.mins_since_beneficiary_add",
+"op": "gte",
+"value": 60
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the payment is for 20000 Taka or more, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.amount",
+"op": "gte",
+"value": 20000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If it's worth at least 20000 Taka, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.amount",
+"op": "gte",
+"value": 20000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If more than 70000 Taka is being sent, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.amount",
+"op": "gt",
+"value": 70000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the amount is one of 500, 1000 or 2000, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.amount",
+"op": "in",
+"value": [
+500,
+1000,
+2000
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the amount is none of these: 500, \"1000\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.amount",
+"op": "not_in",
+"value": [
+500,
+"1000"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the transfer is going out by BEFTN, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.rail",
+"op": "eq",
+"value": "BEFTN"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the transfer stays inside the bank on the INTERNAL rail, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.rail",
+"op": "eq",
+"value": "INTERNAL"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer is a business customer, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "BUSINESS"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer's segment is something other than general, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.customer.segment",
+"op": "neq",
+"value": "GENERAL"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer is between 18 and 25 years old, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "18-25"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer is aged 46 to 59, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "46-59"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer is 60 or older, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "60+"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer's age band is none of these: 18-25, 26-35, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.customer.age_band",
+"op": "not_in",
+"value": [
+"18-25",
+"26-35"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer's account has been open for 60 days or less, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.customer.account_age_days",
+"op": "lte",
+"value": 60
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer opened their account at least 1000 days ago, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.customer.account_age_days",
+"op": "gte",
+"value": 1000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer was last active 90 or more days before tonight, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.customer.last_active_days",
+"op": "gte",
+"value": 90
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the account has been quiet for at least 120 days before tonight, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.customer.last_active_days",
+"op": "gte",
+"value": 120
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer normally sends out less than 20000 Taka a month on average, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.customer.avg_monthly_out",
+"op": "lt",
+"value": 20000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the customer usually lives in \"Rajshahi\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.customer.home_geo",
+"op": "eq",
+"value": "Rajshahi"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the city or district where it was made is one of \"Sylhet\", \"Bogura\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.geo",
+"op": "in",
+"value": [
+"Sylhet",
+"Bogura"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If it was made in a place that is not equal to \"Dhaka\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.geo",
+"op": "neq",
+"value": "Dhaka"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the payee's account is held at \"City Bank\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.counterparty.bank",
+"op": "eq",
+"value": "City Bank"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the payee banks with one of \"City Bank\", \"DBBL\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.counterparty.bank",
+"op": "in",
+"value": [
+"City Bank",
+"DBBL"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the payee is named \"Rakib Traders\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.counterparty.name",
+"op": "eq",
+"value": "Rakib Traders"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the merchant is located in \"NG\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.merchant.country",
+"op": "eq",
+"value": "NG"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the merchant's country is one of \"NG\", \"RU\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.merchant.country",
+"op": "in",
+"value": [
+"NG",
+"RU"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the merchant deals in \"CRYPTO\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.merchant.category",
+"op": "eq",
+"value": "CRYPTO"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If what the merchant sells is one of \"GIFT_CARD\", \"GAMING\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.merchant.category",
+"op": "in",
+"value": [
+"GIFT_CARD",
+"GAMING"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the card payment is made online, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "ONLINE"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the card was used at a point of sale, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "POS"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the bill is for \"GAS\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.biller_category",
+"op": "eq",
+"value": "GAS"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the bill being paid is one of \"GAS\", \"WATER\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.biller_category",
+"op": "in",
+"value": [
+"GAS",
+"WATER"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the cash-out was paid by agent \"AG-7\", decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.agent_id",
+"op": "eq",
+"value": "AG-7"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the event is something other than a transfer, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.type",
+"op": "neq",
+"value": "TRANSFER"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the event is none of these: a bill payment, a card payment, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.type",
+"op": "not_in",
+"value": [
+"BILL_PAY",
+"CARD_TXN"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the same account has made 3 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 15 minutes before this one.",
+"when": {
+"fact": "f.out_count_15m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if there have been at least 4 outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from this account in the last 20 minutes, not counting this one.",
+"when": {
+"fact": "f.out_count_20m",
+"op": "gte",
+"value": 4
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the number of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 25 minutes before this one is more than 2.",
+"when": {
+"fact": "f.out_count_25m",
+"op": "gt",
+"value": 2
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the account has sent no more than 1 outgoing payment (a transfer, MFS cash-out, card payment or bill payment) in the 30 minutes before this event.",
+"when": {
+"fact": "f.out_count_30m",
+"op": "lte",
+"value": 1
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the account has sent 5 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 60 minutes before this one.",
+"when": {
+"fact": "f.out_cnt_60m",
+"op": "gte",
+"value": 5
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the total of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from the same account in the 60 minutes before this one is 100000 Taka or more.",
+"when": {
+"fact": "f.out_sum_60m",
+"op": "gte",
+"value": 100000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the account's outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 90 minutes before this one add up to more than 200000 Taka.",
+"when": {
+"fact": "f.out_sum_90m",
+"op": "gt",
+"value": 200000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the total amount of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from this account in the 30 minutes before this event, including this one, is at least 60000 Taka.",
+"when": {
+"fact": "f.out_sum_30m_inc",
+"op": "gte",
+"value": 60000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the account has sent out a total of 40000 Taka or more in outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 15 minutes before this one.",
+"when": {
+"fact": "f.out_sum_15m",
+"op": "gte",
+"value": 40000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the money that left this account through outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 30 minutes before this one, this one not counted, totals 50000 Taka or more.",
+"when": {
+"fact": "f.out_sum_30m",
+"op": "gte",
+"value": 50000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if it has been 5 minutes or less since the account's last outgoing payment (a transfer, MFS cash-out, card payment or bill payment).",
+"when": {
+"fact": "f.mins_since_out",
+"op": "lte",
+"value": 5
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the account's most recent outgoing payment (a transfer, MFS cash-out, card payment or bill payment) was at least 30 minutes ago.",
+"when": {
+"fact": "f.mins_since_out",
+"op": "gte",
+"value": 30
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer's password was reset no more than 30 minutes ago.",
+"when": {
+"fact": "f.mins_since_reset",
+"op": "lte",
+"value": 30
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if no more than 45 minutes have passed since the customer's latest password reset.",
+"when": {
+"fact": "f.mins_since_reset",
+"op": "lte",
+"value": 45
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer's last password reset was done by \"CALL_CENTER\".",
+"when": {
+"fact": "f.last_reset_method",
+"op": "eq",
+"value": "CALL_CENTER"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the method of the customer's most recent password reset is one of \"CALL_CENTER\" or \"BRANCH\".",
+"when": {
+"fact": "f.last_reset_method",
+"op": "in",
+"value": [
+"CALL_CENTER",
+"BRANCH"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer moved to a new device 20 minutes ago or less.",
+"when": {
+"fact": "f.mins_since_device_change",
+"op": "lte",
+"value": 20
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer's latest device change happened less than 120 minutes ago.",
+"when": {
+"fact": "f.mins_since_device_change",
+"op": "lt",
+"value": 120
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the device the customer most recently switched to is \"D-77aa\".",
+"when": {
+"fact": "f.new_device",
+"op": "eq",
+"value": "D-77aa"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer's last failed login was 10 minutes ago or less.",
+"when": {
+"fact": "f.mins_since_fail",
+"op": "lte",
+"value": 10
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer's last successful login was more than 60 minutes ago.",
+"when": {
+"fact": "f.mins_since_login",
+"op": "gt",
+"value": 60
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if at least 90 minutes have gone by since the customer last logged in successfully.",
+"when": {
+"fact": "f.mins_since_login",
+"op": "gte",
+"value": 90
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the minutes since the customer's latest SIM swap is missing or null.",
+"when": {
+"fact": "f.mins_since_sim_swap",
+"op": "is_missing"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer had 3 or more failed logins in the 20 minutes before this event.",
+"when": {
+"fact": "f.failed_logins_20m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer failed to log in at least 2 times in the 25 minutes before this one.",
+"when": {
+"fact": "f.failed_25m",
+"op": "gte",
+"value": 2
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if there were 4 or more failed login attempts by the customer in the 30 minutes before this event.",
+"when": {
+"fact": "f.failed_logins_30m",
+"op": "gte",
+"value": 4
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer's failed logins in the last 60 minutes number more than 3.",
+"when": {
+"fact": "f.failed_logins_60m",
+"op": "gt",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the same device had 3 or more failed logins in the 30 minutes before this event.",
+"when": {
+"fact": "f.dev_fail_30m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if at least 2 different customers have logged in or made a transfer from the same device in the 60 minutes before this one.",
+"when": {
+"fact": "f.dev_people_60m",
+"op": "gte",
+"value": 2
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the number of different customers who used this device for logins or transfers in the 60 minutes before this event is 3 or more.",
+"when": {
+"fact": "f.dev_people_60m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer has logged in from 3 or more different devices in the 60 minutes before this event.",
+"when": {
+"fact": "f.devices_60m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the same device was used for 2 or more transfers or MFS cash-outs of at least 10000 Taka each in the 60 minutes before this event.",
+"when": {
+"fact": "f.dev_big_60m",
+"op": "gte",
+"value": 2
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the same card was used for 5 or more card payments in the 10 minutes before this one.",
+"when": {
+"fact": "f.card_count_10m",
+"op": "gte",
+"value": 5
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if this card has already been charged at least 3 times in the 5 minutes before this payment.",
+"when": {
+"fact": "f.card_cnt_5m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the number of earlier payments with the same card in the 15 minutes before this one is at least 4.",
+"when": {
+"fact": "f.card_txn_15m",
+"op": "gte",
+"value": 4
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the same card made more than 6 card payments in the 30 minutes before this one.",
+"when": {
+"fact": "f.card_30m",
+"op": "gt",
+"value": 6
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the same card has had 3 or more card payments of at most 100 Taka in the 10 minutes before this one.",
+"when": {
+"fact": "f.small_card_10m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if there were 4 or more small card payments (100 Taka or less each) on the same card in the 10 minutes before this one.",
+"when": {
+"fact": "f.small_card_10m",
+"op": "gte",
+"value": 4
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the largest payment on the same card in the 30 minutes before this one was 100 Taka or less.",
+"when": {
+"fact": "f.card_max_30m",
+"op": "lte",
+"value": 100
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the biggest card payment on this card in the 120 minutes before this event, counting this one, is 20000 Taka or more.",
+"when": {
+"fact": "f.card_max_120m",
+"op": "gte",
+"value": 20000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer made 3 or more MFS cash-outs in the 60 minutes before this event.",
+"when": {
+"fact": "f.cash_count_60m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the same account has had 2 or more MFS cash-outs in the 10 minutes before this one.",
+"when": {
+"fact": "f.cashouts_10m",
+"op": "gte",
+"value": 2
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the largest MFS cash-out from the same account in the 45 minutes before this event is at least 20000 Taka.",
+"when": {
+"fact": "f.cash_max_45m",
+"op": "gte",
+"value": 20000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the account has cashed out through 3 or more different MFS agents in the 90 minutes before this event, including this one.",
+"when": {
+"fact": "f.agents_90m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the number of different MFS agents who paid cash-outs from this account in the last 90 minutes, counting the current one, is 2 or more.",
+"when": {
+"fact": "f.agents_90m",
+"op": "gte",
+"value": 2
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the account has paid 3 or more bills in the 20 minutes before this event.",
+"when": {
+"fact": "f.bills_20m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if at least 3 different accounts have sent transfers to the same payee account in the 30 minutes before this event, counting this one.",
+"when": {
+"fact": "f.cp_senders_30m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if 4 or more different accounts sent money by transfer to this payee in the 60 minutes before this event, this one included.",
+"when": {
+"fact": "f.senders_to_cp_60m",
+"op": "gte",
+"value": 4
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the number of different accounts that transferred money to this payee in the 60 minutes before this one, not counting this one, is at least 3.",
+"when": {
+"fact": "f.payers_60m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if 2 or more different accounts have transferred to the same payee in the 15 minutes before this event, this transfer included.",
+"when": {
+"fact": "f.senders_15m",
+"op": "gte",
+"value": 2
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the account's transfers to payees the customer had never paid before add up to 50000 Taka or more in the 90 minutes before this one.",
+"when": {
+"fact": "f.out_new_sum_90m",
+"op": "gte",
+"value": 50000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the total sent by transfer from the same account to first-time payees in the 90 minutes before this event is more than 30000 Taka.",
+"when": {
+"fact": "f.out_new_sum_90m",
+"op": "gt",
+"value": 30000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the largest transfer from the same account in the 60 minutes before this one was 25000 Taka or more.",
+"when": {
+"fact": "f.tr_max_60m",
+"op": "gte",
+"value": 25000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the total amount of the customer's transfers or logins in the 60 minutes before this event is at least 70000 Taka.",
+"when": {
+"fact": "f.cust_amt_60m",
+"op": "gte",
+"value": 70000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the memo on the account's previous transfer contains any of these, ignoring case: \"invest\", \"profit\".",
+"when": {
+"fact": "f.last_memo",
+"op": "contains_any",
+"value": [
+"invest",
+"profit"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the memo of the latest earlier transfer or MFS cash-out from the same account contains any of these, ignoring case: \"লটারি\", \"Prize\".",
+"when": {
+"fact": "f.last_out_memo",
+"op": "contains_any",
+"value": [
+"লটারি",
+"Prize"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer's memo contains any of these, ignoring case: \"bKash fee\", \"and or\", \"ফি\".",
+"when": {
+"fact": "event.memo",
+"op": "contains_any",
+"value": [
+"bKash fee",
+"and or",
+"ফি"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if what the customer wrote in the memo is missing or null.",
+"when": {
+"fact": "event.memo",
+"op": "is_missing"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the available balance just before this event is less than 5000 Taka.",
+"when": {
+"fact": "account.balance",
+"op": "lt",
+"value": 5000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if what the customer could still spend from the account just before this payment was 1000 Taka or more.",
+"when": {
+"fact": "account.balance",
+"op": "gte",
+"value": 1000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the hour on the Dhaka clock is 2 or less.",
+"when": {
+"fact": "txn.hour",
+"op": "lte",
+"value": 2
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if it happened when the clock in Dhaka showed hour 23 or more.",
+"when": {
+"fact": "txn.hour",
+"op": "gte",
+"value": 23
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the hour of the day in Dhaka is one of 0, 1, 2 or 3.",
+"when": {
+"fact": "txn.hour",
+"op": "in",
+"value": [
+0,
+1,
+2,
+3
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if it was made somewhere other than the customer's home city.",
+"when": {
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": false
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the payment is not made from the customer's usual city or district.",
+"when": {
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": false
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the event was made in exactly the customer's home district.",
+"when": {
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": true
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the amount is 300 percent or more of the customer's average monthly outgoing amount.",
+"when": {
+"fact": "txn.amount_pct_of_monthly_avg",
+"op": "gte",
+"value": 300
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the amount is at least 150% of what the customer normally sends out in a month.",
+"when": {
+"fact": "txn.amount_pct_of_monthly_avg",
+"op": "gte",
+"value": 150
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer has paid this payee before.",
+"when": {
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": false
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if whether the payee is new equals the number 1.",
+"when": {
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": 1
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the payee is one the customer has never paid before.",
+"when": {
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer first paid this payee 7 days ago or less.",
+"when": {
+"fact": "counterparty.first_seen_days",
+"op": "lte",
+"value": 7
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if it's been at least 365 days since the customer first paid this payee.",
+"when": {
+"fact": "counterparty.first_seen_days",
+"op": "gte",
+"value": 365
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the bank's analysts have already confirmed the payee as a fraudster.",
+"when": {
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": true
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the payee has not been confirmed as a fraudster by the bank's analysts.",
+"when": {
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": false
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer added this payee as a beneficiary 15 minutes ago or less.",
+"when": {
+"fact": "counterparty.mins_since_beneficiary_add",
+"op": "lte",
+"value": 15
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if less than 30 minutes have passed since the customer last saved this payee as a beneficiary.",
+"when": {
+"fact": "counterparty.mins_since_beneficiary_add",
+"op": "lt",
+"value": 30
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the amount is more than 9223372036854775808 Taka.",
+"when": {
+"fact": "event.amount",
+"op": "gt",
+"value": 9223372036854775808
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the amount is exactly 4999 Taka.",
+"when": {
+"fact": "event.amount",
+"op": "eq",
+"value": 4999
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the amount is not equal to 500 Taka.",
+"when": {
+"fact": "event.amount",
+"op": "neq",
+"value": 500
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the amount is the string \"7000\".",
+"when": {
+"fact": "event.amount",
+"op": "eq",
+"value": "7000"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if it is sent by RTGS.",
+"when": {
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the transfer goes over one of these rails: NPSB, BEFTN.",
+"when": {
+"fact": "event.rail",
+"op": "in",
+"value": [
+"NPSB",
+"BEFTN"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the rail is none of these: INTERNAL, RTGS.",
+"when": {
+"fact": "event.rail",
+"op": "not_in",
+"value": [
+"INTERNAL",
+"RTGS"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the rail is something other than INTERNAL.",
+"when": {
+"fact": "event.rail",
+"op": "neq",
+"value": "INTERNAL"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if it is a card payment.",
+"when": {
+"fact": "event.type",
+"op": "eq",
+"value": "CARD_TXN"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if this is an MFS cash-out.",
+"when": {
+"fact": "event.type",
+"op": "eq",
+"value": "MFS_CASHOUT"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the event is a bill payment.",
+"when": {
+"fact": "event.type",
+"op": "eq",
+"value": "BILL_PAY"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if it's a transfer.",
+"when": {
+"fact": "event.type",
+"op": "eq",
+"value": "TRANSFER"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the event is one of these: a transfer, an MFS cash-out.",
+"when": {
+"fact": "event.type",
+"op": "in",
+"value": [
+"TRANSFER",
+"MFS_CASHOUT"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer is elderly.",
+"when": {
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "ELDERLY"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer is a student.",
+"when": {
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "STUDENT"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer belongs to the expat family segment.",
+"when": {
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "EXPAT_FAMILY"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer's segment is one of student or salaried.",
+"when": {
+"fact": "event.customer.segment",
+"op": "in",
+"value": [
+"STUDENT",
+"SALARIED"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer is aged 60 or more.",
+"when": {
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "60+"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer is in the 18-25 age band.",
+"when": {
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "18-25"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer's age band is one of 46-59 or 60+.",
+"when": {
+"fact": "event.customer.age_band",
+"op": "in",
+"value": [
+"46-59",
+"60+"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer's account was opened 30 days ago or less.",
+"when": {
+"fact": "event.customer.account_age_days",
+"op": "lte",
+"value": 30
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the account is less than 90 days old.",
+"when": {
+"fact": "event.customer.account_age_days",
+"op": "lt",
+"value": 90
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer had not been active for 180 days or more before tonight.",
+"when": {
+"fact": "event.customer.last_active_days",
+"op": "gte",
+"value": 180
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer was last active at least 365 days before tonight.",
+"when": {
+"fact": "event.customer.last_active_days",
+"op": "gte",
+"value": 365
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer's average monthly outgoing amount is less than 10000 Taka.",
+"when": {
+"fact": "event.customer.avg_monthly_out",
+"op": "lt",
+"value": 10000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the customer's home city is \"Cox's Bazar\".",
+"when": {
+"fact": "event.customer.home_geo",
+"op": "eq",
+"value": "Cox's Bazar"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if it was made from \"Dhaka\".",
+"when": {
+"fact": "event.geo",
+"op": "eq",
+"value": "Dhaka"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the place where the event was made is none of these: \"Dhaka\", \"Khulna\".",
+"when": {
+"fact": "event.geo",
+"op": "not_in",
+"value": [
+"Dhaka",
+"Khulna"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the device used is \"D-ff02\".",
+"when": {
+"fact": "event.device_id",
+"op": "eq",
+"value": "D-ff02"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the payee's bank is \"Eastern Bank\".",
+"when": {
+"fact": "event.counterparty.bank",
+"op": "eq",
+"value": "Eastern Bank"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the payee's name contains any of these, ignoring case: \"traders\", \"Enterprise\".",
+"when": {
+"fact": "event.counterparty.name",
+"op": "contains_any",
+"value": [
+"traders",
+"Enterprise"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the payee's account is \"X-771\".",
+"when": {
+"fact": "event.counterparty.account_id",
+"op": "eq",
+"value": "X-771"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the date the customer first paid this payee is missing or null.",
+"when": {
+"fact": "event.counterparty.first_seen",
+"op": "is_missing"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the merchant's country is not equal to \"BD\".",
+"when": {
+"fact": "event.merchant.country",
+"op": "neq",
+"value": "BD"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the merchant is in a country that is none of these: \"BD\".",
+"when": {
+"fact": "event.merchant.country",
+"op": "not_in",
+"value": [
+"BD"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the merchant sells \"GIFT_CARD\".",
+"when": {
+"fact": "event.merchant.category",
+"op": "eq",
+"value": "GIFT_CARD"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the merchant category is one of \"ELECTRONICS\", \"JEWELLERY\" and \"CRYPTO\".",
+"when": {
+"fact": "event.merchant.category",
+"op": "in",
+"value": [
+"ELECTRONICS",
+"JEWELLERY",
+"CRYPTO"
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the merchant is \"M-19\".",
+"when": {
+"fact": "event.merchant.id",
+"op": "eq",
+"value": "M-19"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the card was used online.",
+"when": {
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "ONLINE"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the card payment was made at a point of sale.",
+"when": {
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "POS"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the kind of bill is \"ELECTRICITY\".",
+"when": {
+"fact": "event.biller_category",
+"op": "eq",
+"value": "ELECTRICITY"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the MFS agent who paid the cash out is \"AG-5\".",
+"when": {
+"fact": "event.agent_id",
+"op": "eq",
+"value": "AG-5"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the card used is \"K-9\".",
+"when": {
+"fact": "event.card_id",
+"op": "eq",
+"value": "K-9"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the account is \"A-113\".",
+"when": {
+"fact": "event.account_id",
+"op": "eq",
+"value": "A-113"
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules if the amount is one of an empty list of values, which is never true.",
+"when": {
+"fact": "event.amount",
+"op": "in",
+"value": []
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. When they are, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If they are, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. When all three are true, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If all three are there, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. When all three line up, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If all of that is true, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. When all of them are true, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. Once all three hold, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If every one of them is true, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. When that happens, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. When all of this is the case, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If so, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. In that case, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. Then, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. When all three come together, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If all three apply, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. When it all fits, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. When everything matches, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If that is how it looks, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. When you see all three, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If all three show up together, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. When this is what you see, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. Where that is so, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Three things have to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If all three conditions are met at once, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Here is the pattern: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If so, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Watch for this: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If so, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "The desk wants to catch this: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If so, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Look at the event and check three things: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If so, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "All of the following must be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If so, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "We need all three of these: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If so, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "This rule needs every one of these to be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If so, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "For this one, three things must come together: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If so, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Check for all of these: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before. If so, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the amount is 5000 Taka or more, or if the customer's SIM was swapped 60 minutes ago or less, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"any": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the amount is 5000 Taka or more or the customer's SIM was swapped 60 minutes ago or less, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"any": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the amount is 5000 Taka or more, and it is not the case that both the customer's SIM was swapped 60 minutes ago or less and it's a transfer to a payee they have never paid before, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"not": {
+"all": [
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+}
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the amount is 5000 Taka or more, and it is not the case that any one of these is true: the customer's SIM was swapped 60 minutes ago or less; it's a transfer to a payee they have never paid before; the same account has sent 2 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 10 minutes before this one, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"not": {
+"any": [
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"fact": "f.out_count_10m",
+"op": "gte",
+"value": 2
+}
+]
+}
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If it is not the case that all of these are true: the amount is 5000 Taka or more; the customer's SIM was swapped 60 minutes ago or less; and it's a transfer to a payee they have never paid before, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"not": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+}
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If either the amount is 5000 Taka or more, or both the customer's SIM was swapped 60 minutes ago or less and it's a transfer to a payee they have never paid before, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"any": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"all": [
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If both the amount is 5000 Taka or more and either the customer's SIM was swapped 60 minutes ago or less or it's a transfer to a payee they have never paid before, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"any": [
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If both the amount is 5000 Taka or more and the customer's SIM was swapped 60 minutes ago or less, and also either it's a transfer to a payee they have never paid before or the same account has sent 2 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 10 minutes before this one, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"any": [
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"fact": "f.out_count_10m",
+"op": "gte",
+"value": 2
+}
+]
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If any one of these is true: the amount is 5000 Taka or more; both the customer's SIM was swapped 60 minutes ago or less and it's a transfer to a payee they have never paid before; or the same account has sent 2 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 10 minutes before this one, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"any": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"all": [
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+{
+"fact": "f.out_count_10m",
+"op": "gte",
+"value": 2
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If all of these are true: the amount is 5000 Taka or more; either the customer's SIM was swapped 60 minutes ago or less or it's a transfer to a payee they have never paid before; and the same account has sent 2 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 10 minutes before this one, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"any": [
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+{
+"fact": "f.out_count_10m",
+"op": "gte",
+"value": 2
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "At least one of two things has to be true: the amount is 5000 Taka or more, or the customer's SIM was swapped 60 minutes ago or less. If it is, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"any": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "At least one of these must be true: the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, or it's a transfer to a payee they have never paid before. When that is so, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"any": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover, freeze the account, and don't check any further rules, as long as the amount is 5000 Taka or more and the customer's SIM was swapped 60 minutes ago or less.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Provided that the amount is 5000 Taka or more and the customer's SIM was swapped 60 minutes ago or less, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the amount is 5000 Taka or more, the customer's SIM was swapped 60 minutes ago or less, and it's a transfer to a payee they have never paid before, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "First, the amount is 5000 Taka or more. Second, the customer's SIM was swapped 60 minutes ago or less. Third, it's a transfer to a payee they have never paid before. When all three are true, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the amount is 5000 Taka or more and, at the same time, the customer's SIM was swapped 60 minutes ago or less, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If all of an empty list of conditions are met, which is always true, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": []
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If any of an empty list of conditions is met, which is never true, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"any": []
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the amount is 5000 Taka or more and at least one of an empty list of conditions is met, which is never true, decline it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"any": []
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it when the amount is 5000 Taka or more and the customer's SIM was swapped 60 minutes ago or less. Record it as an account takeover, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "When the amount is 5000 Taka or more and the customer's SIM was swapped 60 minutes ago or less, this is to be declined as an account takeover, the account gets frozen, and we don't check any further rules after it.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "If the amount is 5000 Taka or more, decline it as an account takeover and freeze the account; after that, don't check any further rules.",
+"when": {
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Don't check any further rules once you decline it as an account takeover and freeze the account, which is what to do when the amount is 5000 Taka or more and the customer's SIM was swapped 60 minutes ago or less.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Decline it as an account takeover if the amount is 5000 Taka or more. Also freeze the account, and don't check any further rules.",
+"when": {
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "An event where the amount is 5000 Taka or more and the customer's SIM was swapped 60 minutes ago or less: decline it as an account takeover, and freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 60
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "When a customer aged 60 or more sends 20000 Taka or more to a payee they have never paid before, hold it for the analysts as a social engineering scam, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "60+"
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 20000
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"HOLD",
+"SOCIAL_ENGINEERING_SCAM",
+false,
+false
+]
+},
+{
+"text": "Hold it for the analysts as a social engineering scam if it's a transfer whose memo contains any of these, ignoring case: \"invest\", \"লটারি\", and the customer has never paid this payee before. Keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.type",
+"op": "eq",
+"value": "TRANSFER"
+},
+{
+"fact": "event.memo",
+"op": "contains_any",
+"value": [
+"invest",
+"লটারি"
+]
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"HOLD",
+"SOCIAL_ENGINEERING_SCAM",
+false,
+false
+]
+},
+{
+"text": "If the same card has already had 3 or more card payments of 100 Taka or less in the 10 minutes before this one and this payment is 5000 Taka or more, decline it as card testing, freeze the account, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "f.small_card_10m",
+"op": "gte",
+"value": 3
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+}
+]
+},
+"then": [
+"DECLINE",
+"CARD_TESTING",
+true,
+true
+]
+},
+{
+"text": "If the customer had been inactive for 180 days or more before tonight, and the amount is 80 percent or more of their average monthly outgoing amount, hold it as a dormant reactivation and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.customer.last_active_days",
+"op": "gte",
+"value": 180
+},
+{
+"fact": "txn.amount_pct_of_monthly_avg",
+"op": "gte",
+"value": 80
+}
+]
+},
+"then": [
+"HOLD",
+"DORMANT_REACTIVATION",
+false,
+true
+]
+},
+{
+"text": "Decline it as mule activity and freeze the account if the payee has been confirmed as a fraudster by the bank's analysts; don't check any further rules after that.",
+"when": {
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": true
+},
+"then": [
+"DECLINE",
+"MULE_ACTIVITY",
+true,
+true
+]
+},
+{
+"text": "If at least 3 different accounts have sent money by transfer to this payee in the 30 minutes before this event, counting this one, then hold it for the analysts as mule activity and keep checking the rest.",
+"when": {
+"fact": "f.cp_senders_30m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "Approve it with no fraud reason when the customer first paid this payee 180 days ago or more and the amount is no more than 5000 Taka, and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "counterparty.first_seen_days",
+"op": "gte",
+"value": 180
+},
+{
+"fact": "event.amount",
+"op": "lte",
+"value": 5000
+}
+]
+},
+"then": [
+"APPROVE",
+"NONE",
+false,
+true
+]
+},
+{
+"text": "If it's an MFS cash-out made somewhere other than the customer's home city, and the hour in Dhaka is one of 0, 1, 2, 3, 4, hold it as an account takeover, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.type",
+"op": "eq",
+"value": "MFS_CASHOUT"
+},
+{
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": false
+},
+{
+"fact": "txn.hour",
+"op": "in",
+"value": [
+0,
+1,
+2,
+3,
+4
+]
+}
+]
+},
+"then": [
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+]
+},
+{
+"text": "Decline it as an account takeover, and don't check any further rules, if the customer changed devices 30 minutes ago or less and either their password was reset 30 minutes ago or less or they failed to log in 3 or more times in the 30 minutes before this event.",
+"when": {
+"all": [
+{
+"fact": "f.mins_since_device_change",
+"op": "lte",
+"value": 30
+},
+{
+"any": [
+{
+"fact": "f.mins_since_reset",
+"op": "lte",
+"value": 30
+},
+{
+"fact": "f.failed_logins_30m",
+"op": "gte",
+"value": 3
+}
+]
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+false,
+true
+]
+},
+{
+"text": "If the transfer's amount is at least 30000 Taka and the payee was added as a beneficiary 15 minutes ago or less, hold it as an account takeover and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 30000
+},
+{
+"fact": "counterparty.mins_since_beneficiary_add",
+"op": "lte",
+"value": 15
+}
+]
+},
+"then": [
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+]
+},
+{
+"text": "Hold it for the analysts as mule activity whenever the account's outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 30 minutes before this event, together with this one, come to 100000 Taka or more. Keep checking the rest.",
+"when": {
+"fact": "f.out_sum_30m_inc",
+"op": "gte",
+"value": 100000
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "When it is a transfer by INTERNAL and the available balance just before it was less than 1000 Taka, decline it with no fraud reason, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "INTERNAL"
+},
+{
+"fact": "account.balance",
+"op": "lt",
+"value": 1000
+}
+]
+},
+"then": [
+"DECLINE",
+"NONE",
+false,
+false
+]
+},
+{
+"text": "If the customer's last password reset was by \"CALL_CENTER\" and happened 60 minutes ago or less, hold it as an account takeover, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "f.last_reset_method",
+"op": "eq",
+"value": "CALL_CENTER"
+},
+{
+"fact": "f.mins_since_reset",
+"op": "lte",
+"value": 60
+}
+]
+},
+"then": [
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+]
+},
+{
+"text": "If this customer logged in from at least 2 different devices in the 60 minutes before this event, and has never paid this payee before, hold it for the analysts as an account takeover, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "f.devices_60m",
+"op": "gte",
+"value": 2
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"HOLD",
+"ACCOUNT_TAKEOVER",
+false,
+false
+]
+},
+{
+"text": "Decline it as card testing if the largest payment on the same card in the 30 minutes before this one was no more than 100 Taka and this payment is 3000 Taka or more, and freeze the account. Don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "f.card_max_30m",
+"op": "lte",
+"value": 100
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 3000
+}
+]
+},
+"then": [
+"DECLINE",
+"CARD_TESTING",
+true,
+true
+]
+},
+{
+"text": "Two things together: the customer's SIM was swapped 120 minutes ago or less, and it is not the case that the payment was made from the customer's home city. If both are true, decline it as an account takeover and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 120
+},
+{
+"not": {
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": true
+}
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+false,
+false
+]
+},
+{
+"text": "If the memo is missing or null and the amount is 10000 Taka or more, approve it with no fraud reason and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.memo",
+"op": "is_missing"
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 10000
+}
+]
+},
+"then": [
+"APPROVE",
+"NONE",
+false,
+false
+]
+},
+{
+"text": "Any bill payment of no more than 3000 Taka for \"ELECTRICITY\", approve it with no fraud reason and don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "event.type",
+"op": "eq",
+"value": "BILL_PAY"
+},
+{
+"fact": "event.amount",
+"op": "lte",
+"value": 3000
+},
+{
+"fact": "event.biller_category",
+"op": "eq",
+"value": "ELECTRICITY"
+}
+]
+},
+"then": [
+"APPROVE",
+"NONE",
+false,
+true
+]
+},
+{
+"text": "If either the account has used 2 or more different MFS agents for cash-outs in the 90 minutes before this event, this one included, or the account's largest MFS cash-out in the 45 minutes before this one was 20000 Taka or more, hold it as mule activity and keep checking the rest.",
+"when": {
+"any": [
+{
+"fact": "f.agents_90m",
+"op": "gte",
+"value": 2
+},
+{
+"fact": "f.cash_max_45m",
+"op": "gte",
+"value": 20000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "Hold it as a social engineering scam and keep checking the rest if all of these are true: the customer is elderly; the memo on their account's previous transfer contains any of these, ignoring case: \"prize\", \"gift\"; and the amount is more than 4000 Taka.",
+"when": {
+"all": [
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "ELDERLY"
+},
+{
+"fact": "f.last_memo",
+"op": "contains_any",
+"value": [
+"prize",
+"gift"
+]
+},
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 4000
+}
+]
+},
+"then": [
+"HOLD",
+"SOCIAL_ENGINEERING_SCAM",
+false,
+false
+]
+},
+{
+"text": "If the amount is 25000 Taka or more and the rail is one of NPSB or RTGS, and it is not the case that either the customer is salaried or the customer's average monthly outgoing amount is at least 100000 Taka, hold it as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 25000
+},
+{
+"fact": "event.rail",
+"op": "in",
+"value": [
+"NPSB",
+"RTGS"
+]
+},
+{
+"not": {
+"any": [
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "SALARIED"
+},
+{
+"fact": "event.customer.avg_monthly_out",
+"op": "gte",
+"value": 100000
+}
+]
+}
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "The customer's account is 30 days old or less and the total of its outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 60 minutes before this one is 50000 Taka or more: hold it as mule activity and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.account_age_days",
+"op": "lte",
+"value": 30
+},
+{
+"fact": "f.out_sum_60m",
+"op": "gte",
+"value": 50000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "Keep checking the rest after this one, but hold it as card testing when the same card was used 3 or more times in the 5 minutes before this payment.",
+"when": {
+"fact": "f.card_cnt_5m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"HOLD",
+"CARD_TESTING",
+false,
+false
+]
+},
+{
+"text": "If the same device saw 2 or more failed logins in the 30 minutes before this event and was used by at least 2 different customers for logins or transfers in the 60 minutes before this event, decline it as an account takeover and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "f.dev_fail_30m",
+"op": "gte",
+"value": 2
+},
+{
+"fact": "f.dev_people_60m",
+"op": "gte",
+"value": 2
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+false,
+false
+]
+},
+{
+"text": "When the customer's failed logins in the 20 minutes before this event come to 2 or more and, on top of that, the transfer goes to a payee never paid before by this customer, decline it as an account takeover and freeze the account. That settles it, so don't check any further rules.",
+"when": {
+"all": [
+{
+"fact": "f.failed_logins_20m",
+"op": "gte",
+"value": 2
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"DECLINE",
+"ACCOUNT_TAKEOVER",
+true,
+true
+]
+},
+{
+"text": "Either the customer has never paid this payee before and the amount is 10000 Taka or more, or the payee is a confirmed fraudster: in both cases hold it as mule activity and keep checking the rest.",
+"when": {
+"any": [
+{
+"all": [
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 10000
+}
+]
+},
+{
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the transfer is for exactly 7777 Taka, or the memo is equal to \"test\", hold it as card testing and keep checking the rest.",
+"when": {
+"any": [
+{
+"fact": "event.amount",
+"op": "eq",
+"value": 7777
+},
+{
+"fact": "event.memo",
+"op": "eq",
+"value": "test"
+}
+]
+},
+"then": [
+"HOLD",
+"CARD_TESTING",
+false,
+false
+]
+},
+{
+"text": "If the account has sent 3 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 10 minutes before this one, hold it as mule activity. Either way, keep checking the rest.",
+"when": {
+"fact": "f.out_count_10m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If an elderly customer transfers more than 15000 Taka to a payee they have never paid before, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "ELDERLY"
+},
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 15000
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If a student sends 10000 Taka or more by NPSB, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "STUDENT"
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 10000
+},
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "NPSB"
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If it's an MFS cash-out of at least 20000 Taka and the customer's SIM was swapped 30 minutes ago or less, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.type",
+"op": "eq",
+"value": "MFS_CASHOUT"
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 20000
+},
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 30
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer reset their password 20 minutes ago or less and is now sending 10000 Taka or more to a payee they have never paid before, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "f.mins_since_reset",
+"op": "lte",
+"value": 20
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 10000
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If an account that was opened 15 days ago or less is moving 30000 Taka or more, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.account_age_days",
+"op": "lte",
+"value": 15
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 30000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer, who was last active 200 days or more before tonight, is making a payment of 5000 Taka or more, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.last_active_days",
+"op": "gte",
+"value": 200
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If it's a transfer of 5000 Taka or more and its memo contains any of these, ignoring case: \"loan\", hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.type",
+"op": "eq",
+"value": "TRANSFER"
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "event.memo",
+"op": "contains_any",
+"value": [
+"loan"
+]
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the card is used online at a merchant in a country other than \"BD\", hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "ONLINE"
+},
+{
+"fact": "event.merchant.country",
+"op": "neq",
+"value": "BD"
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer failed to log in 3 or more times in the 20 minutes before this event and then logged in successfully 5 minutes ago or less, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "f.failed_logins_20m",
+"op": "gte",
+"value": 3
+},
+{
+"fact": "f.mins_since_login",
+"op": "lte",
+"value": 5
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the transfer is for 50000 Taka or more, goes by RTGS, and the payee was first paid by this customer 2 days ago or less, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 50000
+},
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+},
+{
+"fact": "counterparty.first_seen_days",
+"op": "lte",
+"value": 2
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the payee's bank is none of these: \"Pubali Bank\", \"City Bank\", and the amount is 1000 Taka or more, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.counterparty.bank",
+"op": "not_in",
+"value": [
+"Pubali Bank",
+"City Bank"
+]
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 1000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If this is a bill payment, and the kind of bill is none of \"GAS\", \"WATER\" or \"ELECTRICITY\", hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.type",
+"op": "eq",
+"value": "BILL_PAY"
+},
+{
+"fact": "event.biller_category",
+"op": "not_in",
+"value": [
+"GAS",
+"WATER",
+"ELECTRICITY"
+]
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the event happened in a place other than the customer's home city and the amount is more than 8000 Taka, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": false
+},
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 8000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If it is not the case that the customer is salaried, and the transfer is worth 60000 Taka or more, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"not": {
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "SALARIED"
+}
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 60000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If both of these hold: the customer's latest device change was 45 minutes ago or less, and the amount is more than 12000 Taka, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "f.mins_since_device_change",
+"op": "lte",
+"value": 45
+},
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 12000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If one or both of these are true: the amount is 99000 Taka or more, or the payee is a confirmed fraudster, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"any": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 99000
+},
+{
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the same payee has had money transferred to it by 4 or more different accounts in the 30 minutes before this event, with this one counted, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"fact": "f.cp_senders_30m",
+"op": "gte",
+"value": 4
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If this account's total outgoing payments (transfers, MFS cash-outs, card payments or bill payments) for the 15 minutes before this one are 30000 Taka or more, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"fact": "f.out_sum_15m",
+"op": "gte",
+"value": 30000
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If less than 2 minutes have passed since the account's last outgoing payment (a transfer, MFS cash-out, card payment or bill payment), hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"fact": "f.mins_since_out",
+"op": "lt",
+"value": 2
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer's home city is none of \"Dhaka\" or \"Khulna\" and the hour in Dhaka is more than 22, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.home_geo",
+"op": "not_in",
+"value": [
+"Dhaka",
+"Khulna"
+]
+},
+{
+"fact": "txn.hour",
+"op": "gt",
+"value": 22
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If a customer aged 18 to 25 makes a card payment of 7000 Taka or more online, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "18-25"
+},
+{
+"fact": "event.type",
+"op": "eq",
+"value": "CARD_TXN"
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 7000
+},
+{
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "ONLINE"
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the payee is new, the amount is at least 5000 Taka, and the event was made from \"Dhaka\", hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 5000
+},
+{
+"fact": "event.geo",
+"op": "eq",
+"value": "Dhaka"
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer's SIM has been swapped tonight, 90 minutes ago or less, or their password was reset 90 minutes ago or less, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"any": [
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 90
+},
+{
+"fact": "f.mins_since_reset",
+"op": "lte",
+"value": 90
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the amount is more than 5000 Taka but no more than 10000 Taka, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 5000
+},
+{
+"fact": "event.amount",
+"op": "lte",
+"value": 10000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the hour in Dhaka is 1 or more and 4 or less, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "txn.hour",
+"op": "gte",
+"value": 1
+},
+{
+"fact": "txn.hour",
+"op": "lte",
+"value": 4
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the payment would be 90 percent or more of what the customer sends out in an average month, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"fact": "txn.amount_pct_of_monthly_avg",
+"op": "gte",
+"value": 90
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the transfer is heading to the account \"X-900\", hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"fact": "event.counterparty.account_id",
+"op": "eq",
+"value": "X-900"
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If money is being sent to a payee the customer added as a beneficiary 10 minutes ago or less, and it is 20000 Taka or more, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "counterparty.mins_since_beneficiary_add",
+"op": "lte",
+"value": 10
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 20000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "There are two parts to this one: the customer's SIM was swapped no more than 40 minutes ago, and the transfer is worth 12000 Taka or more. When both parts are there, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "f.mins_since_sim_swap",
+"op": "lte",
+"value": 40
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 12000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If a business customer pays 80000 Taka or more to a payee first paid 1 day ago or less, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "BUSINESS"
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 80000
+},
+{
+"fact": "counterparty.first_seen_days",
+"op": "lte",
+"value": 1
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If someone aged 36-45 moves more than 25000 Taka over BEFTN, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "36-45"
+},
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 25000
+},
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "BEFTN"
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer got their login wrong at least 3 times in the 45 minutes before this event and the event is an MFS cash-out, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "f.failed_logins_45m",
+"op": "gte",
+"value": 3
+},
+{
+"fact": "event.type",
+"op": "eq",
+"value": "MFS_CASHOUT"
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If what is left in the account just before this event is 500 Taka or less, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"fact": "account.balance",
+"op": "lte",
+"value": 500
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the memo on this event is something other than \"rent\" and the payee is new to the customer, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.memo",
+"op": "neq",
+"value": "rent"
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the same card has seen 2 or more payments in the 5 minutes before this one, and the merchant's category is \"GAMING\", hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "f.card_cnt_5m",
+"op": "gte",
+"value": 2
+},
+{
+"fact": "event.merchant.category",
+"op": "eq",
+"value": "GAMING"
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the device was also used by 3 or more different customers for logins or transfers in the 60 minutes before this event, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"fact": "f.dev_people_60m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If this payment is 400 percent or more of the customer's average monthly outgoing amount and it was made away from the customer's home city, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "txn.amount_pct_of_monthly_avg",
+"op": "gte",
+"value": 400
+},
+{
+"fact": "txn.geo_is_home",
+"op": "eq",
+"value": false
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If any one of these is true: the payee is a confirmed fraudster, the customer added the payee as a beneficiary 5 minutes ago or less, or the customer's latest device change was 10 minutes ago or less, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"any": [
+{
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": true
+},
+{
+"fact": "counterparty.mins_since_beneficiary_add",
+"op": "lte",
+"value": 5
+},
+{
+"fact": "f.mins_since_device_change",
+"op": "lte",
+"value": 10
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If it's a bill payment of at least 9000 Taka and the bill is for \"INTERNET\", hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.type",
+"op": "eq",
+"value": "BILL_PAY"
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 9000
+},
+{
+"fact": "event.biller_category",
+"op": "eq",
+"value": "INTERNET"
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer has taken out cash through MFS at least 4 times in the 60 minutes before this event, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"fact": "f.cash_count_60m",
+"op": "gte",
+"value": 4
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer opened the account 20 days ago or less and it's a transfer to someone they have never paid before, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.account_age_days",
+"op": "lte",
+"value": 20
+},
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the rail is RTGS or the rail is NPSB, and on top of that the amount is at least 45000 Taka, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"any": [
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "RTGS"
+},
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "NPSB"
+}
+]
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 45000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the previous transfer from the same account had the memo \"ok\", hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"fact": "f.last_memo",
+"op": "eq",
+"value": "ok"
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the money sent by transfer from this account to payees the customer had never paid before comes to 60000 Taka or more over the 90 minutes before this one, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"fact": "f.out_new_sum_90m",
+"op": "gte",
+"value": 60000
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If it is not the case that the payee's bank is one of \"City Bank\", \"Pubali Bank\", and the amount is at least 700 Taka, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"not": {
+"fact": "event.counterparty.bank",
+"op": "in",
+"value": [
+"City Bank",
+"Pubali Bank"
+]
+}
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 700
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the time on the Dhaka clock is hour 2 or more and the customer had been inactive for at least 60 days before tonight, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "txn.hour",
+"op": "gte",
+"value": 2
+},
+{
+"fact": "event.customer.last_active_days",
+"op": "gte",
+"value": 60
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer changed their device 25 minutes ago or less and has already made 2 or more outgoing payments (transfers, MFS cash-outs, card payments or bill payments) from this account in the 25 minutes before this one, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "f.mins_since_device_change",
+"op": "lte",
+"value": 25
+},
+{
+"fact": "f.out_count_25m",
+"op": "gte",
+"value": 2
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the card payment is online and the largest payment on the same card in the 120 minutes before this event, this one included, is 8000 Taka or more, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "ONLINE"
+},
+{
+"fact": "f.card_max_120m",
+"op": "gte",
+"value": 8000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If an expat family customer sends 33000 Taka or more, and the transfer was made from \"Sylhet\", hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "EXPAT_FAMILY"
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 33000
+},
+{
+"fact": "event.geo",
+"op": "eq",
+"value": "Sylhet"
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer's password was reset 15 minutes ago or less through \"SMS_OTP\", hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "f.mins_since_reset",
+"op": "lte",
+"value": 15
+},
+{
+"fact": "f.last_reset_method",
+"op": "eq",
+"value": "SMS_OTP"
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer's average monthly outgoing amount is 5000 Taka or less but this payment is more than 15000 Taka, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.avg_monthly_out",
+"op": "lte",
+"value": 5000
+},
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 15000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the cash-out agent is one of \"AG-1\", \"AG-2\", hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"fact": "event.agent_id",
+"op": "in",
+"value": [
+"AG-1",
+"AG-2"
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer is not a student and the amount is 1000 Taka or more, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.segment",
+"op": "neq",
+"value": "STUDENT"
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 1000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the payee has never been paid by this customer before and the transfer goes out on the NPSB rail with 9000 Taka or more, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"fact": "event.rail",
+"op": "eq",
+"value": "NPSB"
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 9000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If 3 or more bills were paid from the same account in the 20 minutes before this event, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"fact": "f.bills_20m",
+"op": "gte",
+"value": 3
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer is aged 26-35, the card was used at a point of sale, and the amount is no more than 300 Taka, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.age_band",
+"op": "eq",
+"value": "26-35"
+},
+{
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "POS"
+},
+{
+"fact": "event.amount",
+"op": "lte",
+"value": 300
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the total of the account's outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the 90 minutes before this one is more than 150000 Taka and the available balance just before this event is less than 3000 Taka, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "f.out_sum_90m",
+"op": "gt",
+"value": 150000
+},
+{
+"fact": "account.balance",
+"op": "lt",
+"value": 3000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the merchant's country is something other than \"BD\" and the same card was used 3 or more times in the 15 minutes before this payment, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.merchant.country",
+"op": "neq",
+"value": "BD"
+},
+{
+"fact": "f.card_txn_15m",
+"op": "gte",
+"value": 3
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If it is not the case that both the customer is a student and the amount is less than 2000 Taka, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"not": {
+"all": [
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "STUDENT"
+},
+{
+"fact": "event.amount",
+"op": "lt",
+"value": 2000
+}
+]
+}
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer's last successful login was 3 minutes ago or less and their last failed login was 6 minutes ago or less, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "f.mins_since_login",
+"op": "lte",
+"value": 3
+},
+{
+"fact": "f.mins_since_fail",
+"op": "lte",
+"value": 6
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer made a transfer to a payee who is a confirmed fraudster, with an amount of 100 Taka or more, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "counterparty.confirmed_fraud",
+"op": "eq",
+"value": true
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 100
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer's account is at least 2000 days old and the payee was first paid at least 400 days ago, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.account_age_days",
+"op": "gte",
+"value": 2000
+},
+{
+"fact": "counterparty.first_seen_days",
+"op": "gte",
+"value": 400
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the cash-out was made in \"Khulna\" and the customer's usual city is \"Dhaka\", hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.geo",
+"op": "eq",
+"value": "Khulna"
+},
+{
+"fact": "event.customer.home_geo",
+"op": "eq",
+"value": "Dhaka"
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the new device from the customer's latest device change is one of \"D-1\", \"D-2\", hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"fact": "f.new_device",
+"op": "in",
+"value": [
+"D-1",
+"D-2"
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the largest transfer from the same account in the 60 minutes before this one is at least 18000 Taka and this one is more than 18000 Taka, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "f.tr_max_60m",
+"op": "gte",
+"value": 18000
+},
+{
+"fact": "event.amount",
+"op": "gt",
+"value": 18000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If either the memo is missing or null or it contains any of these, ignoring case: \"tax\", hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"any": [
+{
+"fact": "event.memo",
+"op": "is_missing"
+},
+{
+"fact": "event.memo",
+"op": "contains_any",
+"value": [
+"tax"
+]
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the payment is an MFS cash-out and at least 2 earlier MFS cash-outs left the same account in the 10 minutes before this one, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.type",
+"op": "eq",
+"value": "MFS_CASHOUT"
+},
+{
+"fact": "f.cashouts_10m",
+"op": "gte",
+"value": 2
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the hour in Dhaka is none of these: 9, 10, 11 and the customer is elderly, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "txn.hour",
+"op": "not_in",
+"value": [
+9,
+10,
+11
+]
+},
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "ELDERLY"
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If whether the customer has never paid this payee before is true, and the transfer is for at least 2500 Taka, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "counterparty.is_new",
+"op": "eq",
+"value": true
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 2500
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If an amount of 6000 Taka or more is paid by card online, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 6000
+},
+{
+"fact": "event.entry_mode",
+"op": "eq",
+"value": "ONLINE"
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the customer is a general customer and the same device had 2 or more failed logins in the 30 minutes before this event, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.customer.segment",
+"op": "eq",
+"value": "GENERAL"
+},
+{
+"fact": "f.dev_fail_30m",
+"op": "gte",
+"value": 2
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+},
+{
+"text": "If the transfer's memo contains any of these, ignoring case: \"bonus\", \"invest\"; and the amount is 2000 Taka or more, hold it for the analysts as mule activity, and keep checking the rest.",
+"when": {
+"all": [
+{
+"fact": "event.memo",
+"op": "contains_any",
+"value": [
+"bonus",
+"invest"
+]
+},
+{
+"fact": "event.amount",
+"op": "gte",
+"value": 2000
+}
+]
+},
+"then": [
+"HOLD",
+"MULE_ACTIVITY",
+false,
+false
+]
+}
+]

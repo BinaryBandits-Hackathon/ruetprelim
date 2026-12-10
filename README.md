@@ -18,7 +18,7 @@ It exposes `GET /health` and `POST /decide`.
 
 Checked on 10 December 2026, before this README update:
 
-- 784 automated tests pass.
+- 1,401 automated tests pass.
 - Night 0 matches on every graded field, on the live URL.
 - 8 nights at once with about 30 requests each: slowest answer 3.65 s on the live URL (limit 8 s).
 - A separate 76-check audit written from the two PDFs passes on the live URL.
